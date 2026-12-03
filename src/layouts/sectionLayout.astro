@@ -9,13 +9,14 @@ interface Props {
   back?: { href: string; label: string };
   /** Gera a versão .md da página no pós-build (scripts/build-markdown.mjs). */
   markdown?: boolean;
+  noindex?: boolean;
 }
 
-const { title, eyebrow, description, back, markdown = true } = Astro.props;
+const { title, eyebrow, description, back, markdown = true, noindex = false } = Astro.props;
 const markdownPath = markdown ? `${Astro.url.pathname.replace(/\/$/, '')}.md` : undefined;
 ---
 
-<Layout title={`${title} — João Cabral`} header={true} description={description} markdown={markdownPath}>
+<Layout title={`${title} — João Cabral`} header={true} description={description} markdown={markdownPath} noindex={noindex}>
   <div class="page-background" aria-hidden="true">
     <DotPattern className="dot-pattern" width={24} height={24} cx={1.5} cy={1.5} cr={1.1} />
   </div>
