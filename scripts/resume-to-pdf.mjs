@@ -1,12 +1,16 @@
 import express from "express";
-import { copyFileSync, existsSync } from "node:fs";
+import { existsSync } from "node:fs";
 import path from "path";
 import puppeteer from "puppeteer";
+
+// Uma versão por idioma: /curriculo (pt-BR) e /curriculum (en).
+const FILENAMES = ["curriculo", "curriculum"];
 
 const app = express();
 app.use(express.static(path.join("dist")));
 
 const server = app.listen(18347);
+const baseUrl = "http://localhost:18347";
 const macOSChrome = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const executablePath = process.platform === "darwin" && existsSync(macOSChrome)
   ? macOSChrome
@@ -19,48 +23,39 @@ const browser = await puppeteer.launch({
     '--no-sandbox',
     '--disable-setuid-sandbox',
     '--disable-dev-shm-usage',
-    '--disable-accelerated-2d-canvas',
-    '--no-first-run',
-    '--no-zygote',
-    '--single-process',
     '--disable-gpu',
-    '--disable-background-timer-throttling',
-    '--disable-backgrounding-occluded-windows',
-    '--disable-renderer-backgrounding'
   ],
 });
 
 async function generatePDF(url, outputPath) {
   const page = await browser.newPage();
-  // Largura útil do A4 (210mm - 28mm de margem) dividida pela escala do PDF.
-  // Evita depender do viewport padrão de 800px do Puppeteer.
-  await page.setViewport({ width: 955, height: 1200 });
-
-  await page.goto(url, {
-    waitUntil: "networkidle0",
-  });
-
-  await page.pdf({
-    path: outputPath,
-    format: "A4",
-    tagged: true,
-    printBackground: true,
-    scale: 0.72,
-    margin: {
-      top: "12mm",
-      right: "14mm",
-      bottom: "12mm",
-      left: "14mm",
-    },
-  });
+  await page.emulateMediaType("print");
+  await page.goto(url, { waitUntil: "networkidle0" });
+  // O PDF precisa esperar a mesma fonte local usada no layout.
+  await page.evaluate(() => document.fonts.ready);
+  // Tamanho e margens vêm do @page em src/styles/curriculum.css.
+  await page.pdf({ path: outputPath, preferCSSPageSize: true, tagged: true, printBackground: true });
+  await page.close();
+  console.log(`PDF gerado: ${outputPath}`);
 }
 
-const publicPdfPath = "public/curriculum-pt.pdf";
-const distPdfPath = "dist/curriculum-pt.pdf";
+// og:image precisa ser imagem rasterizada, então o SVG do endpoint vira PNG aqui.
+async function generateCard(url, outputPath) {
+  const page = await browser.newPage();
+  await page.setViewport({ width: 1200, height: 630 });
+  await page.goto(url, { waitUntil: "networkidle0" });
+  await page.evaluate(() => document.fonts.ready);
+  await page.screenshot({ path: outputPath, type: "png" });
+  await page.close();
+  console.log(`Imagem gerada: ${outputPath}`);
+}
 
-await generatePDF("http://localhost:18347/curriculum-pt", publicPdfPath);
-copyFileSync(publicPdfPath, distPdfPath);
-// await generatePDF('http://localhost:18347/curriculum', 'dist/curriculum.pdf');
-
-await browser.close();
-server.close();
+try {
+  for (const name of FILENAMES) {
+    await generatePDF(`${baseUrl}/${name}/`, `dist/${name}.pdf`);
+    await generateCard(`${baseUrl}/${name}.svg`, `dist/${name}.png`);
+  }
+} finally {
+  await browser.close();
+  server.close();
+}

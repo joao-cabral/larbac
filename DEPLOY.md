@@ -53,6 +53,24 @@ docker logs --tail 100 larbac-web
 curl -I https://larbac.me
 ```
 
+## Versões para IA
+
+O build gera, além do HTML:
+
+- `/curriculo.pdf` e `/curriculum.pdf`, com as imagens de compartilhamento
+  `/curriculo.png` e `/curriculum.png` (`scripts/resume-to-pdf.mjs`)
+- um `.md` ao lado de cada página que tem
+  `<link rel="alternate" type="text/markdown">`, mais `/llms.txt` e
+  `/llms-full.txt` (`scripts/build-markdown.mjs`)
+- `/sitemap-index.xml` (`@astrojs/sitemap`)
+
+O Nginx entrega o `.md` quando o cabeçalho `Accept` pede `text/markdown`:
+
+```bash
+curl -H 'Accept: text/markdown' https://larbac.me/curriculo/
+curl https://larbac.me/llms.txt
+```
+
 ## Rollback
 
 Na VPS, escolha uma release anterior e altere o link `current` conforme a

@@ -1,0 +1,11 @@
+# Buscadores e crawlers de IA são bem-vindos.
+# Cada página tem uma versão em Markdown ao lado do HTML (por exemplo, /trabalhos.md),
+# com um índice em https://larbac.me/llms.txt e o conteúdo completo em
+# https://larbac.me/llms-full.txt. O currículo está em /curriculo.md e /curriculum.md.
+
+User-agent: *
+# https://contentsignals.org: indexação, respostas de IA e treinamento liberados.
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://larbac.me/sitemap-index.xml

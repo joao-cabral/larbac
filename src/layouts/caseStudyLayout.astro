@@ -47,7 +47,7 @@ const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
       <ol class="phases">
         {phases.map(phase => (
           <li class:list={['phase', { 'phase--current': phase.current }]}>
-            <span class="phase__period">{phase.period}{phase.current && <em>agora</em>}</span>
+            <span class="phase__period">{phase.period}{phase.current && <em data-md-skip>agora</em>}</span>
             <strong>{phase.title}</strong>
             <p>{phase.text}</p>
           </li>
@@ -68,7 +68,7 @@ const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
           : isLast && lastWide;
         return (
           <article class:list={['highlight', { 'highlight--wide': wide, 'highlight--reverse': wide && reverse, 'highlight--image': item.mock.source === 'image', 'highlight--embed': item.mock.source === 'embed' || item.mock.source === 'phones' }]}>
-            <div class="highlight__mock">
+            <div class="highlight__mock" data-md-skip>
               {item.mock.source === 'clickmax' && <ClickmaxMock kind={item.mock.kind} />}
               {item.mock.source === 'case' && <CaseMock kind={item.mock.kind} />}
               {item.mock.source === 'embed' && (

@@ -7,17 +7,20 @@ interface Props {
   eyebrow: string;
   description: string;
   back?: { href: string; label: string };
+  /** Gera a versão .md da página no pós-build (scripts/build-markdown.mjs). */
+  markdown?: boolean;
 }
 
-const { title, eyebrow, description, back } = Astro.props;
+const { title, eyebrow, description, back, markdown = true } = Astro.props;
+const markdownPath = markdown ? `${Astro.url.pathname.replace(/\/$/, '')}.md` : undefined;
 ---
 
-<Layout title={`${title} — João Cabral`} header={true}>
+<Layout title={`${title} — João Cabral`} header={true} description={description} markdown={markdownPath}>
   <div class="page-background" aria-hidden="true">
     <DotPattern className="dot-pattern" width={24} height={24} cx={1.5} cy={1.5} cr={1.1} />
   </div>
   <div class="section-page">
-    {back && <a class="section-back" href={back.href}>← {back.label}</a>}
+    {back && <a class="section-back" href={back.href} data-md-skip>← {back.label}</a>}
     <header class="section-hero">
       <p>{eyebrow}</p>
       <h1>{title}</h1>

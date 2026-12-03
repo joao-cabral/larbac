@@ -1,0 +1,65 @@
+---
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, personJsonLd } from '../lib/site';
+
+export interface SeoProps {
+  title: string;
+  description?: string;
+  /** Caminho da versão em Markdown desta página, lido por crawlers de IA. */
+  markdown?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  type?: 'website' | 'profile' | 'article';
+  /** Mesma página em outros idiomas, para o hreflang. */
+  alternates?: { hreflang: string; href: string }[];
+  locale?: string;
+  person?: boolean;
+  noindex?: boolean;
+}
+
+type Props = SeoProps;
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  markdown,
+  image = '/images/joao-cabral.png',
+  imageAlt = 'Retrato de João Cabral',
+  imageWidth,
+  imageHeight,
+  type = 'website',
+  alternates = [],
+  locale = 'pt_BR',
+  person = false,
+  noindex = false,
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, SITE_URL).href;
+const imageUrl = new URL(image, SITE_URL).href;
+const largeImage = (imageWidth ?? 0) > (imageHeight ?? 0);
+---
+
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+{alternates.map((alternate) => <link rel="alternate" hreflang={alternate.hreflang} href={new URL(alternate.href, SITE_URL).href} />)}
+{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:site_name" content={SITE_NAME} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={locale} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:alt" content={imageAlt} />
+{imageWidth && <meta property="og:image:width" content={String(imageWidth)} />}
+{imageHeight && <meta property="og:image:height" content={String(imageHeight)} />}
+<meta name="twitter:card" content={largeImage ? 'summary_large_image' : 'summary'} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+{person && <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />}
