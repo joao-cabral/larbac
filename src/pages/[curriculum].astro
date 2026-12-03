@@ -89,7 +89,7 @@ const pdfVersion = Date.now();
       </ul>
     </div>
 
-    <div class='about'>
+    <div class='about technical-skills'>
       <h4 class='layout-title'>
         {cv.data.ossTitle}
       </h4>
@@ -269,6 +269,10 @@ const pdfVersion = Date.now();
     p:not(:first-child) {
       margin-top: 1rem;
     }
+  }
+
+  .about.technical-skills p:not(:first-child) {
+    margin-top: 0.35rem;
   }
 
   .education {

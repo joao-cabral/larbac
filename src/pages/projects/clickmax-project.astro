@@ -18,18 +18,32 @@ const phases = [
   {
     period: '2026 — atual',
     title: 'Fullstack e IA aplicada',
-    text: 'Max, o assistente de IA do Clickmax: tools MCP, motor de sugestões e memória da conta. Também APIs, banco de dados, mensageria e produtos completos, do banco à interface.',
+    text: 'Do banco à interface: tools MCP e canvas do Max, geração e edição de páginas com IA, experimentação A/B, componentes React e confiabilidade do backend.',
     current: true,
   },
 ];
 
 const highlights: CaseHighlight[] = [
   {
+    mock: { source: 'clickmax', kind: 'canvas' },
+    eyebrow: 'IA e colaboração',
+    title: 'Canvas colaborativo do Max',
+    text: 'Um espaço visual ao lado do chat para organizar o trabalho com o assistente e compartilhar o contexto com a equipe.',
+    points: ['Contratos tipados, fontes de dados e validação do conteúdo', 'Persistência em PostgreSQL e compartilhamento por workspace', 'Comentários no canvas e integração com a conversa'],
+  },
+  {
+    mock: { source: 'clickmax', kind: 'experiments' },
+    eyebrow: 'Experimentação de produto',
+    title: 'Testes A/B com variantes por IA',
+    text: 'Evolução dos testes de funis, da criação de uma variante de texto à decisão e à próxima rodada do experimento.',
+    points: ['Variantes geradas por IA e revisão lado a lado', 'Cálculo de amostra, confiança e efeito mínimo detectável', 'Rodadas automáticas com controles de pausa e histórico'],
+  },
+  {
     mock: { source: 'clickmax', kind: 'max' },
     eyebrow: 'IA aplicada',
     title: 'Max, o assistente que executa',
     text: 'Interface de chat do Max e as tools que ele usa para operar a plataforma: consultar dados, criar páginas, montar automações e levar o usuário para a tela certa.',
-    points: ['Tools MCP com contratos tipados, paginação e validação', 'Etapas de execução visíveis no chat e ações sujeitas a aprovação', 'Memória da conta, sessões e onboarding guiado pelo Max', 'Experiência mobile em formato de app de chat'],
+    points: ['Tools MCP com contratos tipados, paginação e validação', 'Integração do Max aos construtores visuais e dashboards', 'Memória da conta, sessões e onboarding guiado', 'Conexões privadas por usuário e suporte a clientes OAuth próprios'],
   },
   {
     mock: { source: 'clickmax', kind: 'suggestions' },
@@ -41,9 +55,9 @@ const highlights: CaseHighlight[] = [
   {
     mock: { source: 'clickmax', kind: 'pages' },
     eyebrow: 'Geração com IA',
-    title: 'Páginas e funis criados por IA',
-    text: 'Pipeline que gera páginas a partir de receitas, valida o resultado e conecta checkout e ofertas antes da publicação.',
-    points: ['Receitas por tipo de página e validação da geração', 'Importação de HTML com estilos, undo/redo e guias de estilo', 'Revisão dos dados na primeira publicação de páginas feitas pela IA'],
+    title: 'Páginas com IA e componentes React',
+    text: 'Geração e edição de páginas conectadas à plataforma, com componentes React e um template de sites integrado ao runtime da Clickmax.',
+    points: ['Edição pontual com IA preservando alterações manuais', 'Captura de leads, checkout, eventos e pixels nas páginas', 'Manifesto com componentes e relações entre rotas', 'Template personalizado por segmento e marca'],
   },
   {
     mock: { source: 'clickmax', kind: 'email' },
@@ -69,20 +83,23 @@ const highlights: CaseHighlight[] = [
 ];
 
 const stack = [
-  { group: 'Frontend', items: ['React', 'Next.js', 'TypeScript', 'TanStack', 'Vite', 'GrapesJS', 'Design System'] },
+  { group: 'Frontend e mobile', items: ['React', 'TypeScript', 'TanStack Start', 'Vite', 'GrapesJS', 'React Native', 'Expo', 'Design System'] },
   { group: 'Backend', items: ['Node.js', 'APIs REST', 'OpenAPI', 'Prisma', 'Kysely', 'PostgreSQL', 'AMQP'] },
-  { group: 'IA', items: ['Agentes', 'MCP', 'Tool calling', 'Skills e base de conhecimento'] },
+  { group: 'IA e experimentação', items: ['Agentes', 'MCP', 'Tool calling', 'Geração de páginas', 'Testes A/B'] },
   { group: 'Qualidade', items: ['Testes unitários', 'E2E', 'Code review', 'Sentry', 'CI/CD', 'Feature flags'] },
 ];
 
 const foundation = {
-  title: 'Base que sustenta as entregas',
-  lead: 'A fase inicial continua presente no dia a dia: o monorepo, os componentes compartilhados e as práticas de qualidade são a base para as entregas de IA.',
+  title: 'Além das interfaces de IA',
+  lead: 'O trabalho também passa por integração mobile, experiência de apresentação do produto, operação comercial e confiabilidade da plataforma.',
   items: [
+    { title: 'Site corporativo', text: 'Nova experiência com páginas de produto, soluções e demonstração interativa com dados simulados, além de SEO estruturado e atribuição de afiliados no cadastro.' },
+    { title: 'Aplicativo mobile', text: 'Integração de login web e notificações push no app Expo/React Native, com navegação para a tela relacionada à notificação.' },
+    { title: 'Customer Success', text: 'Eventos de paywall, identificação de abandono e painel administrativo, conectados a processamento assíncrono.' },
+    { title: 'Backend e observabilidade', text: 'Ciclo de vida de conexões PostgreSQL, workers de mensageria e instrumentação do event loop e da fila do pool.' },
     { title: 'Monorepo', text: 'Aplicações, bibliotecas e contratos compartilhados num só lugar, após a migração dos micro frontends.' },
     { title: 'Design System', text: 'Componentes reutilizáveis, como cards de resultado e checklists de onboarding, documentados e testados.' },
     { title: 'Qualidade', text: 'Tipagem estrita, testes unitários e E2E, revisão de código e diagnóstico de erros em produção.' },
-    { title: 'Produção', text: 'CI/CD, rollout por feature flag, observabilidade e sustentação.' },
   ],
 };
 ---

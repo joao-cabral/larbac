@@ -4,12 +4,36 @@
  * Nenhum dado real: apenas formas e textos genéricos.
  */
 interface Props {
-  kind: 'max' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
+  kind: 'max' | 'canvas' | 'experiments' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
 }
 const { kind } = Astro.props;
 ---
 
 <div class={`cx-mock cx-mock--${kind}`} aria-hidden="true">
+  {kind === 'canvas' && (
+    <div class="canvas-preview">
+      <div class="canvas-preview__header"><span>Canvas da campanha</span><em>Compartilhado</em></div>
+      <div class="canvas-preview__grid">
+        <div class="canvas-preview__note"><small>Objetivo</small><strong>Preparar o lançamento</strong><span>Público · Oferta · Próximos passos</span></div>
+        <div class="canvas-preview__note"><small>Plano com o Max</small><span>↳ Revisar a página</span><span>↳ Preparar a campanha</span><span>↳ Validar com a equipe</span></div>
+      </div>
+      <div class="canvas-preview__comment"><b>↳</b><span>Vamos revisar esta etapa juntos.</span></div>
+      <small class="preview-caption">Exemplo ilustrativo · sem dados reais</small>
+    </div>
+  )}
+
+  {kind === 'experiments' && (
+    <div class="experiment-preview">
+      <div class="canvas-preview__header"><span>Experimento de página</span><em>Em revisão</em></div>
+      <div class="experiment-preview__variants">
+        <div><small>A · Original</small><strong>Conheça nossa solução</strong><i></i><i></i><span>Saiba mais</span></div>
+        <div><small>B · Variante com IA</small><strong>Seu próximo passo começa aqui</strong><i></i><i></i><span>Quero conhecer</span></div>
+      </div>
+      <div class="experiment-preview__status"><span>Revisão → Amostra → Decisão</span><b>Ⅱ Pausar</b></div>
+      <small class="preview-caption">Exemplo ilustrativo · sem resultados reais</small>
+    </div>
+  )}
+
   {kind === 'max' && (
     <div class="chat">
       <div class="chat__bubble chat__bubble--user">Recupere as vendas de carrinhos abandonados desta semana</div>
@@ -106,6 +130,23 @@ const { kind } = Astro.props;
   .cx-mock *, .cx-mock *::before { box-sizing: border-box; }
   .cx-mock i, .cx-mock b, .cx-mock em { font-style: normal; }
   .spark { color: var(--accent); }
+
+  .canvas-preview, .experiment-preview { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .canvas-preview__header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .canvas-preview__header em { padding: 3px 7px; border: 1px solid var(--line); border-radius: 20px; color: var(--accent); font-size: 9px; white-space: nowrap; }
+  .canvas-preview__grid, .experiment-preview__variants { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; flex: 1; }
+  .canvas-preview__note, .experiment-preview__variants > div { display: flex; flex-direction: column; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); min-width: 0; }
+  .canvas-preview__note small, .experiment-preview__variants small { color: var(--accent); font-size: 9px; }
+  .canvas-preview__note strong, .experiment-preview__variants strong { font-size: 11px; }
+  .canvas-preview__note span { font-size: 10px; color: var(--muted); }
+  .canvas-preview__comment { display: flex; align-items: center; gap: 8px; font-size: 10px; }
+  .canvas-preview__comment b { color: var(--accent); }
+  .preview-caption { font-size: 8px; color: var(--muted); }
+  .experiment-preview__variants > div:last-child { border-color: #70884e; }
+  .experiment-preview__variants i { display: block; height: 3px; width: 85%; background: var(--line); border-radius: 3px; }
+  .experiment-preview__variants span { align-self: flex-start; margin-top: auto; padding: 4px 7px; border-radius: 4px; background: #344330; color: var(--accent); font-size: 9px; }
+  .experiment-preview__status { display: flex; justify-content: space-between; gap: 6px; font-size: 9px; color: var(--muted); }
+  .experiment-preview__status b { font-weight: 500; white-space: nowrap; }
 
   /* Max — conversa com etapas de ferramentas */
   .chat { display: flex; flex-direction: column; gap: 12px; height: 100%; }
