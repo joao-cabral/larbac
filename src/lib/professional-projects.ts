@@ -15,7 +15,7 @@ export const professionalProjects: ProfessionalProject[] = [
   {
     title: 'Clickmax', company: 'Bilhon', period: '2024 — agora',
     description: 'Plataforma all-in-one de marketing, vendas e IA, com páginas, checkouts, CRM, automações, afiliados e o assistente Max.',
-    contribution: 'Fullstack com IA aplicada: tools MCP e motor de sugestões do Max, páginas geradas por IA, editor de e-mail e Mercado de afiliação.',
+    contribution: 'Fullstack e IA aplicada: tools MCP, canvas colaborativo do Max, testes A/B com IA e componentes React para páginas e checkout.',
     href: '/projects/clickmax-project', website: 'https://clickmax.io/',
     flow: 'clickmax', featured: true, current: true,
   },

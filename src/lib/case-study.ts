@@ -1,6 +1,6 @@
 import type { CaseMockKind } from './case-mock';
 
-export type ClickmaxKind = 'max' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
+export type ClickmaxKind = 'max' | 'canvas' | 'experiments' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
 
 export interface CaseFact { label: string; value: string; href?: string; }
 export interface CasePhase { period: string; title: string; text: string; current?: boolean; }
