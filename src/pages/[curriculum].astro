@@ -49,13 +49,10 @@ const phone = process.env.CV_PHONE;
 
   <header class="cv-header">
     <h1>{cv.name}</h1>
-    <p class="cv-role">{cv.title}</p>
+    <p class="cv-role">{cv.title} <span aria-hidden="true">·</span> {cv.location}</p>
     <ul class="cv-contact" aria-label={cv.labels.contact}>
-      <li>{cv.location}</li>
       {phone && <li><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a></li>}
       <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
-    </ul>
-    <ul class="cv-contact" aria-label="Links">
       <li><a href={`https://larbac.me${home}`}>larbac.me</a></li>
       <li><a href={PROFILE_LINKS.github}>github.com/joao-cabral</a></li>
       <li><a href={PROFILE_LINKS.linkedin}>linkedin.com/in/joão-cabral</a></li>
