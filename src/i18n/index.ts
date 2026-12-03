@@ -34,7 +34,8 @@ export const ui = {
     mainNav: 'Navegação principal',
     homeLink: 'Ir para a página inicial',
     nav: { work: 'Trabalhos', posts: 'Posts', uses: 'Uses', source: 'Source' },
-    switchLanguage: { label: 'EN', title: 'Read in English', lang: 'en', flag: 'circle-flags:us' },
+    // Mostra o idioma atual; o clique leva para o outro (title/hreflang).
+    switchLanguage: { label: 'PT', title: 'Read in English', lang: 'en', flag: 'circle-flags:br' },
     allWork: 'Todos os trabalhos',
     phasesTitle: 'Como meu escopo evoluiu',
     highlightsTitle: 'O que desenvolvi',
@@ -53,7 +54,7 @@ export const ui = {
     mainNav: 'Main navigation',
     homeLink: 'Go to the homepage',
     nav: { work: 'Work', posts: 'Posts', uses: 'Uses', source: 'Source' },
-    switchLanguage: { label: 'PT', title: 'Ler em português', lang: 'pt-BR', flag: 'circle-flags:br' },
+    switchLanguage: { label: 'EN', title: 'Ler em português', lang: 'pt-BR', flag: 'circle-flags:us' },
     allWork: 'All work',
     phasesTitle: 'How my scope evolved',
     highlightsTitle: 'What I built',
