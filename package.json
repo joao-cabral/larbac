@@ -17,6 +17,7 @@
     "@astrojs/check": "^0.4.1",
     "@astrojs/react": "3.6.3",
     "@astrojs/sitemap": "3.1.6",
+    "@iconify-json/circle-flags": "^1.2.15",
     "@iconify-json/mdi": "^1.1.64",
     "@iconify-json/simple-icons": "^1.2.100",
     "astro": "^4.1.2",

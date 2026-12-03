@@ -56,7 +56,8 @@ const switchHref = localizePath(pathname, otherLocale);
         title={t.switchLanguage.title}
         aria-label={t.switchLanguage.title}
       >
-        {t.switchLanguage.label}
+        <Icon name={t.switchLanguage.flag} class="lang-switch__flag" aria-hidden="true" />
+        <span>{t.switchLanguage.label}</span>
       </a>
     </nav>
   </div>
@@ -153,8 +154,15 @@ const switchHref = localizePath(pathname, otherLocale);
   }
 
   nav a.lang-switch {
+    gap: 6px;
     font-size: 0.78rem;
     letter-spacing: 0.04em;
+  }
+
+  .lang-switch__flag {
+    width: 16px;
+    height: 16px;
+    flex: none;
   }
 
   .source-link svg {
