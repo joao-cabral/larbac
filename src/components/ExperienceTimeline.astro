@@ -135,7 +135,7 @@ const experiences = source.map((experience) => ({
   .timeline {
     position: relative;
     display: grid;
-    gap: 18px;
+    gap: 28px;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -143,8 +143,8 @@ const experiences = source.map((experience) => ({
 
   .timeline::before {
     position: absolute;
-    top: 28px;
-    bottom: 28px;
+    top: 8px;
+    bottom: 8px;
     left: 7px;
     width: 1px;
     background: linear-gradient(#8bae94, #dce5d9);
@@ -160,7 +160,7 @@ const experiences = source.map((experience) => ({
   .timeline__node {
     position: absolute;
     z-index: 1;
-    top: 27px;
+    top: 6px;
     left: 2px;
     width: 11px;
     height: 11px;
@@ -176,19 +176,10 @@ const experiences = source.map((experience) => ({
     box-shadow: 0 0 0 5px #eaf3e9;
   }
 
+  /* Sem caixa: o texto fica direto ao lado da linha do tempo. */
   .timeline__card {
     min-width: 0;
-    padding: clamp(18px, 2.6vw, 26px);
-    border: 1px solid #e1e7df;
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 3px 10px rgb(32 40 32 / 2%);
     overflow-wrap: anywhere;
-  }
-
-  .is-current .timeline__card {
-    border-color: #c9ddca;
-    background: linear-gradient(110deg, #f5faf3, #fff 75%);
   }
 
   .timeline__header {
@@ -253,17 +244,13 @@ const experiences = source.map((experience) => ({
     }
 
     .timeline {
-      gap: 14px;
+      gap: 22px;
     }
 
     .timeline__item {
       padding-left: 25px;
     }
 
-    .timeline__card {
-      padding: 17px 14px;
-      border-radius: 14px;
-    }
 
     .timeline__header {
       gap: 10px;
