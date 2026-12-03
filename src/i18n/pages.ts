@@ -8,7 +8,7 @@ export const pageCopy = {
       eyebrow: 'Software engineer · Manaus, BR',
       portraitAlt: 'Retrato de João Cabral',
       intro:
-        'Engenheiro de Software Fullstack/Mobile com mais de 7 anos construindo produtos web, mobile e desktop. Uno arquitetura, performance e visão de produto para entregar soluções escaláveis, da concepção à produção.',
+        'Engenheiro de Software Full Stack Sênior com mais de 7 anos construindo produtos web, mobile e desktop. Uno arquitetura, performance e visão de produto para entregar soluções escaláveis, da concepção à produção.',
       profileLinks: 'Links profissionais',
       curriculum: 'Currículo',
       portfolio: 'Portfólio',
@@ -79,7 +79,7 @@ export const pageCopy = {
       eyebrow: 'Software engineer · Manaus, BR',
       portraitAlt: 'Portrait of João Cabral',
       intro:
-        'Fullstack/Mobile Software Engineer with 7+ years building web, mobile and desktop products. I bring together architecture, performance and product sense to ship scalable solutions, from concept to production.',
+        'Senior Full Stack Software Engineer with 7+ years building web, mobile and desktop products. I bring together architecture, performance and product sense to ship scalable solutions, from concept to production.',
       profileLinks: 'Professional links',
       curriculum: 'Resume',
       portfolio: 'Portfolio',
