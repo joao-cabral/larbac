@@ -11,6 +11,7 @@
     "build": "astro check && astro build && node scripts/build-markdown.mjs && node scripts/resume-to-pdf.mjs",
     "preview": "astro preview",
     "cv:privado": "node scripts/private-cv.mjs",
+    "test": "TIMELINE_BASE_URL=${PORTFOLIO_URL:-http://127.0.0.1:4321} CLICKMAX_CONTENT_BASE_URL=${PORTFOLIO_URL:-http://127.0.0.1:4321} node --test --test-concurrency=2 scripts/*.test.mjs",
     "astro": "astro"
   },
   "dependencies": {

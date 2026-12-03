@@ -60,6 +60,22 @@ Os textos ficam em `src/i18n/` e, nos estudos de caso, em `src/case-studies/`.
 O currículo usa `/curriculo` e `/curriculum`. Rotas inexistentes em `/en/`
 mostram a 404 em inglês.
 
+## Testes
+
+Os testes em `scripts/*.test.mjs` abrem o site no Chrome, então precisam do
+build servido pelo mesmo Nginx da produção em `http://127.0.0.1:4321`:
+
+```bash
+pnpm run build
+docker run -d --rm --name larbac-local -p 4321:80 \
+  -v "$PWD/dist:/srv/larbac/current/dist:ro" \
+  -v "$PWD/deploy/nginx.conf:/etc/nginx/conf.d/default.conf:ro" \
+  nginx:1.28-alpine
+pnpm test
+```
+
+Para testar outro endereço, use `PORTFOLIO_URL=http://... pnpm test`.
+
 ## Currículo com telefone
 
 O telefone não fica no repositório nem no site publicado. Para gerar os PDFs

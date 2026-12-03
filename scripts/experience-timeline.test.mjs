@@ -4,10 +4,11 @@ import { existsSync } from 'node:fs';
 import test from 'node:test';
 
 const componentUrl = new URL('../src/components/ExperienceTimeline.astro', import.meta.url);
+const pagesUrl = new URL('../src/i18n/pages.ts', import.meta.url);
 const expected = [
-  ['Bilhon', '2024 — agora', 'Engenheiro de Software', 'Desenvolvimento fullstack e evolução arquitetural de uma plataforma SaaS em monorepo, da componentização e integrações à sustentação em produção.'],
-  ['RepareCar', '2025 · 2026', 'Engenheiro de Software · Freelance', 'Atuei no frontend e em evoluções do backend da plataforma, desenvolvendo fluxos de ordens de serviço, checklists, orçamentos, gestão de pátio e portal do cliente.'],
-  ['Kasco P&D', '2022 — 2024', 'Engenheiro de Software', 'Liderança técnica e desenvolvimento de soluções web, desktop e mobile para o setor agro.'],
+  ['Bilhon', '2024 — agora', 'Engenheiro de Software Fullstack · IA aplicada', 'Desenvolvimento fullstack e IA aplicada no Clickmax: tools MCP, canvas colaborativo do Max, testes A/B com IA, componentes React para páginas e checkout, editores visuais e observabilidade do backend.'],
+  ['RepareCar', '2025 — 2026', 'Engenheiro de Software · Freelance', 'Atuei no frontend e em evoluções do backend da plataforma, desenvolvendo fluxos de ordens de serviço, checklists, orçamentos, gestão de pátio e portal do cliente.'],
+  ['Kasco P&D', '2021 — 2025', 'Engenheiro de Software · Meio período', 'Liderança técnica e desenvolvimento de soluções web, desktop e mobile para o setor agro.'],
   ['Grupo ICTS', '2021 — 2023', 'Engenheiro de Software', 'Produtos web e mobile para sensoriamento IoT e acompanhamento de rotas em tempo real.'],
   ['Sidia', '2019 — 2021', 'Desenvolvedor de Testes', 'Automação de testes e ferramentas internas para os principais dispositivos Samsung.'],
 ];
@@ -19,22 +20,28 @@ test('shared component exposes an accessible semantic timeline', async () => {
   assert.match(source, /class=["']experience-timeline["']/);
   assert.match(source, /<ol\s[^>]*class=["']timeline["']/);
   assert.match(source, /<li\s[^>]*class:list=\{\[["']timeline__item["']/);
-  assert.match(source, /aria-label=["']Experiência profissional["']/);
+  // Rótulos vêm de src/i18n/pages.ts (pt e en).
+  assert.match(source, /aria-label=\{copy\.label\}/);
+  assert.match(source, /<h2>\{copy\.title\}<\/h2>/);
+  const pages = await readFile(pagesUrl, 'utf8');
+  for (const term of ["label: 'Experiência profissional'", "title: 'Experiência'", "label: 'Professional experience'", "title: 'Experience'"]) {
+    assert.ok(pages.includes(term), term);
+  }
   assert.doesNotMatch(source, /Trajetória/);
-  assert.match(source, />Experiência</);
 });
 
-test('preserves the five experiences and marks only Bilhon ongoing', async () => {
+test('preserves the five experiences and marks only Bilhon as current', async () => {
   const source = await readFile(componentUrl, 'utf8');
   let previous = -1;
   for (const [company, period, role, description] of expected) {
     const position = source.indexOf(`company: "${company}"`);
     assert.ok(position > previous, `${company} must follow the previous experience`);
     previous = position;
-    for (const value of [period, role, description]) assert.ok(source.includes(value), value);
+    for (const value of [period, role, description]) assert.ok(source.includes(`pt: "${value}"`), value);
   }
+  // Cada experiência tem a versão em inglês ao lado da portuguesa.
+  assert.equal((source.match(/\ben: "/g) ?? []).length, expected.length * 3);
   assert.equal((source.match(/current: true/g) ?? []).length, 1);
-  assert.match(source, /Em andamento/);
   assert.match(source, /@media/);
 });
 
@@ -62,7 +69,6 @@ test('home renders the timeline responsively; Trabalhos contains only the projec
             role: item.querySelector('.timeline__role')?.textContent.trim(),
             description: item.querySelector('.timeline__description')?.textContent.trim(),
             current: item.classList.contains('is-current'),
-            badge: item.querySelector('.timeline__badge')?.textContent.trim() ?? null,
           })),
           fits: Array.from(root.querySelectorAll('.timeline__card')).every((card) => {
             const bounds = card.getBoundingClientRect();
@@ -70,8 +76,8 @@ test('home renders the timeline responsively; Trabalhos contains only the projec
           }),
         }));
         assert.equal(result.heading, 'Experiência');
-        assert.deepEqual(result.entries, expected.map(([company, period, role, description], index) => ({
-          company, period, role, description, current: company === 'Bilhon', badge: company === 'Bilhon' ? 'Em andamento' : null,
+        assert.deepEqual(result.entries, expected.map(([company, period, role, description]) => ({
+          company, period, role, description, current: company === 'Bilhon',
         })));
         assert.ok(result.fits, `${pathname} cards overflow at ${width}px`);
       }

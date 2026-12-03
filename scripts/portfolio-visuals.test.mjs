@@ -35,21 +35,25 @@ test('as duas coleções profissionais usam fluxos vetoriais, sem GIFs', async (
   } finally { await browser.close(); }
 });
 
-test('issoeseu aparece na inicial; issoeseu e Cabral 3D Lab aparecem em Trabalhos', async () => {
+test('Ar Manaus aparece na inicial; Ar Manaus e Cabral 3D Lab aparecem em Trabalhos, nos dois idiomas', async () => {
   const systemChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
   const browser = await puppeteer.launch({ headless: true, executablePath: process.env.PUPPETEER_EXECUTABLE_PATH ?? (existsSync(systemChrome) ? systemChrome : undefined) });
   try {
-    for (const route of ['/', '/trabalhos/']) {
-      const page = await browser.newPage();
-      await page.goto(`${base}${route}`, { waitUntil: 'networkidle0' });
-      const hrefs = route === '/' ? ['https://ar.issoeseu.com/'] : ['https://ar.issoeseu.com/', 'https://shop.cabral3dlab.com/'];
-      const section = route === '/' ? '.projects-section' : '.personal-projects-section';
-      for (const href of hrefs) {
-        const link = await page.$(`${section} a[href="${href}"]`);
-        assert.ok(link, `${route}: projeto pessoal ${href} ausente`);
-        assert.equal(await link.evaluate(el => el.target), '_blank');
+    for (const prefix of ['', '/en']) {
+      for (const route of ['/', '/trabalhos/']) {
+        const page = await browser.newPage();
+        await page.goto(`${base}${prefix}${route}`, { waitUntil: 'networkidle0' });
+        // Os cards pessoais levam ao estudo de caso interno, na mesma aba e no mesmo idioma.
+        const slugs = route === '/' ? ['ar-manaus-project'] : ['ar-manaus-project', 'cabral3dlab-project'];
+        const section = route === '/' ? '.projects-section' : '.personal-projects-section';
+        for (const slug of slugs) {
+          const href = `${prefix}/projects/${slug}`;
+          const link = await page.$(`${section} a[href="${href}"]`);
+          assert.ok(link, `${prefix}${route}: projeto pessoal ${href} ausente`);
+          assert.equal(await link.evaluate(el => el.target), '');
+        }
+        await page.close();
       }
-      await page.close();
     }
   } finally { await browser.close(); }
 });
