@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import Document from '../layouts/document.astro';
 import { PROFILE_LINKS } from '../lib/site';
+import { localizePath } from '../i18n';
 import '../styles/curriculum.css';
 
 export async function getStaticPaths() {
@@ -15,6 +16,7 @@ export async function getStaticPaths() {
 
 const { data: cv, cvs } = Astro.props;
 const others = cvs.filter((other) => other.data.id !== cv.id);
+const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
 ---
 
 <Document
@@ -39,7 +41,7 @@ const others = cvs.filter((other) => other.data.id !== cv.id);
     ))}
     <a href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
     <a href={`/${cv.id}.md`}>Markdown</a>
-    <a href="/">{cv.labels.home}</a>
+    <a href={home}>{cv.labels.home}</a>
   </nav>
 
   <header class="cv-header">
@@ -51,7 +53,7 @@ const others = cvs.filter((other) => other.data.id !== cv.id);
       <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
     </ul>
     <ul class="cv-contact" aria-label="Links">
-      <li><a href="https://larbac.me">larbac.me</a></li>
+      <li><a href={`https://larbac.me${home}`}>larbac.me</a></li>
       <li><a href={PROFILE_LINKS.github}>github.com/joao-cabral</a></li>
       <li><a href={PROFILE_LINKS.linkedin}>linkedin.com/in/joão-cabral</a></li>
     </ul>

@@ -1,20 +1,51 @@
 ---
 import { Icon } from "astro-icon/components";
+import { getLocale } from "../i18n";
 
-const flows = {
-  clickmax: { label: "Funil de vendas", accent: "#a7d7ff", nodes: ["Páginas", "Automação", "Vendas"], icons: ["web", "source-branch", "credit-card"], caption: "CONECTAR · AUTOMATIZAR · CONVERTER" },
-  reparecar: { label: "Jornada de uma ordem de serviço", accent: "#ffb38f", nodes: ["Entrada", "Serviço", "Entrega"], icons: ["car-wrench", "cog", "check-decagram"], caption: "DO ATENDIMENTO À ENTREGA" },
-  routes: { label: "Fluxo de acompanhamento de rotas", accent: "#c5bbff", nodes: ["Veículo", "Localização", "Operação"], icons: ["car-wrench", "map-marker", "cellphone"], caption: "ROTAS · POSIÇÃO · ACOMPANHAMENTO" },
-  iot: { label: "Fluxo de monitoramento IoT", accent: "#8de2b0", nodes: ["Sensores", "MQTT", "Monitoramento"], icons: ["access-point", "cloud-outline", "chart-line"], caption: "DO MUNDO FÍSICO AO DIGITAL" },
-  automation: { label: "Fluxo de automação de qualidade", accent: "#e0e893", nodes: ["Código", "Testes", "Validação"], icons: ["source-branch", "test-tube", "check-decagram"], caption: "MENOS ETAPAS MANUAIS. MAIS QUALIDADE." },
-  air: { label: "Dados ambientais e qualidade do ar", accent: "#8de2b0", nodes: ["Sensores", "Dados", "Mapa do ar"], icons: ["weather-windy", "database", "map-marker"], caption: "DADOS ABERTOS · IMPACTO LOCAL" },
-  print: { label: "Da criação 3D à loja", accent: "#f4bf8a", nodes: ["Criação", "Impressão 3D", "Loja"], icons: ["cog", "printer-3d-nozzle", "cart"], caption: "IDEIAS QUE GANHAM FORMA" },
+const styles = {
+  clickmax: { accent: "#a7d7ff", icons: ["web", "source-branch", "credit-card"] },
+  reparecar: { accent: "#ffb38f", icons: ["car-wrench", "cog", "check-decagram"] },
+  routes: { accent: "#c5bbff", icons: ["car-wrench", "map-marker", "cellphone"] },
+  iot: { accent: "#8de2b0", icons: ["access-point", "cloud-outline", "chart-line"] },
+  automation: { accent: "#e0e893", icons: ["source-branch", "test-tube", "check-decagram"] },
+  air: { accent: "#8de2b0", icons: ["weather-windy", "database", "map-marker"] },
+  print: { accent: "#f4bf8a", icons: ["cog", "printer-3d-nozzle", "cart"] },
 };
-interface Props { kind: keyof typeof flows; }
-const flow = flows[Astro.props.kind];
+type FlowText = { label: string; nodes: string[]; caption: string };
+const text: Record<"pt" | "en", { illustration: string; footnote: string; flows: Record<keyof typeof styles, FlowText> }> = {
+  pt: {
+    illustration: "Ilustração",
+    footnote: "FLUXO DO PRODUTO",
+    flows: {
+      clickmax: { label: "Funil de vendas", nodes: ["Páginas", "Automação", "Vendas"], caption: "CONECTAR · AUTOMATIZAR · CONVERTER" },
+      reparecar: { label: "Jornada de uma ordem de serviço", nodes: ["Entrada", "Serviço", "Entrega"], caption: "DO ATENDIMENTO À ENTREGA" },
+      routes: { label: "Fluxo de acompanhamento de rotas", nodes: ["Veículo", "Localização", "Operação"], caption: "ROTAS · POSIÇÃO · ACOMPANHAMENTO" },
+      iot: { label: "Fluxo de monitoramento IoT", nodes: ["Sensores", "MQTT", "Monitoramento"], caption: "DO MUNDO FÍSICO AO DIGITAL" },
+      automation: { label: "Fluxo de automação de qualidade", nodes: ["Código", "Testes", "Validação"], caption: "MENOS ETAPAS MANUAIS. MAIS QUALIDADE." },
+      air: { label: "Dados ambientais e qualidade do ar", nodes: ["Sensores", "Dados", "Mapa do ar"], caption: "DADOS ABERTOS · IMPACTO LOCAL" },
+      print: { label: "Da criação 3D à loja", nodes: ["Criação", "Impressão 3D", "Loja"], caption: "IDEIAS QUE GANHAM FORMA" },
+    },
+  },
+  en: {
+    illustration: "Illustration",
+    footnote: "PRODUCT FLOW",
+    flows: {
+      clickmax: { label: "Sales funnel", nodes: ["Pages", "Automation", "Sales"], caption: "CONNECT · AUTOMATE · CONVERT" },
+      reparecar: { label: "Journey of a work order", nodes: ["Check-in", "Service", "Delivery"], caption: "FROM CHECK-IN TO DELIVERY" },
+      routes: { label: "Route tracking flow", nodes: ["Vehicle", "Location", "Operations"], caption: "ROUTES · POSITION · TRACKING" },
+      iot: { label: "IoT monitoring flow", nodes: ["Sensors", "MQTT", "Monitoring"], caption: "FROM THE PHYSICAL WORLD TO DIGITAL" },
+      automation: { label: "Quality automation flow", nodes: ["Code", "Tests", "Validation"], caption: "FEWER MANUAL STEPS. MORE QUALITY." },
+      air: { label: "Environmental data and air quality", nodes: ["Sensors", "Data", "Air map"], caption: "OPEN DATA · LOCAL IMPACT" },
+      print: { label: "From 3D design to the shop", nodes: ["Design", "3D printing", "Shop"], caption: "IDEAS THAT TAKE SHAPE" },
+    },
+  },
+};
+interface Props { kind: keyof typeof styles; }
+const locale = getLocale(Astro.url);
+const flow = { ...styles[Astro.props.kind], ...text[locale].flows[Astro.props.kind] };
 ---
 
-<svg class="project-flow" viewBox="0 0 440 220" role="img" aria-label={`Ilustração: ${flow.label}`} style={`--flow-accent: ${flow.accent}`}>
+<svg class="project-flow" viewBox="0 0 440 220" role="img" aria-label={`${text[locale].illustration}: ${flow.label}`} style={`--flow-accent: ${flow.accent}`}>
   <title>{flow.label}</title>
   <rect class="flow-background" width="440" height="220" />
   <g class="flow-grid" aria-hidden="true">
@@ -39,7 +70,7 @@ const flow = flows[Astro.props.kind];
   })}
   <g class="flow-footnote" aria-hidden="true">
     <circle cx="29" cy="202" r="3" />
-    <text x="40" y="205">FLUXO DO PRODUTO</text>
+    <text x="40" y="205">{text[locale].footnote}</text>
     <text x="412" y="205" text-anchor="end">→</text>
   </g>
 </svg>

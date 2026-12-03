@@ -3,8 +3,10 @@ import ProjectIllustration from './ProjectIllustration.astro';
 import ProductShowcase from './ProductShowcase.astro';
 import ExternalIcon from './ExternalIcon.astro';
 import type { ProfessionalProject } from '../lib/professional-projects';
+import { useTranslations } from '../i18n';
 interface Props { project: ProfessionalProject; headingLevel?: 'h2' | 'h3'; }
 const { project, headingLevel: Heading = 'h3' } = Astro.props;
+const { t } = useTranslations(Astro.url);
 ---
 <article class:list={['professional-card', 'work-card', `professional-card--${project.flow}`, { 'is-featured': project.featured }]}>
   <div class="professional-card__visual">
@@ -16,11 +18,11 @@ const { project, headingLevel: Heading = 'h3' } = Astro.props;
     <div class="professional-card__meta">
       <span>{project.company} · {project.period}</span>
     </div>
-    <Heading><a class="professional-card__primary" href={project.href} aria-label={`Ver minha contribuição em ${project.title}`}>{project.title}</a></Heading>
+    <Heading><a class="professional-card__primary" href={project.href} aria-label={t.seeContributionIn(project.title)}>{project.title}</a></Heading>
     <p class="professional-card__description">{project.featured ? project.contribution : project.description}</p>
     <div class="professional-card__actions">
-      <span class="professional-card__cta" aria-hidden="true">Ver minha contribuição <span>→</span></span>
-      {project.website && <a class="professional-card__external" href={project.website} target="_blank" rel="noopener noreferrer" aria-label={`Visitar site do ${project.title} (abre em nova aba)`}>Visitar site<ExternalIcon /></a>}
+      <span class="professional-card__cta" aria-hidden="true">{t.seeContribution} <span>→</span></span>
+      {project.website && <a class="professional-card__external" href={project.website} target="_blank" rel="noopener noreferrer" aria-label={t.visitSiteOf(project.title)}>{t.visitSite}<ExternalIcon /></a>}
     </div>
   </div>
 </article>

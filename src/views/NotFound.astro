@@ -1,0 +1,110 @@
+---
+import SectionLayout from "../layouts/sectionLayout.astro";
+import { CURRICULUM_PATH, getLocale, localizePath } from "../i18n";
+import { pageCopy } from "../i18n/pages";
+
+const locale = getLocale(Astro.url);
+const copy = pageCopy[locale].notFound;
+const links = [
+  { href: localizePath("/", locale), label: copy.links.home },
+  { href: localizePath("/trabalhos", locale), label: copy.links.work },
+  { href: CURRICULUM_PATH[locale], label: copy.links.curriculum },
+  { href: CURRICULUM_PATH[locale === "pt" ? "en" : "pt"], label: copy.links.other },
+];
+---
+
+<SectionLayout
+  title={copy.title}
+  eyebrow={copy.eyebrow}
+  description={copy.description}
+  markdown={false}
+  noindex
+>
+  <section class="not-found">
+    <div class="not-found__mark" aria-hidden="true">404</div>
+    <p>{copy.kicker}</p>
+    <h2>{copy.heading}</h2>
+    <nav aria-label={copy.navLabel}>
+      {links.map((link) => <a href={link.href}>{link.label}</a>)}
+    </nav>
+    <div class="not-found__ai">
+      {copy.ai} <a href="/llms.txt">/llms.txt</a>.
+    </div>
+  </section>
+</SectionLayout>
+
+<style lang="scss">
+  .not-found {
+    min-height: 380px;
+    padding: clamp(28px, 6vw, 64px);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    border: 1px dashed #c9ccc5;
+    border-radius: 30px;
+    background: #eceee9;
+  }
+
+  .not-found__mark {
+    margin-bottom: 30px;
+    padding: 14px 18px;
+    border-radius: 22px;
+    background: #171816;
+    color: #83d8a2;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    transform: rotate(-4deg);
+  }
+
+  .not-found > p {
+    margin: 0 0 10px;
+    color: #258753;
+    font-size: 0.72rem;
+    font-weight: 780;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .not-found h2 {
+    max-width: 680px;
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  nav a {
+    padding: 12px 16px;
+    border-radius: 999px;
+    background: #fff;
+    color: #171816;
+    font-size: 0.8rem;
+    font-weight: 720;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    background: #171816;
+    color: #fff;
+  }
+
+  .not-found__ai {
+    margin-top: 28px;
+    color: #6b6f69;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+
+  .not-found__ai a {
+    color: #258753;
+  }
+</style>

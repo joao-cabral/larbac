@@ -1,5 +1,6 @@
 ---
-import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, personJsonLd } from '../lib/site';
+import { HTML_LANG, LOCALES, OG_LOCALE, getLocale, localizePath, stripLocale } from '../i18n';
+import { SITE_NAME, SITE_URL, SITE_DESCRIPTION, SITE_DESCRIPTION_EN, personJsonLd } from '../lib/site';
 
 export interface SeoProps {
   title: string;
@@ -13,6 +14,8 @@ export interface SeoProps {
   type?: 'website' | 'profile' | 'article';
   /** Mesma página em outros idiomas, para o hreflang. */
   alternates?: { hreflang: string; href: string }[];
+  /** A página existe em /caminho e /en/caminho: gera o hreflang automaticamente. */
+  translated?: boolean;
   locale?: string;
   person?: boolean;
   noindex?: boolean;
@@ -20,17 +23,25 @@ export interface SeoProps {
 
 type Props = SeoProps;
 
+const pageLocale = getLocale(Astro.url);
+
 const {
   title,
-  description = SITE_DESCRIPTION,
+  description = pageLocale === 'en' ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION,
   markdown,
   image = '/images/joao-cabral.png',
-  imageAlt = 'Retrato de João Cabral',
+  imageAlt = pageLocale === 'en' ? 'Portrait of João Cabral' : 'Retrato de João Cabral',
   imageWidth,
   imageHeight,
   type = 'website',
-  alternates = [],
-  locale = 'pt_BR',
+  translated = false,
+  alternates = translated
+    ? [
+        ...LOCALES.map((locale) => ({ hreflang: HTML_LANG[locale], href: localizePath(stripLocale(Astro.url.pathname), locale) })),
+        { hreflang: 'x-default', href: stripLocale(Astro.url.pathname) },
+      ]
+    : [],
+  locale = OG_LOCALE[pageLocale],
   person = false,
   noindex = false,
 } = Astro.props;

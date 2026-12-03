@@ -5,7 +5,7 @@ import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 
 // Protótipos e páginas sem conteúdo ficam fora do sitemap.
-const SITEMAP_EXCLUDE = ["/instituto-fc-v1", "/instituto-fc-v2", "/instituto-fc-v3", "/posts"];
+const SITEMAP_EXCLUDE = ["/instituto-fc-v1", "/instituto-fc-v2", "/instituto-fc-v3", "/posts", "/en/posts", "/en/404"];
 
 export default defineConfig({
   site: "https://larbac.me",

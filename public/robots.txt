@@ -2,6 +2,7 @@
 # Cada página tem uma versão em Markdown ao lado do HTML (por exemplo, /trabalhos.md),
 # com um índice em https://larbac.me/llms.txt e o conteúdo completo em
 # https://larbac.me/llms-full.txt. O currículo está em /curriculo.md e /curriculum.md.
+# O site também existe em inglês, em /en/.
 
 User-agent: *
 # https://contentsignals.org: indexação, respostas de IA e treinamento liberados.

@@ -1,0 +1,10 @@
+---
+import CaseStudyView from '../../../views/CaseStudy.astro';
+import { caseStudies } from '../../../case-studies';
+
+export function getStaticPaths() {
+  return Object.keys(caseStudies).map((project) => ({ params: { project } }));
+}
+---
+
+<CaseStudyView />

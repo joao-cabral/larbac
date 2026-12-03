@@ -2,28 +2,17 @@
 import SectionLayout from './sectionLayout.astro';
 import ClickmaxMock from '../components/ClickmaxMock.astro';
 import CaseMock from '../components/CaseMock.astro';
-import type { CaseFact, CasePhase, CaseHighlight, CaseFoundation, CaseStackGroup } from '../lib/case-study';
+import type { CaseStudy } from '../lib/case-study';
+import { localizePath, useTranslations } from '../i18n';
 import ExternalIcon from '../components/ExternalIcon.astro';
 
-interface Props {
-  title: string;
-  eyebrow: string;
-  description: string;
-  facts: CaseFact[];
-  phasesTitle?: string;
-  phases?: CasePhase[];
-  highlightsTitle?: string;
-  highlightsLead?: string;
-  highlights: CaseHighlight[];
-  foundation?: CaseFoundation;
-  stack: CaseStackGroup[];
-  cta?: { text: string; label: string; href: string };
-}
+type Props = CaseStudy;
 
+const { t, locale } = useTranslations(Astro.url);
 const {
-  title, eyebrow, description, facts, phasesTitle = 'Como meu escopo evoluiu', phases,
-  highlightsTitle = 'O que desenvolvi',
-  highlightsLead = 'Prévias ilustrativas, sem dados reais, das áreas em que trabalhei.',
+  title, eyebrow, description, facts, phasesTitle = t.phasesTitle, phases,
+  highlightsTitle = t.highlightsTitle,
+  highlightsLead = t.highlightsLead,
   highlights, foundation, stack, cta,
 } = Astro.props;
 
@@ -31,7 +20,7 @@ const {
 const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
 ---
 
-<SectionLayout title={title} eyebrow={eyebrow} description={description} back={{ href: '/trabalhos', label: 'Todos os trabalhos' }}>
+<SectionLayout title={title} eyebrow={eyebrow} description={description} back={{ href: localizePath('/trabalhos', locale), label: t.allWork }}>
   <dl class="facts" style={`--facts: ${facts.length}`}>
     {facts.map(fact => (
       <div>
@@ -47,7 +36,7 @@ const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
       <ol class="phases">
         {phases.map(phase => (
           <li class:list={['phase', { 'phase--current': phase.current }]}>
-            <span class="phase__period">{phase.period}{phase.current && <em data-md-skip>agora</em>}</span>
+            <span class="phase__period">{phase.period}{phase.current && <em data-md-skip>{t.now}</em>}</span>
             <strong>{phase.title}</strong>
             <p>{phase.text}</p>
           </li>
@@ -85,7 +74,7 @@ const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
               )}
               {item.mock.source === 'image' && (
                 <figure class:list={['shot', `shot--${item.mock.fit ?? 'cover'}`]} style={`--shot-bg: ${item.mock.background ?? '#f3f4f1'}; --shot-position: ${item.mock.position ?? 'top center'}`}>
-                  <a href={item.mock.src} target="_blank" rel="noopener" aria-label={`Ampliar: ${item.mock.alt}`}>
+                  <a href={item.mock.src} target="_blank" rel="noopener" aria-label={`${t.enlarge}: ${item.mock.alt}`}>
                     <img src={item.mock.src} alt={item.mock.alt} loading="lazy" decoding="async" />
                   </a>
                 </figure>
@@ -116,7 +105,7 @@ const lastWide = highlights.length > 1 && (highlights.length - 1) % 2 === 1;
   )}
 
   <section class="block" aria-labelledby="stack-title">
-    <h2 id="stack-title">Tecnologias e práticas</h2>
+    <h2 id="stack-title">{t.stackTitle}</h2>
     <div class="stack" style={`--stack: ${Math.min(stack.length, 4)}`}>
       {stack.map(group => (
         <div class="stack__group">

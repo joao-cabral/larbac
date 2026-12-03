@@ -4,15 +4,16 @@ import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 import Header from '../components/header.astro';
 import Seo from '../components/Seo.astro';
 import type { SeoProps } from '../components/Seo.astro';
+import { HTML_LANG, getLocale } from '../i18n';
 import '../styles/index.scss';
 
 interface Props extends Omit<SeoProps, 'title'> {
 	title: string;
 	header: boolean;
-	lang?: string;
 }
 
-const { title, header = false, lang = 'pt-BR', ...seo } = Astro.props;
+const { title, header = false, translated = true, ...seo } = Astro.props;
+const lang = HTML_LANG[getLocale(Astro.url)];
 ---
 
 <html lang={lang}>
@@ -26,7 +27,7 @@ const { title, header = false, lang = 'pt-BR', ...seo } = Astro.props;
 		<meta name="generator" content={Astro.generator} />
 
 		<title>{title}</title>
-		<Seo title={title} {...seo} />
+		<Seo title={title} translated={translated} {...seo} />
 		<GoogleAnalytics />
 
 		<slot name='head' />

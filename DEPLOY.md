@@ -53,6 +53,13 @@ docker logs --tail 100 larbac-web
 curl -I https://larbac.me
 ```
 
+## Idiomas
+
+O português fica na raiz (`/trabalhos`) e o inglês em `/en/` (`/en/trabalhos`).
+Os textos ficam em `src/i18n/` e, nos estudos de caso, em `src/case-studies/`.
+O currículo usa `/curriculo` e `/curriculum`. Rotas inexistentes em `/en/`
+mostram a 404 em inglês.
+
 ## Versões para IA
 
 O build gera, além do HTML:

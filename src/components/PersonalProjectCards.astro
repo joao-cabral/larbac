@@ -2,9 +2,12 @@
 import PersonalProjectIllustration from "./PersonalProjectIllustration.astro";
 import LearningProjectIllustration from "./LearningProjectIllustration.astro";
 import ExternalIcon from "./ExternalIcon.astro";
-import { personalProjects as allProjects } from "../lib/personal-projects";
+import { getPersonalProjects } from "../lib/personal-projects";
+import { useTranslations } from "../i18n";
 interface Props { limit?: number; wide?: boolean; }
 const { limit, wide = false } = Astro.props;
+const { t, locale } = useTranslations(Astro.url);
+const allProjects = getPersonalProjects(locale);
 const projects = limit === undefined ? allProjects : allProjects.slice(0, limit);
 ---
 {projects.map(project => (
@@ -16,7 +19,7 @@ const projects = limit === undefined ? allProjects : allProjects.slice(0, limit)
       <p class="personal-card__category">{project.category}</p>
       <h3>{project.title}{project.href.startsWith('https://') && <ExternalIcon />}</h3>
       <p>{project.description}</p>
-      <span class="personal-card__link">Explorar projeto <span aria-hidden="true">→</span></span>
+      <span class="personal-card__link">{t.exploreProject} <span aria-hidden="true">→</span></span>
     </div>
   </a>
 ))}

@@ -1,56 +1,86 @@
 ---
-const experiences = [
+import { getLocale, type Localized } from "../i18n";
+import { pageCopy } from "../i18n/pages";
+
+const locale = getLocale(Astro.url);
+const copy = pageCopy[locale].experience;
+
+const source: {
+  company: string;
+  role: Localized;
+  period: Localized;
+  start: string;
+  description: Localized;
+  current: boolean;
+}[] = [
   {
     company: "Bilhon",
-    role: "Engenheiro de Software Fullstack · IA aplicada",
-    period: "2024 — agora",
+    role: { pt: "Engenheiro de Software Fullstack · IA aplicada", en: "Fullstack Software Engineer · Applied AI" },
+    period: { pt: "2024 — agora", en: "2024 — now" },
     start: "2024",
-    description:
-      "Desenvolvimento fullstack do Clickmax com foco no Max, o assistente de IA: tools MCP, motor de sugestões, páginas geradas por IA, editor de e-mail e Mercado de afiliação.",
+    description: {
+      pt: "Desenvolvimento fullstack do Clickmax com foco no Max, o assistente de IA: tools MCP, motor de sugestões, páginas geradas por IA, editor de e-mail e Mercado de afiliação.",
+      en: "Fullstack development of Clickmax focused on Max, the AI assistant: MCP tools, suggestion engine, AI-generated pages, email editor and affiliate marketplace.",
+    },
     current: true,
   },
   {
     company: "RepareCar",
-    role: "Engenheiro de Software · Freelance",
-    period: "2025 — 2026",
+    role: { pt: "Engenheiro de Software · Freelance", en: "Software Engineer · Freelance" },
+    period: { pt: "2025 — 2026", en: "2025 — 2026" },
     start: "2025",
-    description:
-      "Atuei no frontend e em evoluções do backend da plataforma, desenvolvendo fluxos de ordens de serviço, checklists, orçamentos, gestão de pátio e portal do cliente.",
+    description: {
+      pt: "Atuei no frontend e em evoluções do backend da plataforma, desenvolvendo fluxos de ordens de serviço, checklists, orçamentos, gestão de pátio e portal do cliente.",
+      en: "Worked on the frontend and backend improvements of the platform, building flows for work orders, checklists, quotes, yard management and the customer portal.",
+    },
     current: false,
   },
   {
     company: "Kasco P&D",
-    role: "Engenheiro de Software · Meio período",
-    period: "2021 — 2025",
+    role: { pt: "Engenheiro de Software · Meio período", en: "Software Engineer · Part-time" },
+    period: { pt: "2021 — 2025", en: "2021 — 2025" },
     start: "2021",
-    description:
-      "Liderança técnica e desenvolvimento de soluções web, desktop e mobile para o setor agro.",
+    description: {
+      pt: "Liderança técnica e desenvolvimento de soluções web, desktop e mobile para o setor agro.",
+      en: "Technical leadership and development of web, desktop and mobile solutions for agribusiness.",
+    },
     current: false,
   },
   {
     company: "Grupo ICTS",
-    role: "Engenheiro de Software",
-    period: "2021 — 2023",
+    role: { pt: "Engenheiro de Software", en: "Software Engineer" },
+    period: { pt: "2021 — 2023", en: "2021 — 2023" },
     start: "2021",
-    description:
-      "Produtos web e mobile para sensoriamento IoT e acompanhamento de rotas em tempo real.",
+    description: {
+      pt: "Produtos web e mobile para sensoriamento IoT e acompanhamento de rotas em tempo real.",
+      en: "Web and mobile products for IoT sensing and real-time route tracking.",
+    },
     current: false,
   },
   {
     company: "Sidia",
-    role: "Desenvolvedor de Testes",
-    period: "2019 — 2021",
+    role: { pt: "Desenvolvedor de Testes", en: "Test Developer" },
+    period: { pt: "2019 — 2021", en: "2019 — 2021" },
     start: "2019",
-    description:
-      "Automação de testes e ferramentas internas para os principais dispositivos Samsung.",
+    description: {
+      pt: "Automação de testes e ferramentas internas para os principais dispositivos Samsung.",
+      en: "Test automation and internal tools for flagship Samsung devices.",
+    },
     current: false,
   },
 ];
+
+const experiences = source.map((experience) => ({
+  ...experience,
+  role: experience.role[locale],
+  period: experience.period[locale],
+  description: experience.description[locale],
+}));
 ---
 
-<section class="experience-timeline" aria-label="Experiência profissional">
+<section class="experience-timeline" aria-label={copy.label}>
   <header class="experience-timeline__heading">
-    <h2>Experiência</h2>
+    <h2>{copy.title}</h2>
   </header>
 
   <ol class="timeline" role="list">

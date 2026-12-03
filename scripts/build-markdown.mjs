@@ -7,7 +7,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import path from 'node:path';
 import { parseHTML } from 'linkedom';
 import TurndownService from 'turndown';
-import { SITE_DESCRIPTION, SITE_NAME } from '../src/lib/site.ts';
+import { SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_NAME } from '../src/lib/site.ts';
 
 const DIST = 'dist';
 
@@ -96,19 +96,36 @@ for (const file of htmlFiles(DIST)) {
   pages.set(href, parseFrontmatter(readFileSync(target, 'utf8')));
 }
 
-const rank = (href) => (PRIORITY.includes(href) ? PRIORITY.indexOf(href) : PRIORITY.length);
-const ordered = [...pages].sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+// Cada idioma com sua própria ordem: home, currículo e trabalhos primeiro.
+const PRIORITY_EN = PRIORITY.map((href) => (href === '/curriculo.md' ? '/curriculum.md' : `/en${href}`));
+const isEnglish = (href) => href.startsWith('/en/') || href === '/curriculum.md';
+const sortPages = (entries, priority) => {
+  const rank = (href) => (priority.includes(href) ? priority.indexOf(href) : priority.length);
+  return entries.sort(([a], [b]) => rank(a) - rank(b) || a.localeCompare(b));
+};
+const portuguese = sortPages([...pages].filter(([href]) => !isEnglish(href)), PRIORITY.filter((href) => href !== '/curriculum.md'));
+const english = sortPages([...pages].filter(([href]) => isEnglish(href)), PRIORITY_EN);
+const ordered = [...portuguese, ...english];
 
-const header = `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n`;
+const list = (entries) =>
+  entries.map(([href, page]) => `- [${page.title}](${href})${page.description ? `: ${page.description}` : ''}`).join('\n');
+
+const header = `# ${SITE_NAME}\n\n> ${SITE_DESCRIPTION}\n\n> ${SITE_DESCRIPTION_EN}\n`;
 
 writeFileSync(
   path.join(DIST, 'llms.txt'),
   `${header}
-Versões em Markdown de cada página ficam ao lado do HTML (por exemplo, /trabalhos.md). O conteúdo completo está em /llms-full.txt.
+Versões em Markdown de cada página ficam ao lado do HTML (por exemplo, /trabalhos.md). O site também existe em inglês, em /en/. O conteúdo completo está em /llms-full.txt.
 
-## Páginas
+Markdown versions of every page live next to the HTML (for example, /en/trabalhos.md). The full content is at /llms-full.txt.
 
-${ordered.map(([href, page]) => `- [${page.title}](${href})${page.description ? `: ${page.description}` : ''}`).join('\n')}
+## Português
+
+${list(portuguese)}
+
+## English
+
+${list(english)}
 `
 );
 
@@ -117,4 +134,4 @@ writeFileSync(
   `${header}\n${ordered.map(([href, page]) => `---\n\nFonte: ${href}\n\n${page.body.trim()}\n`).join('\n')}`
 );
 
-console.log(`llms.txt e llms-full.txt gerados com ${ordered.length} páginas`);
+console.log(`llms.txt e llms-full.txt gerados com ${ordered.length} páginas (${portuguese.length} pt, ${english.length} en)`);
