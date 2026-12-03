@@ -44,12 +44,16 @@ const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" r
   <link slot="head" rel="preload" href="/fonts/source-sans-3/latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <nav class="cv-actions" aria-label={cv.labels.actions}>
-    {others.map((other) => (
-      <a href={`/${other.data.id}/`} lang={other.data.locale} hreflang={other.data.locale}>{other.data.lang}</a>
-    ))}
-    <a {...blank} href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
-    <a {...blank} href={`/${cv.id}.md`}>Markdown</a>
-    <a {...blank} href={home}>{cv.labels.home}</a>
+    <a {...blank} class="cv-actions__start" href={home}>{cv.labels.home}</a>
+    <div class="cv-actions__center">
+      <a {...blank} href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
+      <a {...blank} href={`/${cv.id}.md`}>Markdown</a>
+    </div>
+    <div class="cv-actions__end">
+      {others.map((other) => (
+        <a href={`/${other.data.id}/`} lang={other.data.locale} hreflang={other.data.locale}>{other.data.lang}</a>
+      ))}
+    </div>
   </nav>
 
   <header class="cv-header">
