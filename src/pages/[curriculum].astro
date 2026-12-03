@@ -20,6 +20,10 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
 // O telefone não fica no repositório (que é público): só entra no PDF gerado
 // localmente por `pnpm cv:privado`, que lê o número de .env.private.
 const phone = process.env.CV_PHONE;
+
+// Todos os links da página abrem em nova aba (exceto telefone e e-mail, que abrem apps).
+const blank = { target: '_blank', rel: 'noopener noreferrer' };
+const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" rel="noopener noreferrer" href=');
 ---
 
 <Document
@@ -40,11 +44,11 @@ const phone = process.env.CV_PHONE;
 
   <nav class="cv-actions" aria-label={cv.labels.actions}>
     {others.map((other) => (
-      <a href={`/${other.data.id}`} lang={other.data.locale} hreflang={other.data.locale}>{other.data.lang}</a>
+      <a {...blank} href={`/${other.data.id}`} lang={other.data.locale} hreflang={other.data.locale}>{other.data.lang}</a>
     ))}
-    <a href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
-    <a href={`/${cv.id}.md`}>Markdown</a>
-    <a href={home}>{cv.labels.home}</a>
+    <a {...blank} href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
+    <a {...blank} href={`/${cv.id}.md`}>Markdown</a>
+    <a {...blank} href={home}>{cv.labels.home}</a>
   </nav>
 
   <header class="cv-header">
@@ -53,15 +57,15 @@ const phone = process.env.CV_PHONE;
     <ul class="cv-contact" aria-label={cv.labels.contact}>
       {phone && <li><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a></li>}
       <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
-      <li><a href={`https://larbac.me${home}`}>larbac.me</a></li>
-      <li><a href={PROFILE_LINKS.github}>github.com/joao-cabral</a></li>
-      <li><a href={PROFILE_LINKS.linkedin}>linkedin.com/in/joão-cabral</a></li>
+      <li><a {...blank} href={`https://larbac.me${home}`}>larbac.me</a></li>
+      <li><a {...blank} href={PROFILE_LINKS.github}>github.com/joao-cabral</a></li>
+      <li><a {...blank} href={PROFILE_LINKS.linkedin}>linkedin.com/in/joão-cabral</a></li>
     </ul>
   </header>
 
   <section class="cv-section cv-summary" aria-labelledby="summary">
     <h2 id="summary">{cv.labels.summary}</h2>
-    {cv.about.map((paragraph) => <p set:html={paragraph} />)}
+    {cv.about.map((paragraph) => <p set:html={newTab(paragraph)} />)}
   </section>
 
   <section class="cv-section" aria-labelledby="experience">
@@ -74,10 +78,10 @@ const phone = process.env.CV_PHONE;
             <h3 set:html={experience.title} />
             <span class="cv-dates">{experience.start} – {experience.end}</span>
           </div>
-          {experience.about.map((paragraph) => <p set:html={paragraph} />)}
+          {experience.about.map((paragraph) => <p set:html={newTab(paragraph)} />)}
           {experience.highlights.length > 0 && (
             <ul class="cv-highlights">
-              {experience.highlights.map((highlight) => <li set:html={highlight} />)}
+              {experience.highlights.map((highlight) => <li set:html={newTab(highlight)} />)}
             </ul>
           )}
         </li>
@@ -88,7 +92,7 @@ const phone = process.env.CV_PHONE;
   <section class="cv-section" aria-labelledby="skills">
     <h2 id="skills">{cv.skillsName}</h2>
     <ul class="cv-skills">
-      {cv.skills.map((skill) => <li set:html={skill} />)}
+      {cv.skills.map((skill) => <li set:html={newTab(skill)} />)}
     </ul>
   </section>
 
