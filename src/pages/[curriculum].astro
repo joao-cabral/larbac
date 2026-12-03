@@ -17,6 +17,9 @@ export async function getStaticPaths() {
 const { data: cv, cvs } = Astro.props;
 const others = cvs.filter((other) => other.data.id !== cv.id);
 const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
+// O telefone não fica no repositório (que é público): só entra no PDF gerado
+// localmente por `pnpm cv:privado`, que lê o número de .env.private.
+const phone = process.env.CV_PHONE;
 ---
 
 <Document
@@ -49,7 +52,7 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
     <p class="cv-role">{cv.title}</p>
     <ul class="cv-contact" aria-label={cv.labels.contact}>
       <li>{cv.location}</li>
-      <li><a href={`tel:${cv.phone.replaceAll(' ', '')}`}>{cv.phone}</a></li>
+      {phone && <li><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a></li>}
       <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
     </ul>
     <ul class="cv-contact" aria-label="Links">

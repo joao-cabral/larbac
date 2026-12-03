@@ -1,13 +1,19 @@
 import express from "express";
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import path from "path";
 import puppeteer from "puppeteer";
 
 // Uma versão por idioma: /curriculo (pt-BR) e /curriculum (en).
 const FILENAMES = ["curriculo", "curriculum"];
 
+// Por padrão gera os PDFs e as imagens públicas em dist/. O `pnpm cv:privado`
+// troca a origem e o destino e pula as imagens de compartilhamento.
+const SOURCE_DIR = process.env.CV_SOURCE_DIR ?? "dist";
+const OUTPUT_DIR = process.env.CV_OUTPUT_DIR ?? SOURCE_DIR;
+const WITH_CARDS = process.env.CV_CARDS !== "false";
+
 const app = express();
-app.use(express.static(path.join("dist")));
+app.use(express.static(path.join(SOURCE_DIR)));
 
 const server = app.listen(18347);
 const baseUrl = "http://localhost:18347";
@@ -50,10 +56,12 @@ async function generateCard(url, outputPath) {
   console.log(`Imagem gerada: ${outputPath}`);
 }
 
+mkdirSync(OUTPUT_DIR, { recursive: true });
+
 try {
   for (const name of FILENAMES) {
-    await generatePDF(`${baseUrl}/${name}/`, `dist/${name}.pdf`);
-    await generateCard(`${baseUrl}/${name}.svg`, `dist/${name}.png`);
+    await generatePDF(`${baseUrl}/${name}/`, path.join(OUTPUT_DIR, `${name}.pdf`));
+    if (WITH_CARDS) await generateCard(`${baseUrl}/${name}.svg`, path.join(OUTPUT_DIR, `${name}.png`));
   }
 } finally {
   await browser.close();

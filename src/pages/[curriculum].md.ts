@@ -10,7 +10,7 @@ export const GET: APIRoute<CollectionEntry<'curriculum'>> = ({ props: { data: cv
 
 # ${cv.name}
 
-${cv.title}. ${cv.location} | ${cv.phone} | ${cv.email} | https://larbac.me | ${PROFILE_LINKS.github} | ${PROFILE_LINKS.linkedin}
+${cv.title}. ${cv.location} | ${cv.email} | https://larbac.me | ${PROFILE_LINKS.github} | ${PROFILE_LINKS.linkedin}
 
 ## ${cv.labels.summary}
 

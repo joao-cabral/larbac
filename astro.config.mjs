@@ -9,6 +9,8 @@ const SITEMAP_EXCLUDE = ["/instituto-fc-v1", "/instituto-fc-v2", "/instituto-fc-
 
 export default defineConfig({
   site: "https://larbac.me",
+  // O `pnpm cv:privado` gera um build separado, fora de dist/, só para os PDFs com telefone.
+  outDir: process.env.CV_BUILD_DIR ?? "./dist",
   build: {
     inlineStylesheets: "always",
   },

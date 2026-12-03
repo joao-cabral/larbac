@@ -10,6 +10,7 @@
     "start": "astro dev",
     "build": "astro check && astro build && node scripts/build-markdown.mjs && node scripts/resume-to-pdf.mjs",
     "preview": "astro preview",
+    "cv:privado": "node scripts/private-cv.mjs",
     "astro": "astro"
   },
   "dependencies": {

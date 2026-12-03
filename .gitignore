@@ -16,6 +16,11 @@ pnpm-debug.log*
 # environment variables
 .env
 .env.production
+.env.private
+
+# currículo com telefone, gerado por `pnpm cv:privado`
+.private/
+private/
 
 # macOS-specific files
 .DS_Store

@@ -17,7 +17,6 @@ const curriculum = defineCollection({
     /** Meta description; não deve repetir o título, que os buscadores já mostram ao lado. */
     description: z.string(),
     location: z.string(),
-    phone: z.string(),
     email: z.string(),
     about: z.array(z.string()),
     experienceName: z.string(),

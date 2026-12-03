@@ -60,6 +60,18 @@ Os textos ficam em `src/i18n/` e, nos estudos de caso, em `src/case-studies/`.
 O currículo usa `/curriculo` e `/curriculum`. Rotas inexistentes em `/en/`
 mostram a 404 em inglês.
 
+## Currículo com telefone
+
+O telefone não fica no repositório nem no site publicado. Para gerar os PDFs
+com telefone, usados nas candidaturas, crie `.env.private` (fora do git) com
+`CV_PHONE="+55 92 90000-0000"` e rode:
+
+```bash
+pnpm cv:privado
+```
+
+Os arquivos saem em `private/curriculo.pdf` e `private/curriculum.pdf`.
+
 ## Versões para IA
 
 O build gera, além do HTML:
