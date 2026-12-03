@@ -31,13 +31,23 @@ test('five distinct accessible SVG compositions pass structure and Astro compila
   assert.match(source, /class="project-flow project-illustration"/);
   assert.match(source, /data-project-kind=\{kind\}/);
   assert.match(source, /role="img"/);
-  assert.match(source, /aria-label=\{`Ilustração/);
+  // Os textos vêm do dicionário pt/en no topo do componente; cada desenho só os referencia.
+  assert.match(source, /aria-label=\{label\}/);
+  assert.match(source, /const label = `\$\{text\.illustration\}: \$\{text\.descriptions\[kind\]\}`/);
+  for (const term of ["illustration: 'Ilustração'", "illustration: 'Illustration'"]) assert.ok(source.includes(term), term);
+  const dictionary = source.slice(0, source.indexOf('}[locale];'));
+  const labels = [ /Páginas|Editor/, /Oficina|Serviço/, /Rota|Trajeto/, /Telemetria|Sensor/, /testes/ ];
+  const labelsEn = [ /Pages|Editor/, /Shop|Service/, /Route/, /Telemetry|Sensor/, /tests/ ];
+  for (const [i, kind] of kinds.entries()) {
+    assert.match(dictionary, labels[i], `${kind}: rótulo em português`);
+    assert.match(dictionary, labelsEn[i], `${kind}: rótulo em inglês`);
+  }
+  assert.match(dictionary, /ILUSTRATIV/);
+  assert.match(dictionary, /ILLUSTRATIVE/);
   const geometry = new Set();
-  const labels = [ /Páginas|Editor/, /Oficina|Serviço/, /Rota|Trajeto/, /Telemetria|Sensor/, /Testes|test/ ];
   compositions.forEach((html, i) => {
-    assert.match(html, labels[i]);
+    assert.match(html, /\{(cx|rc|rt|iot|qa)\.[a-zA-Z]+\}/, `${kinds[i]}: textos vindos do dicionário`);
     assert.match(html, /class="[^"]*flow-packet/);
-    assert.match(html, /ilustrativ|ilustração/i);
     assert.doesNotMatch(html, /\bid=|<image|<video|<foreignObject/);
     const paths = [...html.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(m => m[1]);
     assert.ok(paths.length >= 3, `${kinds[i]} should have hand-drawn geometry`);

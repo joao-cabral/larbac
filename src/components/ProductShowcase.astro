@@ -1,28 +1,84 @@
 ---
+import { getLocale } from '../i18n';
+
 interface Props { kind: 'clickmax' | 'reparecar'; }
 const { kind } = Astro.props;
-const clickmax = [
-  { id: 'crm', name: 'CRM', title: 'Relacionamento em um só lugar', description: 'Organização de contatos e acompanhamento da jornada dos clientes.', icon: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z' },
-  { id: 'funnels', name: 'Funis', title: 'Da primeira visita à conversão', description: 'Páginas e ofertas conectadas para compor a jornada de venda.', icon: 'M4 4h6v6H4zM14 14h6v6h-6zM4 14h6v6H4zM7 10v4M10 7h7v7' },
-  { id: 'pages', name: 'Páginas', title: 'Uma presença para cada oferta', description: 'Construção de páginas para apresentar produtos e captar oportunidades.', icon: 'M3 4h18v16H3zM3 8h18M7 12h10M7 16h6' },
-  { id: 'checkout', name: 'Checkout', title: 'O próximo passo é a compra', description: 'Checkout integrado à experiência de venda do produto digital.', icon: 'M3 5h18v14H3zM3 9h18M7 15h4M16 15h1' },
-  { id: 'automations', name: 'Automações', title: 'Jornadas que continuam conectadas', description: 'Automações para conectar etapas e dar continuidade ao relacionamento.', icon: 'm13 2-9 12h7l-1 8 10-12h-7z' },
-  { id: 'affiliates', name: 'Afiliados', title: 'Mais conexões para o produto', description: 'Programa de afiliados integrado ao ecossistema de vendas.', icon: 'm10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0' },
-];
-const reparecar = [
-  { id: 'assessment', name: 'Avaliação', title: 'O cuidado começa na entrada', description: 'Checklists ajudam a registrar as condições do veículo e a organizar o atendimento.', icon: '' },
-  { id: 'budget', name: 'Orçamento', title: 'Clareza antes de executar', description: 'Orçamentos organizam os serviços e apoiam a aprovação pelo cliente.', icon: '' },
-  { id: 'parts', name: 'Peças', title: 'Cada peça no seu contexto', description: 'As peças necessárias ficam ligadas à rotina e às demandas da oficina.', icon: '' },
-  { id: 'execution', name: 'Execução', title: 'A oficina em movimento', description: 'Ordens de serviço e gestão de pátio ajudam a acompanhar a operação.', icon: '' },
-  { id: 'delivery', name: 'Entrega', title: 'Do serviço à entrega do veículo', description: 'O acompanhamento da entrega e o portal do cliente completam a jornada.', icon: '' },
-];
+const locale = getLocale(Astro.url);
+const icons: Record<string, string> = {
+  crm: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M16 3a4 4 0 0 1 0 8M22 21v-2a4 4 0 0 0-3-3.87M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  funnels: 'M4 4h6v6H4zM14 14h6v6h-6zM4 14h6v6H4zM7 10v4M10 7h7v7',
+  pages: 'M3 4h18v16H3zM3 8h18M7 12h10M7 16h6',
+  checkout: 'M3 5h18v14H3zM3 9h18M7 15h4M16 15h1',
+  automations: 'm13 2-9 12h7l-1 8 10-12h-7z',
+  affiliates: 'm10 13 4-4M8 16l-2 2a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0M16 8l2-2a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0',
+};
+const text = {
+  pt: {
+    clickmax: [
+      { id: 'crm', name: 'CRM', title: 'Relacionamento em um só lugar', description: 'Organização de contatos e acompanhamento da jornada dos clientes.' },
+      { id: 'funnels', name: 'Funis', title: 'Da primeira visita à conversão', description: 'Páginas e ofertas conectadas para compor a jornada de venda.' },
+      { id: 'pages', name: 'Páginas', title: 'Uma presença para cada oferta', description: 'Construção de páginas para apresentar produtos e captar oportunidades.' },
+      { id: 'checkout', name: 'Checkout', title: 'O próximo passo é a compra', description: 'Checkout integrado à experiência de venda do produto digital.' },
+      { id: 'automations', name: 'Automações', title: 'Jornadas que continuam conectadas', description: 'Automações para conectar etapas e dar continuidade ao relacionamento.' },
+      { id: 'affiliates', name: 'Afiliados', title: 'Mais conexões para o produto', description: 'Programa de afiliados integrado ao ecossistema de vendas.' },
+    ],
+    reparecar: [
+      { id: 'assessment', name: 'Avaliação', title: 'O cuidado começa na entrada', description: 'Checklists ajudam a registrar as condições do veículo e a organizar o atendimento.' },
+      { id: 'budget', name: 'Orçamento', title: 'Clareza antes de executar', description: 'Orçamentos organizam os serviços e apoiam a aprovação pelo cliente.' },
+      { id: 'parts', name: 'Peças', title: 'Cada peça no seu contexto', description: 'As peças necessárias ficam ligadas à rotina e às demandas da oficina.' },
+      { id: 'execution', name: 'Execução', title: 'A oficina em movimento', description: 'Ordens de serviço e gestão de pátio ajudam a acompanhar a operação.' },
+      { id: 'delivery', name: 'Entrega', title: 'Do serviço à entrega do veículo', description: 'O acompanhamento da entrega e o portal do cliente completam a jornada.' },
+    ],
+    showcaseLabel: (name: string) => `Prévia automática dos módulos do ${name}`,
+    ecosystemLabel: 'Módulos do Clickmax conectados a um núcleo central',
+    ecosystemTitle: 'Ecossistema Clickmax: contatos, funis, páginas, checkout, automações e afiliados',
+    allConnected: 'tudo conectado',
+    workshopGreeting: 'O dia a dia da sua oficina',
+    revenue: 'Faturamento', smartAlerts: 'Alertas inteligentes', parts: 'Peças',
+    workshopSteps: 'Etapas da oficina',
+    boardLabel: 'Quadro ilustrativo de avaliação, orçamento, peças, execução e entrega',
+    boardTitle: 'Quadro de operação da oficina, inspirado na interface RepareCar',
+    preview: 'Prévia ilustrativa · sem dados reais',
+    autoplay: 'Apresentação automática',
+  },
+  en: {
+    clickmax: [
+      { id: 'crm', name: 'CRM', title: 'Customer relationships in one place', description: 'Contact management and tracking of the customer journey.' },
+      { id: 'funnels', name: 'Funnels', title: 'From first visit to conversion', description: 'Connected pages and offers that make up the sales journey.' },
+      { id: 'pages', name: 'Pages', title: 'A page for every offer', description: 'Page building to present products and capture opportunities.' },
+      { id: 'checkout', name: 'Checkout', title: 'The next step is the purchase', description: 'Checkout built into the digital product sales experience.' },
+      { id: 'automations', name: 'Automations', title: 'Journeys that stay connected', description: 'Automations that link steps and keep the relationship going.' },
+      { id: 'affiliates', name: 'Affiliates', title: 'More reach for the product', description: 'Affiliate program built into the sales ecosystem.' },
+    ],
+    reparecar: [
+      { id: 'assessment', name: 'Inspection', title: 'Care starts at check-in', description: 'Checklists record the vehicle condition and organize the service.' },
+      { id: 'budget', name: 'Estimate', title: 'Clarity before the work starts', description: 'Estimates organize the services and support customer approval.' },
+      { id: 'parts', name: 'Parts', title: 'Every part in context', description: 'Required parts stay tied to the shop routine and its demands.' },
+      { id: 'execution', name: 'Work', title: 'The shop in motion', description: 'Work orders and yard management help track the operation.' },
+      { id: 'delivery', name: 'Delivery', title: 'From service to vehicle pickup', description: 'Delivery tracking and the customer portal complete the journey.' },
+    ],
+    showcaseLabel: (name: string) => `Automatic preview of the ${name} modules`,
+    ecosystemLabel: 'Clickmax modules connected to a central core',
+    ecosystemTitle: 'Clickmax ecosystem: contacts, funnels, pages, checkout, automations and affiliates',
+    allConnected: 'all connected',
+    workshopGreeting: "Your shop's day to day",
+    revenue: 'Revenue', smartAlerts: 'Smart alerts', parts: 'Parts',
+    workshopSteps: 'Shop stages',
+    boardLabel: 'Illustrative board with inspection, estimate, parts, work and delivery',
+    boardTitle: 'Shop operations board, inspired by the RepareCar interface',
+    preview: 'Illustrative preview · no real data',
+    autoplay: 'Autoplay',
+  },
+}[locale];
+const clickmax = text.clickmax.map(module => ({ ...module, icon: icons[module.id] ?? '' }));
+const reparecar = text.reparecar.map(module => ({ ...module, icon: '' }));
 const modules = kind === 'clickmax' ? clickmax : reparecar;
 ---
-<section class={`product-showcase product-showcase--${kind}`} data-product={kind} data-active={modules[0]?.id} aria-label={`Prévia automática dos módulos do ${kind === 'clickmax' ? 'Clickmax' : 'RepareCar'}`}>
+<section class={`product-showcase product-showcase--${kind}`} data-product={kind} data-active={modules[0]?.id} aria-label={text.showcaseLabel(kind === 'clickmax' ? 'Clickmax' : 'RepareCar')}>
   {kind === 'clickmax' ? (
     <div class="ecosystem-stage">
-      <svg class="project-flow project-illustration ecosystem-wires" data-project-kind={kind} viewBox="0 0 600 300" preserveAspectRatio="none" role="img" aria-label="Módulos do Clickmax conectados a um núcleo central">
-        <title>Ecossistema Clickmax: contatos, funis, páginas, checkout, automações e afiliados</title>
+      <svg class="project-flow project-illustration ecosystem-wires" data-project-kind={kind} viewBox="0 0 600 300" preserveAspectRatio="none" role="img" aria-label={text.ecosystemLabel}>
+        <title>{text.ecosystemTitle}</title>
         {modules.map((module, index) => {
           const left = index < 3;
           const y = 60 + (index % 3) * 90;
@@ -33,7 +89,7 @@ const modules = kind === 'clickmax' ? clickmax : reparecar;
           </g>;
         })}
       </svg>
-      <div class="ecosystem-core" aria-hidden="true"><span>CX</span><small>tudo conectado</small></div>
+      <div class="ecosystem-core" aria-hidden="true"><span>CX</span><small>{text.allConnected}</small></div>
       {modules.map((module, index) => (
         <div class:list={['module-node', `module-node--${index < 3 ? 'left' : 'right'}`, { 'is-active': index === 0 }]} style={`--node-row: ${index % 3}`} data-module={module.id}>
           <svg viewBox="0 0 26 24" aria-hidden="true"><path d={module.icon} /></svg>
@@ -43,17 +99,17 @@ const modules = kind === 'clickmax' ? clickmax : reparecar;
     </div>
   ) : (
     <div class="workshop-stage">
-      <div class="workshop-greeting"><span class="workshop-mark" aria-hidden="true">R</span><strong>O dia a dia da sua oficina</strong><span class="workshop-greeting__dot" aria-hidden="true"></span></div>
+      <div class="workshop-greeting"><span class="workshop-mark" aria-hidden="true">R</span><strong>{text.workshopGreeting}</strong><span class="workshop-greeting__dot" aria-hidden="true"></span></div>
       <div class="workshop-summaries" aria-hidden="true">
-        <div><span>Faturamento</span><i class="summary-bars"><b></b><b></b><b></b><b></b><b></b></i></div>
-        <div><span>Alertas inteligentes</span><i class="summary-alert">!</i></div>
-        <div><span>Peças</span><i class="summary-parts">◇</i></div>
+        <div><span>{text.revenue}</span><i class="summary-bars"><b></b><b></b><b></b><b></b><b></b></i></div>
+        <div><span>{text.smartAlerts}</span><i class="summary-alert">!</i></div>
+        <div><span>{text.parts}</span><i class="summary-parts">◇</i></div>
       </div>
-      <div class="workshop-modules" aria-label="Etapas da oficina">
+      <div class="workshop-modules" aria-label={text.workshopSteps}>
         {modules.map((module, index) => <span class:list={{ 'is-active': index === 0 }} data-module={module.id}>{module.name}</span>)}
       </div>
-      <svg class="project-flow project-illustration workshop-board" data-project-kind={kind} viewBox="0 0 600 190" role="img" aria-label="Quadro ilustrativo de avaliação, orçamento, peças, execução e entrega">
-        <title>Quadro de operação da oficina, inspirado na interface RepareCar</title>
+      <svg class="project-flow project-illustration workshop-board" data-project-kind={kind} viewBox="0 0 600 190" role="img" aria-label={text.boardLabel}>
+        <title>{text.boardTitle}</title>
         {modules.map((module, index) => {
           const x = 8 + index * 119;
           const top = [18, 35, 12, 28, 20][index] ?? 18;
@@ -81,7 +137,7 @@ const modules = kind === 'clickmax' ? clickmax : reparecar;
       <p>{module.description}</p>
     </div>)}
   </div>
-  <div class="showcase-footer"><span>Prévia ilustrativa · sem dados reais</span><span>Apresentação automática</span></div>
+  <div class="showcase-footer"><span>{text.preview}</span><span>{text.autoplay}</span></div>
 </section>
 
 <script>

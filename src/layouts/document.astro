@@ -1,0 +1,32 @@
+---
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
+import Seo from '../components/Seo.astro';
+import type { SeoProps } from '../components/Seo.astro';
+
+// Layout claro e sem o tema do portfólio, pensado para leitura e impressão (currículo).
+interface Props extends SeoProps {
+  lang?: string;
+}
+
+const { lang = 'pt-BR', ...seo } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" type="image/svg+xml" href="/jc-icon.svg" />
+    <title>{seo.title}</title>
+    <Seo {...seo} />
+    <GoogleAnalytics />
+    <slot name="head" />
+  </head>
+
+  <body class="cv-document">
+    <main class="cv-shell">
+      <slot />
+    </main>
+  </body>
+</html>

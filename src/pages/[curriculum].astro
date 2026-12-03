@@ -1,355 +1,120 @@
 ---
-import { Icon } from 'astro-icon/components';
-import { getCollection } from "astro:content";
-import Layout from '../layouts/index.astro';
+import { getCollection } from 'astro:content';
+import Document from '../layouts/document.astro';
+import { PROFILE_LINKS } from '../lib/site';
+import { localizePath } from '../i18n';
+import '../styles/curriculum.css';
 
 export async function getStaticPaths() {
-  const cvs = await getCollection('curriculum'); 
+  const cvs = await getCollection('curriculum');
+
   return cvs.map((cv) => ({
     params: { curriculum: cv.data.id },
-    props: {
-      ...cv
-    }
+    props: { ...cv, cvs },
   }));
 }
 
-const cv = Astro.props;
-const pdfVersion = Date.now();
+const { data: cv, cvs } = Astro.props;
+const others = cvs.filter((other) => other.data.id !== cv.id);
+const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
+// O telefone não fica no repositório (que é público): só entra no PDF gerado
+// localmente por `pnpm cv:privado`, que lê o número de .env.private.
+const phone = process.env.CV_PHONE;
+
+// Os links abrem em nova aba, exceto a troca de idioma (troca na mesma aba) e
+// telefone/e-mail (abrem apps).
+const blank = { target: '_blank', rel: 'noopener noreferrer' };
+const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" rel="noopener noreferrer" href=');
 ---
 
-<Layout title={`${cv.data.name} | ${cv.data.title}`} header={false}>
-  <div class='layout'>
-    <nav>
-      <div class='icon'>
-        <a href='/' title='Voltar ao portfólio' aria-label='Voltar ao portfólio'>
-          <Icon name='mdi:arrow-left' />
-        </a>
-      </div>
+<Document
+  lang={cv.locale}
+  title={`${cv.name} - ${cv.title}`}
+  description={cv.description}
+  markdown={`/${cv.id}.md`}
+  image={`/${cv.id}.png`}
+  imageAlt={`${cv.name}, ${cv.title}`}
+  imageWidth={1200}
+  imageHeight={630}
+  type="profile"
+  locale={cv.locale.replace('-', '_')}
+  alternates={cvs.map((other) => ({ hreflang: other.data.locale, href: `/${other.data.id}/` }))}
+  person
+>
+  <link slot="head" rel="preload" href="/fonts/source-sans-3/latin.woff2" as="font" type="font/woff2" crossorigin />
 
-      <div class='langs'>
-        Currículo
-      </div>
-
-      <div class='icon'>
-        <a href={`/${cv.data.id}.pdf?v=${pdfVersion}`} download='joaocabral-cv.pdf' title='Baixar currículo em PDF' aria-label='Baixar currículo em PDF'>
-          <Icon name='mdi:file-download' color='green' />
-        </a>
-      </div>
-    </nav>
-
-    <header>
-        <h1>
-          <br />
-          {cv.data.name}
-        </h1>
-        <div class='role'>{cv.data.title}</div>
-
-      <div class='contact'>
-        <a href={`tel:${cv.data.phone.replaceAll(' ', '')}`}>{cv.data.phone}</a>
-        <span aria-hidden='true'> · </span>
-        <a href={`mailto:${cv.data.email}`}>{cv.data.email}</a>
-        <span aria-hidden='true'> · </span>
-        <a href='https://larbac.me'>larbac.me</a>
-        <span aria-hidden='true'> · </span>
-        <a href='https://www.linkedin.com/in/jo%C3%A3o-cabral-6296a8174/'>linkedin.com/in/joão-cabral</a>
-        <span aria-hidden='true'> · </span>
-        <a href='https://github.com/joao-cabral'>github.com/joao-cabral</a>
-      </div>
-      <hr />
-    </header>
-
-    <div class='about'>
-      <h2 class='layout-title'>Resumo Profissional</h2>
-      {cv.data.about.map((a) => <p set:html={a} />)}
+  <nav class="cv-actions" aria-label={cv.labels.actions}>
+    <a {...blank} class="cv-actions__start" href={home}>{cv.labels.home}</a>
+    <div class="cv-actions__center">
+      <a {...blank} href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
+      <a {...blank} href={`/${cv.id}.md`}>Markdown</a>
     </div>
-
-    <div class='experience'>
-      <div class='layout-title'>
-        {cv.data.experienceName}
-      </div>
-
-      <ul>
-        {
-          cv.data.experiences.map((experience) => (
-            <li>
-              <div class='experience__about'>
-                <div class='experience__heading'>
-                  <h3>{experience.title}</h3>
-                  <div class='experience__dates'>{experience.start} – {experience.end}</div>
-                </div>
-                {experience.type && <div class='experience__type'>{experience.type}</div>}
-
-                {experience.about.map((c) => (
-                  <p set:html={c} />
-                ))}
-              </div>
-            </li>
-          ))
-        }
-      </ul>
+    <div class="cv-actions__end">
+      {others.map((other) => (
+        <a href={`/${other.data.id}/`} lang={other.data.locale} hreflang={other.data.locale}>{other.data.lang}</a>
+      ))}
     </div>
+  </nav>
 
-    <div class='about technical-skills'>
-      <h4 class='layout-title'>
-        {cv.data.ossTitle}
-      </h4>
+  <header class="cv-header">
+    <h1>{cv.name}</h1>
+    <p class="cv-role">{cv.title} <span aria-hidden="true">·</span> {cv.location}</p>
+    <ul class="cv-contact" aria-label={cv.labels.contact}>
+      {phone && <li><a href={`tel:${phone.replaceAll(' ', '')}`}>{phone}</a></li>}
+      <li><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
+      <li><a {...blank} href={`https://larbac.me${home}`}>larbac.me</a></li>
+      <li><a {...blank} href={PROFILE_LINKS.github}>github.com/joao-cabral</a></li>
+      <li><a {...blank} href={PROFILE_LINKS.linkedin}>linkedin.com/in/joão-cabral</a></li>
+    </ul>
+  </header>
 
-      {cv.data.oss.map((c) => <p set:html={c} />)}
-    </div>
+  <section class="cv-section cv-summary" aria-labelledby="summary">
+    <h2 id="summary">{cv.labels.summary}</h2>
+    {cv.about.map((paragraph) => <p set:html={newTab(paragraph)} />)}
+  </section>
 
-    <div class='education'>
-      <h4 class='layout-title'>
-        {cv.data.educationName}
-      </h4>
+  <section class="cv-section" aria-labelledby="experience">
+    <h2 id="experience">{cv.experienceName}</h2>
+    {cv.experienceNote && <p class="cv-note">{cv.experienceNote}</p>}
+    <ul class="cv-entries">
+      {cv.experiences.map((experience) => (
+        <li class="cv-entry">
+          <div class="cv-entry-heading">
+            <h3 set:html={experience.title} />
+            <span class="cv-dates">{experience.start} – {experience.end}</span>
+          </div>
+          {experience.about.map((paragraph) => <p set:html={newTab(paragraph)} />)}
+          {experience.highlights.length > 0 && (
+            <ul class="cv-highlights">
+              {experience.highlights.map((highlight) => <li set:html={newTab(highlight)} />)}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
 
-      <ul>
-        {
-          cv.data.education.map((education) => (
-            <li>
-              <div> {education.title} - {education.date}</div>
-              <div>{education.institution}</div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </div>
-</Layout>
+  <section class="cv-section" aria-labelledby="skills">
+    <h2 id="skills">{cv.skillsName}</h2>
+    <ul class="cv-skills">
+      {cv.skills.map((skill) => <li set:html={newTab(skill)} />)}
+    </ul>
+  </section>
 
-<style lang='scss' is:global>
-  body {
-    background-image: none !important;
-    background-color: #f5f5f5 !important;
-    color: black !important;
-    margin: 0;
-    padding: 0;
+  <section class="cv-section" aria-labelledby="education">
+    <h2 id="education">{cv.educationName}</h2>
+    <ul class="cv-entries">
+      {cv.education.map((education) => (
+        <li class="cv-entry cv-education">
+          <div class="cv-entry-heading">
+            <h3 set:html={education.title} />
+            <span class="cv-dates">{education.date}</span>
+          </div>
+          <p class="cv-institution">{education.institution}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    @media print {
-      background-color: white !important;
-      overflow: visible !important;
-      
-      a {
-        text-decoration: underline !important;
-      }
-    }
-  }
-
-  :root {
-    --color-primary: black !important;
-    --color-secondary: black !important;
-  }
-
-  a {
-    text-decoration: underline;
-
-    &:hover {
-      text-decoration: none;
-    }
-  }
-
-  header {
-    text-align: left;
-
-    h1 {
-      font-size: 1.5rem;
-      font-weight: bold;
-    text-align: left;
-
-
-      a {
-        text-decoration: none;
-
-        &:hover {
-          text-decoration: underline;
-        }
-      }
-    }
-
-    .contact {
-      font-size: 0.8rem;
-      margin-bottom: 1rem;
-      line-height: 1.6;
-
-      @media print {
-        white-space: nowrap;
-      }
-    }
-
-    .role {
-      margin-bottom: 0.25rem;
-      font-weight: 500;
-    }
-
-    hr {
-      max-width: 100%;
-    }
-  }
-
-  nav {
-    margin-bottom: 2rem !important;
-    display: flex !important;
-    justify-content: space-between;
-    align-items: center;
-
-    @media print {
-      margin-bottom: -2rem !important;
-    }
-
-    @media print {
-      .langs { 
-        display: none !important;
-      };
-    }
-
-    .icon {
-      @media print {
-        display: none !important;
-      }
-
-      svg {
-        width: 2rem;
-        height: 2rem;
-
-        &:hover {
-          color: var(--color-500);
-        }
-      }
-    }
-
-    .langs {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-    }
-
-    a {
-      font-weight: bold;
-    }
-  }
-
-  .layout-title {
-    font-size: 1.2rem;
-    text-align: left;
-    font-weight: 700;
-    color: #000;
-    margin: 1.5rem 0 0.75rem;
-  }
-
-  .layout {
-    box-sizing: border-box;
-    max-width: 800px;
-    width: 100%;
-    margin: 0 auto;
-    padding: 2rem 1rem;
-    background-color: white;
-    min-height: 100vh;
-    
-    @media print {
-      margin: 0;
-      padding: 0;
-      max-width: none;
-    }
-    
-    @media (max-width: 768px) {
-      padding: 1.5rem 1rem;
-    }
-    
-    @media (max-width: 480px) {
-      padding: 1rem 0.75rem;
-    }
-  }
-
-  .about {
-    line-height: 1.55;
-
-    p {
-      margin: 0;
-    }
-
-    p:not(:first-child) {
-      margin-top: 1rem;
-    }
-  }
-
-  .about.technical-skills p:not(:first-child) {
-    margin-top: 0.35rem;
-  }
-
-  .education {
-    ul {
-      display: flex;
-      flex-direction: row;
-      justify-content: left;
-
-      @media (max-width: 768px) {
-        flex-direction: column;
-
-        li:not(:first-child) {
-          margin-top: 2rem;
-        }
-      }
-
-      li {
-        text-align: left;
-        max-width: none;
-
-        .title{
-          font-weight: bold;
-        }
-      }
-    }
-  }
-
-  .experience {
-    ul {
-      margin: 0;
-
-      li {
-        margin-bottom: 1.25rem;
-
-        .experience__heading {
-          display: flex;
-          justify-content: space-between;
-          align-items: baseline;
-          gap: 1rem;
-          break-after: avoid;
-
-          h3 {
-            font-size: 1rem;
-            margin: 0;
-          }
-        }
-
-        .experience__dates {
-          flex: none;
-          font-size: 0.8rem;
-          white-space: nowrap;
-        }
-
-        .experience__type {
-          color: #666;
-          font-size: 0.75rem;
-          margin-top: 0.15rem;
-          break-after: avoid;
-        }
-
-        .experience__about {
-          text-align: left;
-
-          p {
-            margin: 0.35rem 0 0;
-            break-inside: avoid;
-          }
-        }
-
-        @media (max-width: 480px) {
-          .experience__heading {
-            align-items: flex-start;
-            flex-direction: column;
-            gap: 0.15rem;
-          }
-        }
-      }
-    }
-  }
-</style>
+  <footer class="cv-updated">{cv.month}</footer>
+</Document>

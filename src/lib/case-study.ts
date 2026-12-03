@@ -21,3 +21,19 @@ export interface CaseHighlight {
 export interface CaseFoundation { title: string; lead: string; items: { title: string; text: string }[]; }
 export interface CaseStackGroup { group: string; items: string[]; }
 
+
+/** Conteúdo de um estudo de caso: as props do caseStudyLayout. */
+export interface CaseStudy {
+  title: string;
+  eyebrow: string;
+  description: string;
+  facts: CaseFact[];
+  phasesTitle?: string;
+  phases?: CasePhase[];
+  highlightsTitle?: string;
+  highlightsLead?: string;
+  highlights: CaseHighlight[];
+  foundation?: CaseFoundation;
+  stack: CaseStackGroup[];
+  cta?: { text: string; label: string; href: string };
+}

@@ -1,106 +1,122 @@
 {
-  "id": "curriculum-pt",
-  "lang": "Ler em português 🇧🇷",
+  "id": "curriculo",
+  "locale": "pt-BR",
+  "lang": "🇧🇷 Ler em português",
+  "month": "Última atualização: dezembro de 2026",
   "name": "João da Silva Cabral",
-  "title": "Engenheiro de Software Fullstack/Mobile",
-  "phone": "+55 92 99268-9937",
-  "email": "joaocabral1232@gmail.com",
+  "title": "Engenheiro de Software Full Stack Sênior",
+  "description": "Mais de 7 anos com React, Next.js, TypeScript, React Native e Node.js em produtos SaaS, IoT, Agronegócio e Marketing Digital. Hoje focado em IA aplicada a produto: agentes, tools MCP e geração de conteúdo.",
+  "location": "Manaus, AM, Brasil",
+  "email": "joao@larbac.me",
   "about": [
-    "<b>Engenheiro de Software Fullstack/Mobile</b> com <b>mais de 7 anos de experiência</b> em aplicações web, mobile e desktop. Atuação com <b>React, TypeScript, React Native, Node.js e PostgreSQL</b>, com foco atual em <b>IA aplicada a produto: agentes que criam páginas, estruturam automações e executam ações na plataforma por meio de tools MCP</b>. Experiência em produtos SaaS e soluções para Agronegócio, IoT, Marketing Digital e Automação de Testes. Trabalho de ponta a ponta, da modelagem de dados e APIs à interface, observabilidade e sustentação em produção. Vivência em <b>liderança técnica, arquitetura frontend, CI/CD e code reviews</b>, em colaboração com Produto, Design e clientes."
+    "<b>Engenheiro de Software Full Stack</b> com <b>mais de 7 anos de experiência</b> em aplicações web, mobile e desktop. Atuação com <b>React, TypeScript, React Native, Node.js e PostgreSQL</b>, com foco atual em <b>IA aplicada a produto: agentes que criam páginas, estruturam automações e executam ações na plataforma por meio de tools MCP</b>. Experiência em produtos SaaS e soluções para Agronegócio, IoT, Marketing Digital e Automação de Testes.",
+    "Trabalho de ponta a ponta, da modelagem de dados e APIs à interface, observabilidade e sustentação em produção. Vivência em <b>liderança técnica, arquitetura frontend, CI/CD e code reviews</b>, em colaboração com Produto, Design e clientes."
+  ],
+  "experienceName": "Experiência",
+  "experiences": [
+    {
+      "title": "Engenheiro de Software Fullstack · IA aplicada <small>@</small> Bilhon <small>(Contrato PJ)</small>",
+      "start": "jun. 2024",
+      "end": "atual",
+      "about": [
+        "Desenvolvimento fullstack do <a href=\"https://clickmax.io/\">Clickmax</a>, plataforma SaaS de marketing, vendas e IA, com foco no Max, o assistente de IA do produto."
+      ],
+      "highlights": [
+        "Desenvolvi <b>tools MCP</b>, motor de sugestões e integrações do Max com os construtores visuais; implementei seu <b>canvas</b> com contratos tipados, persistência em PostgreSQL, compartilhamento por workspace e comentários.",
+        "Desenvolvi um <b>sistema de experimentação A/B</b> para funis, com geração de variantes de páginas por IA e evolução automatizada dos experimentos com critérios estatísticos e controles de execução.",
+        "Evoluí a <b>geração e edição de páginas com IA</b>, preservando alterações manuais, e componentes React para captura de leads, checkout e tracking, além do manifesto de publicação de sites.",
+        "Migrei e evoluí o editor de e-mail com GrapesJS, integrando consentimento double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; também entreguei o <b>Mercado de afiliação</b>, do banco à interface.",
+        "Implementei eventos de paywall e acompanhamento de abandono para Customer Success, com processamento assíncrono e painel administrativo, usando Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
+        "Aprimorei a confiabilidade de workers de mensageria e a <b>observabilidade do backend</b>, com gestão de conexões PostgreSQL e instrumentação do event loop e da fila do pool.",
+        "Desenvolvi a nova experiência do site corporativo com demonstração interativa e SEO estruturado; no app Expo/React Native, integrei login web, notificações push e navegação ao tocar uma notificação.",
+        "Participei da migração de micro frontends para monorepo e do Design System; trabalho com React, TanStack e Vite, testes unitários e E2E, code review, Sentry, feature flags e CI/CD."
+      ]
+    },
+    {
+      "title": "Engenheiro de Software <small>@</small> RepareCar <small>(Freelance, meio período)</small>",
+      "start": "2025",
+      "end": "2026",
+      "about": [
+        "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas."
+      ],
+      "highlights": [
+        "Desenvolvi e mantive interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",
+        "Contribuí com evoluções fullstack, integrações e manutenção de funcionalidades, garantindo consistência entre as diferentes áreas do produto.",
+        "Participei da análise de melhorias, resolução de problemas e sustentação da plataforma em produção.",
+        "Colaborei diretamente com a equipe no planejamento e na entrega contínua de melhorias para o produto."
+      ]
+    },
+    {
+      "title": "Engenheiro de Software <small>@</small> Kasco P&D <small>(Contrato PJ, meio período)</small>",
+      "start": "set. 2021",
+      "end": "mar. 2025",
+      "about": [
+        "Modernização de plataforma para grandes fazendas do Agronegócio, com aplicações web, desktop e mobile integradas."
+      ],
+      "highlights": [
+        "Liderei tecnicamente o time frontend, conduzindo planejamento, decisões de arquitetura, code reviews e mentoria de desenvolvedores júnior e pleno.",
+        "Arquitetei e desenvolvi uma nova interface com <b>React, Electron, TypeScript e Material UI</b>, substituindo a aplicação legada e facilitando sua evolução e manutenção.",
+        "Apliquei lazy loading e divisão estratégica de bundles para melhorar o carregamento e a experiência de uso.",
+        "Conduzi o desenvolvimento mobile com <b>React Native</b>, mantendo uma experiência consistente entre web, desktop e dispositivos móveis.",
+        "Desenvolvi funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
+        "Participei de CI/CD e da automação de build e deploy com Jenkins, apoiando entregas mais previsíveis e seguras.",
+        "Atuei como ponto focal técnico em reuniões com clientes, levantando requisitos, validando escopo e propondo soluções viáveis dentro de prazo."
+      ]
+    },
+    {
+      "title": "Desenvolvedor Web/Mobile <small>@</small> Grupo ICTS",
+      "start": "jun. 2021",
+      "end": "dez. 2023",
+      "about": [
+        "Desenvolvimento de soluções de IoT e logística para clientes corporativos, da concepção à implantação."
+      ],
+      "highlights": [
+        "Liderei o desenvolvimento de aplicativos mobile da concepção à entrega, colaborando com Design e clientes na definição de interfaces, fluxos e requisitos técnicos.",
+        "Desenvolvi aplicações em <b>Flutter</b> com MobX e Provider, integradas a dispositivos IoT por MQTT, Bluetooth e comunicação em tempo real.",
+        "<b>Sensoriamento IoT</b>: desenvolvi app mobile para configuração de placas IoT e painel web em Angular para monitoramento, relatórios e operação dos dispositivos.",
+        "<b>Sistema de Rotas</b>: entreguei aplicativo mobile com rastreamento em tempo real para colaboradores e motoristas, complementado por painel administrativo em React e TypeScript.",
+        "Conduzi planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
+      ]
+    },
+    {
+      "title": "Desenvolvedor de Testes <small>@</small> SIDIA",
+      "start": "mar. 2019",
+      "end": "jun. 2021",
+      "about": [
+        "Automação de testes para smartphones Samsung e desenvolvimento de ferramentas internas para equipes de QA."
+      ],
+      "highlights": [
+        "Planejei, executei e desenvolvi testes automatizados para smartphones Samsung, contribuindo para a qualidade de releases globais.",
+        "Desenvolvi ferramentas internas com React, Electron e Python para automatizar processos manuais, reduzir o tempo de submissão dos testes e apoiar a operação das equipes de QA.",
+        "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala.",
+        "Colaborei com diferentes times técnicos na validação de funcionalidades e na preparação de releases."
+      ]
+    }
+  ],
+  "skillsName": "Habilidades",
+  "skills": [
+    "<b>Front-end:</b> React, Next.js, TypeScript, Redux, TanStack, Vite, micro frontends, GrapesJS, Design Systems, componentes compartilhados, Material UI, Tailwind CSS, Electron.",
+    "<b>Mobile:</b> React Native, Expo, Flutter, notificações push, WebView, MobX, Provider, integração com dispositivos, MQTT, Bluetooth, rastreamento em tempo real.",
+    "<b>Back-end:</b> Node.js, Express, Fastify, PostgreSQL, Prisma, Kysely, OpenAPI, AMQP, APIs REST.",
+    "<b>IA aplicada:</b> agentes de IA, MCP (Model Context Protocol), tool calling, motores de sugestão, geração e edição de páginas, experimentação A/B com variantes por IA.",
+    "<b>Arquitetura e performance:</b> monorepos, arquitetura orientada a eventos, SSR, SSG, lazy loading, otimização de bundles, componentização escalável, observabilidade frontend.",
+    "<b>Cloud e DevOps:</b> AWS, CI/CD, Jenkins, Docker, pipelines de build e deploy.",
+    "<b>Testes e qualidade:</b> testes unitários e E2E, Sentry, automação de QA, validação de releases.",
+    "<b>Práticas:</b> Git, Jira, metodologias ágeis, code review, liderança técnica, mentoria, sustentação em produção."
   ],
   "educationName": "Formação",
   "education": [
     {
-      "date": "2017 – 2020",
+      "date": "2017-2020",
       "title": "Bacharelado em Sistemas de Informação",
       "institution": "FUCAPI - Fundação Centro de Análise, Pesquisa e Inovação Tecnológica"
     }
   ],
-  "experienceName": "Experiência Profissional",
-  "experiences": [
-    {
-      "title": "Engenheiro de Software Fullstack · IA aplicada | Bilhon",
-      "start": "jun. 2024",
-      "end": "atual",
-      "type": "Contrato PJ",
-      "about": [
-        "Desenvolvimento fullstack do Clickmax, plataforma SaaS de marketing, vendas e IA, com foco no Max, o assistente de IA do produto.",
-        "▸ Desenvolvi tools MCP, motor de sugestões e integrações do Max com os construtores visuais; implementei seu canvas com contratos tipados, persistência em PostgreSQL, compartilhamento por workspace e comentários.",
-        "▸ Desenvolvi um sistema de experimentação A/B para funis, com geração de variantes de páginas por IA e evolução automatizada dos experimentos com critérios estatísticos e controles de execução.",
-        "▸ Evoluí a geração e edição de páginas com IA, preservando alterações manuais, e componentes React para captura de leads, checkout e tracking, além do manifesto de publicação de sites.",
-        "▸ Migrei e evoluí o editor de e-mail com GrapesJS, integrando consentimento double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; também entreguei o Mercado de afiliação, do banco à interface.",
-        "▸ Implementei eventos de paywall e acompanhamento de abandono para Customer Success, com processamento assíncrono e painel administrativo, usando Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
-        "▸ Aprimorei a confiabilidade de workers de mensageria e a observabilidade do backend, com gestão de conexões PostgreSQL e instrumentação do event loop e da fila do pool.",
-        "▸ Desenvolvi a nova experiência do site corporativo com demonstração interativa e SEO estruturado; no app Expo/React Native, integrei login web, notificações push e navegação ao tocar uma notificação.",
-        "▸ Participei da migração de micro frontends para monorepo e do Design System; trabalho com React, TanStack e Vite, testes unitários e E2E, code review, Sentry, feature flags e CI/CD."
-      ]
-    },
-    {
-      "title": "Engenheiro de Software | RepareCar",
-      "start": "2025",
-      "end": "2026",
-      "type": "Freelance · meio período",
-      "about": [
-        "Desenvolvimento e evolução de uma plataforma digital voltada à gestão de oficinas automotivas.",
-        "▸ Desenvolvi e mantive interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",
-        "▸ Contribuí com evoluções fullstack, integrações e manutenção de funcionalidades, garantindo consistência entre as diferentes áreas do produto.",
-        "▸ Participei da análise de melhorias, resolução de problemas e sustentação da plataforma em produção.",
-        "▸ Colaborei diretamente com a equipe no planejamento e na entrega contínua de melhorias para o produto."
-      ]
-    },
-    {
-      "title": "Engenheiro de Software | Kasco P&D",
-      "start": "set. 2021",
-      "end": "mar. 2025",
-      "type": "Contrato PJ · meio período",
-      "about": [
-        "Modernização de plataforma para grandes fazendas do Agronegócio, com aplicações web, desktop e mobile integradas.",
-        "▸ Liderei tecnicamente o time frontend, conduzindo planejamento, decisões de arquitetura, code reviews e mentoria de desenvolvedores júnior e pleno.",
-        "▸ Arquitetei e desenvolvi uma nova interface com React, Electron, TypeScript e Material UI, substituindo a aplicação legada e facilitando sua evolução e manutenção.",
-        "▸ Apliquei lazy loading e divisão estratégica de bundles para melhorar o carregamento e a experiência de uso.",
-        "▸ Conduzi o desenvolvimento mobile com React Native, mantendo uma experiência consistente entre web, desktop e dispositivos móveis.",
-        "▸ Desenvolvi funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
-        "▸ Participei de CI/CD e da automação de build e deploy com Jenkins, apoiando entregas mais previsíveis e seguras.",
-        "▸ Atuei como ponto focal técnico em reuniões com clientes, levantando requisitos, validando escopo e propondo soluções viáveis dentro de prazo."
-      ]
-    },
-    {
-      "title": "Desenvolvedor Web/Mobile | Grupo ICTS",
-      "start": "jun. 2021",
-      "end": "dez. 2023",
-      "type": "",
-      "about": [
-        "Desenvolvimento de soluções de IoT e logística para clientes corporativos, da concepção à implantação.",
-        "▸ Liderei o desenvolvimento de aplicativos mobile da concepção à entrega, colaborando com Design e clientes na definição de interfaces, fluxos e requisitos técnicos.",
-        "▸ Desenvolvi aplicações em Flutter com MobX e Provider, integradas a dispositivos IoT por MQTT, Bluetooth e comunicação em tempo real.",
-        "▸ Projeto Sensoriamento IoT: desenvolvi app mobile para configuração de placas IoT e painel web em Angular para monitoramento, relatórios e operação dos dispositivos.",
-        "▸ Projeto Rotas: entreguei aplicativo mobile com rastreamento em tempo real para colaboradores e motoristas, complementado por painel administrativo em React e TypeScript.",
-        "▸ Conduzi planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
-      ]
-    },
-    {
-      "title": "Desenvolvedor de Testes | SIDIA",
-      "start": "mar. 2019",
-      "end": "jun. 2021",
-      "type": "",
-      "about": [
-        "Automação de testes para smartphones Samsung e desenvolvimento de ferramentas internas para equipes de QA.",
-        "▸ Planejei, executei e desenvolvi testes automatizados para smartphones Samsung, contribuindo para a qualidade de releases globais.",
-        "▸ Desenvolvi ferramentas internas com React, Electron e Python para automatizar processos manuais, reduzir o tempo de submissão dos testes e apoiar a operação das equipes de QA.",
-        "▸ Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala.",
-        "▸ Colaborei com diferentes times técnicos na validação de funcionalidades e na preparação de releases."
-      ]
-    }
-  ],
-  "ossTitle": "Competências Técnicas",
-  "oss": [
-    "<b>Front-end:</b> React, Next.js, TypeScript, Redux, TanStack, Vite, micro frontends, GrapesJS, Design Systems, componentes compartilhados, Material UI, Tailwind CSS, Electron",
-    "<b>Mobile:</b> React Native, Expo, Flutter, notificações push, WebView, MobX, Provider, integração com dispositivos, MQTT, Bluetooth, rastreamento em tempo real",
-    "<b>Back-end:</b> Node.js, Express, Fastify, PostgreSQL, Prisma, Kysely, OpenAPI, AMQP, APIs REST",
-    "<b>IA aplicada:</b> agentes de IA, MCP (Model Context Protocol), tool calling, motores de sugestão, geração e edição de páginas, experimentação A/B com variantes por IA",
-    "<b>Arquitetura e Performance:</b> monorepos, arquitetura orientada a eventos, SSR, SSG, lazy loading, otimização de bundles, componentização escalável, observabilidade frontend",
-    "<b>Cloud & DevOps:</b> AWS, CI/CD, Jenkins, Docker, pipelines de build e deploy",
-    "<b>Testes e Qualidade:</b> testes automatizados, testes unitários, testes E2E, Sentry, automação de QA, validação de releases",
-    "<b>Ferramentas e Práticas:</b> Git, Jira, metodologias ágeis, code review, liderança técnica, mentoria, sustentação em produção"
-  ]
+  "labels": {
+    "actions": "Opções do currículo",
+    "download": "Baixar PDF",
+    "home": "Página inicial",
+    "contact": "Contato",
+    "summary": "Resumo"
+  }
 }

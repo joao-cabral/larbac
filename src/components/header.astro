@@ -1,32 +1,38 @@
 ---
 import { Icon } from "astro-icon/components";
+import { localizePath, stripLocale, useTranslations } from "../i18n";
 
-const pathname = Astro.url.pathname;
+const { locale, t } = useTranslations(Astro.url);
+const pathname = stripLocale(Astro.url.pathname);
 const isHome = pathname === "/";
 const links = [
-  { label: "Trabalhos", href: "/trabalhos" },
-  { label: "Posts", href: "/posts" },
-  { label: "Uses", href: "/uses" },
+  { label: t.nav.work, href: "/trabalhos" },
+  { label: t.nav.posts, href: "/posts" },
+  { label: t.nav.uses, href: "/uses" },
 ];
 
 const isActive = (href: string) =>
   pathname.startsWith(href) ||
   (href === "/trabalhos" && pathname.startsWith("/projects"));
+
+// Mesma página no outro idioma.
+const otherLocale = locale === "pt" ? "en" : "pt";
+const switchHref = localizePath(pathname, otherLocale);
 ---
 
 <header class="site-header">
   <div class:list={["site-header__inner", { "is-home": isHome }]}>
     {!isHome && (
-      <a class="brand" href="/" aria-label="Ir para a página inicial">
+      <a class="brand" href={localizePath("/", locale)} aria-label={t.homeLink}>
         <span class="brand__mark">JC</span>
         <span>João Cabral</span>
       </a>
     )}
 
-    <nav aria-label="Navegação principal">
+    <nav class="site-nav" aria-label={t.mainNav}>
       {links.map((link) => (
         <a
-          href={link.href}
+          href={localizePath(link.href, locale)}
           class:list={{ active: isActive(link.href) }}
           aria-current={isActive(link.href) ? "page" : undefined}
         >
@@ -40,7 +46,17 @@ const isActive = (href: string) =>
         rel="noreferrer"
       >
         <Icon name="mdi:github" />
-        <span>Source</span>
+        <span>{t.nav.source}</span>
+      </a>
+      <a
+        class="lang-switch"
+        href={switchHref}
+        hreflang={t.switchLanguage.lang}
+        title={t.switchLanguage.title}
+        aria-label={t.switchLanguage.title}
+      >
+        <Icon name={t.switchLanguage.flag} class="lang-switch__flag" aria-hidden="true" />
+        <span>{t.switchLanguage.label}</span>
       </a>
     </nav>
   </div>
@@ -134,6 +150,18 @@ const isActive = (href: string) =>
   nav a.active {
     background: #ccebea;
     color: #165f60;
+  }
+
+  nav a.lang-switch {
+    gap: 6px;
+    font-size: 0.78rem;
+    letter-spacing: 0.04em;
+  }
+
+  .lang-switch__flag {
+    width: 16px;
+    height: 16px;
+    flex: none;
   }
 
   .source-link svg {

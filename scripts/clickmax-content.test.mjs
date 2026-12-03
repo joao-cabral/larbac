@@ -10,8 +10,8 @@ test('currículo destaca as entregas recentes da Bilhon sem alterar vínculo ou 
   const bilhon = cv.experiences[0];
   assert.equal(bilhon.start, 'jun. 2024');
   assert.equal(bilhon.end, 'atual');
-  assert.equal(bilhon.type, 'Contrato PJ');
-  const text = bilhon.about.join(' ');
+  assert.match(bilhon.title, /Contrato PJ/);
+  const text = [...bilhon.about, ...bilhon.highlights].join(' ');
   for (const term of ['canvas', 'compartilhamento', 'A/B', 'estatísticos', 'React', 'checkout', 'workers', 'notificações push']) {
     assert.ok(text.includes(term), `Entrega ausente no currículo: ${term}`);
   }
@@ -20,7 +20,7 @@ test('currículo destaca as entregas recentes da Bilhon sem alterar vínculo ou 
 });
 
 test('portfólio apresenta canvas e experimentação com prévias próprias e mantém os resumos atualizados', async () => {
-  const caseStudy = await read('src/pages/projects/clickmax-project.astro');
+  const caseStudy = await read('src/case-studies/clickmax-project.ts');
   const mock = await read('src/components/ClickmaxMock.astro');
   for (const kind of ['canvas', 'experiments']) {
     assert.ok(caseStudy.includes(`kind: '${kind}'`), `Destaque ausente: ${kind}`);
@@ -48,7 +48,7 @@ test('páginas atualizadas e download do PDF funcionam em desktop e celular', { 
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
     for (const width of [1440, 768, 375]) {
       await page.setViewport({ width, height: 1000 });
-      for (const route of ['/', '/trabalhos/', '/projects/clickmax-project/', '/curriculum-pt/']) {
+      for (const route of ['/', '/trabalhos/', '/projects/clickmax-project/', '/curriculo/']) {
         const response = await page.goto(new URL(route, baseUrl).href, { waitUntil: 'networkidle0' });
         assert.equal(response.status(), 200);
         const result = await page.evaluate(() => ({

@@ -1,0 +1,370 @@
+/* Baseado no currículo de arthur.place. Fontes servidas localmente para o PDF não depender da rede. */
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-sans-3/latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Source Sans 3";
+  font-style: italic;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url("/fonts/source-sans-3/latin-italic.woff2") format("woff2");
+}
+
+.cv-document {
+  margin: 0;
+  background: white;
+  color: #252525;
+  font-family: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.cv-shell {
+  max-width: 900px;
+  margin-inline: auto;
+  padding: 24px 40px 36px;
+}
+
+.cv-document :where(h1, h2, h3) {
+  font-family: inherit;
+  font-weight: 600;
+  line-height: 1.25;
+  text-wrap: pretty;
+  color: #171717;
+}
+
+.cv-document :where(p) {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.cv-document :where(p + p) {
+  margin-top: 8px;
+}
+
+.cv-document :where(b, strong) {
+  font-weight: 600;
+}
+
+.cv-document :where(a) {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #a3a3a3;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.cv-document :where(a:hover) {
+  text-decoration-color: currentColor;
+}
+
+.cv-document :where(a:focus-visible) {
+  outline: 2px solid #555;
+  outline-offset: 4px;
+}
+
+/* Página inicial à esquerda, downloads no centro e idioma à direita. */
+.cv-actions {
+  display: grid;
+  /* As laterais nunca ficam menores que o próprio texto; o centro quebra se faltar espaço. */
+  grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+  align-items: center;
+  gap: 10px 16px;
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 32px;
+}
+
+.cv-actions a {
+  padding-block: 5px;
+}
+
+.cv-actions__start {
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.cv-actions__center {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 28px;
+  white-space: nowrap;
+}
+
+.cv-actions__end {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.cv-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.cv-header h1 {
+  margin: 0;
+  font-size: 36px;
+  letter-spacing: -0.02em;
+}
+
+.cv-role {
+  color: #555;
+  font-size: 19px;
+  margin: 5px 0 10px;
+}
+
+.cv-contact {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  list-style: none;
+  padding: 0;
+  margin: 3px 0;
+  font-size: 15px;
+}
+
+.cv-contact a {
+  text-decoration: none;
+}
+
+.cv-contact a:hover {
+  text-decoration: underline;
+}
+
+.cv-section {
+  margin-top: 28px;
+}
+
+.cv-section h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+
+/* Sits right under the heading, so it pulls the heading gap in. */
+.cv-note {
+  margin: -8px 0 14px;
+  color: #666;
+  font-size: 14px;
+  font-style: italic;
+}
+
+.cv-entries {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+/* Uma coluna só: cargo e período na mesma linha, para o ATS ler na ordem certa. */
+.cv-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 8px;
+}
+
+.cv-entry + .cv-entry {
+  margin-top: 22px;
+}
+
+.cv-dates {
+  flex: none;
+  color: #555;
+  font-size: 15px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.cv-entry h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.cv-entry h3 small {
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.cv-institution {
+  color: #555;
+  font-size: 15px;
+}
+
+.cv-highlights,
+.cv-skills {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  list-style-type: disc;
+}
+
+.cv-skills {
+  margin: 0;
+}
+
+.cv-highlights li + li,
+.cv-skills li + li {
+  margin-top: 4px;
+}
+
+.cv-highlights li::marker,
+.cv-skills li::marker {
+  color: #a3a3a3;
+}
+
+.cv-updated {
+  margin-top: 28px;
+  text-align: right;
+  color: #666;
+  font-size: 13px;
+}
+
+@media screen and (max-width: 600px) {
+  .cv-shell {
+    padding: 18px 22px 28px;
+  }
+
+  .cv-actions {
+    gap: 8px 12px;
+    margin-bottom: 24px;
+    font-size: 13px;
+  }
+
+  .cv-actions__center {
+    gap: 4px 14px;
+  }
+
+  .cv-header h1 {
+    font-size: 30px;
+  }
+
+  .cv-contact {
+    gap: 4px 16px;
+    overflow-wrap: anywhere;
+  }
+
+  .cv-entry-heading {
+    flex-direction: column;
+  }
+}
+
+@page {
+  size: A4;
+  margin: 12mm 14mm;
+}
+
+@media print {
+  .cv-document {
+    font-size: 10pt;
+    line-height: 1.28;
+  }
+
+  .cv-shell {
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .cv-actions {
+    display: none;
+  }
+
+  .cv-header {
+    margin-bottom: 10pt;
+  }
+
+  .cv-header h1 {
+    font-size: 25pt;
+  }
+
+  .cv-role {
+    font-size: 12pt;
+    margin: 3pt 0 5pt;
+  }
+
+  .cv-contact {
+    font-size: 9.5pt;
+    margin: 2pt 0;
+  }
+
+  .cv-section {
+    margin-top: 12pt;
+  }
+
+  .cv-section h2 {
+    font-size: 13pt;
+    margin-bottom: 6pt;
+  }
+
+  .cv-note {
+    margin: -3pt 0 6pt;
+    font-size: 9pt;
+  }
+
+  .cv-entry-heading {
+    margin-bottom: 4pt;
+    break-after: avoid;
+  }
+
+  /* As experiências são longas: podem quebrar entre páginas, mas cada item fica inteiro. */
+  .cv-highlights li,
+  .cv-skills li,
+  .cv-education {
+    break-inside: avoid;
+  }
+
+  .cv-entry + .cv-entry {
+    margin-top: 8pt;
+  }
+
+  .cv-dates,
+  .cv-institution {
+    font-size: 9.5pt;
+  }
+
+  .cv-entry h3 {
+    font-size: 11pt;
+  }
+
+  .cv-highlights {
+    margin-top: 4pt;
+  }
+
+  .cv-highlights li + li,
+  .cv-skills li + li {
+    margin-top: 1.5pt;
+  }
+
+  .cv-updated {
+    font-size: 8.5pt;
+    margin-top: 8pt;
+  }
+
+  .cv-document :where(p + p) {
+    margin-top: 4pt;
+  }
+
+  /* Keep section labels attached without forcing whole sections onto a new page. */
+  .cv-document :where(h1, h2, h3) {
+    break-after: avoid;
+  }
+
+  .cv-document :where(p) {
+    orphans: 3;
+    widows: 3;
+  }
+
+  .cv-document :where(a) {
+    text-decoration: none;
+  }
+}

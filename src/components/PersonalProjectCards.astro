@@ -2,14 +2,12 @@
 import PersonalProjectIllustration from "./PersonalProjectIllustration.astro";
 import LearningProjectIllustration from "./LearningProjectIllustration.astro";
 import ExternalIcon from "./ExternalIcon.astro";
+import { getPersonalProjects } from "../lib/personal-projects";
+import { useTranslations } from "../i18n";
 interface Props { limit?: number; wide?: boolean; }
 const { limit, wide = false } = Astro.props;
-const allProjects = [
-  { title: "Ar Manaus", category: "Dados abertos · Meio ambiente", description: "Qualidade do ar em Manaus em um mapa: sensores, previsão de fumaça e dados ambientais para entender o que estamos respirando.", href: "/projects/ar-manaus-project", flow: "air" as const, theme: "air" },
-  { title: "Cabral 3D Lab", category: "Impressão 3D · E-commerce", description: "Da ideia ao objeto: uma loja de criações em impressão 3D, com brinquedos sensoriais, peças decorativas e novas formas de explorar.", href: "/projects/cabral3dlab-project", flow: "print" as const, theme: "print" },
-  { title: "Tabela de Schulte", category: "Jogo de atenção", description: "Um exercício de concentração, percepção periférica e velocidade mental. Encontre os números em ordem crescente.", href: "/games/schulte-table", flow: "schulte" as const, theme: "game" },
-  { title: "LibrasCode", category: "Acessibilidade · Flutter", description: "QR Codes conectam espaços culturais a vídeos em Libras, ampliando a acessibilidade e a autonomia de pessoas surdas.", href: "/projects/librascode-project", flow: "libras" as const, theme: "libras" },
-];
+const { t, locale } = useTranslations(Astro.url);
+const allProjects = getPersonalProjects(locale);
 const projects = limit === undefined ? allProjects : allProjects.slice(0, limit);
 ---
 {projects.map(project => (
@@ -21,7 +19,7 @@ const projects = limit === undefined ? allProjects : allProjects.slice(0, limit)
       <p class="personal-card__category">{project.category}</p>
       <h3>{project.title}{project.href.startsWith('https://') && <ExternalIcon />}</h3>
       <p>{project.description}</p>
-      <span class="personal-card__link">Explorar projeto <span aria-hidden="true">→</span></span>
+      <span class="personal-card__link">{t.exploreProject} <span aria-hidden="true">→</span></span>
     </div>
   </a>
 ))}

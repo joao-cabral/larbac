@@ -1,0 +1,9 @@
+---
+import CaseStudyLayout from '../layouts/caseStudyLayout.astro';
+import { caseStudies } from '../case-studies';
+import { getLocale } from '../i18n';
+
+const study = caseStudies[Astro.params.project as string]![getLocale(Astro.url)];
+---
+
+<CaseStudyLayout {...study} />

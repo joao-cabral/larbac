@@ -1,0 +1,1173 @@
+---
+import Layout from "../layouts/index.astro";
+import { getLocale } from "../i18n";
+
+const locale = getLocale(Astro.url);
+
+const text = {
+  pt: {
+    title: "Tabela de Schulte",
+    description:
+      "Jogo da Tabela de Schulte para treinar atenção e leitura periférica: encontre os números em ordem crescente o mais rápido possível.",
+    back: "Voltar",
+    toggleTheme: "Alternar tema",
+    lead: "Encontre os números em ordem crescente o mais rápido possível!",
+    gridSize: "Tamanho da Grade:",
+    congratsTitle: "🎉 Parabéns! 🎉",
+    congratsBody: "Você completou a Tabela de Schulte!",
+    restart: "🔄 Recomeçar",
+    whatIs: "O que é a Tabela de Schulte?",
+    whatIsBody:
+      "A Tabela de Schulte foi desenvolvida pelo psiquiatra e psicoterapeuta alemão Walter Schulte como um teste psicodiagnóstico para estudar as propriedades da atenção e reação cerebral.",
+    howItWorks: "Como funciona?",
+    howItWorksBody:
+      "É uma grade (geralmente 5x5) com números ou letras distribuídos aleatoriamente. O objetivo é encontrar e clicar nos números em ordem sequencial (1, 2, 3...) o mais rápido possível.",
+    benefitsTitle: "Benefícios do exercício:",
+    benefits: [
+      {
+        title: "Melhora da concentração:",
+        body: "As Tabelas de Schulte forçam o indivíduo a se concentrar profundamente, bloqueando distrações externas.",
+      },
+      {
+        title: "Desenvolvimento da visão periférica:",
+        body: "O exercício ajuda a ampliar o campo de visão e melhorar a percepção visual.",
+      },
+      {
+        title: "Aumento da velocidade de leitura:",
+        body: "Ao melhorar a visão periférica e concentração, contribui para uma leitura mais rápida.",
+      },
+      {
+        title: "Coordenação olho-mão:",
+        body: "À medida que identifica números em sequência, a coordenação entre o que é visto e a ação é constantemente refinada.",
+      },
+      {
+        title: "Fortalecimento da memória:",
+        body: "O exercício regular fortalece a memória visual e aumenta a capacidade de armazenamento.",
+      },
+    ],
+    closing:
+      "O estado de concentração alcançado durante o exercício com as tabelas de Schulte é comparável à meditação, sendo eficaz tanto para adultos quanto para crianças.",
+    client: {
+      start: "Iniciar",
+      reset: "Reiniciar",
+      playAgain: "Recomeçar",
+      next: "Próximo: {n}",
+      find: "Encontre o número {n}",
+      wrong: "Número incorreto! Procure o {n}",
+      clickToStart: 'Clique em "Iniciar" para começar!',
+      clickToStartOrGrid: 'Clique em "Iniciar" para começar! Ou clique na tabela',
+      completed: "Parabéns! Você completou em {time}!",
+      time: "⏱️ Tempo: {time}",
+      go: "GO!",
+    },
+  },
+  en: {
+    title: "Schulte Table",
+    description:
+      "Schulte Table game to train attention and peripheral reading: find the numbers in ascending order as fast as you can.",
+    back: "Back",
+    toggleTheme: "Toggle theme",
+    lead: "Find the numbers in ascending order as fast as you can!",
+    gridSize: "Grid size:",
+    congratsTitle: "🎉 Well done! 🎉",
+    congratsBody: "You completed the Schulte Table!",
+    restart: "🔄 Play again",
+    whatIs: "What is a Schulte Table?",
+    whatIsBody:
+      "The Schulte Table was developed by the German psychiatrist and psychotherapist Walter Schulte as a psychodiagnostic test to study attention and reaction speed.",
+    howItWorks: "How does it work?",
+    howItWorksBody:
+      "It is a grid (usually 5x5) with numbers or letters placed at random. The goal is to find and click the numbers in order (1, 2, 3...) as fast as possible.",
+    benefitsTitle: "Benefits of the exercise:",
+    benefits: [
+      {
+        title: "Better concentration:",
+        body: "Schulte Tables make you focus deeply and block out external distractions.",
+      },
+      {
+        title: "Wider peripheral vision:",
+        body: "The exercise helps widen your field of view and sharpen visual perception.",
+      },
+      {
+        title: "Faster reading:",
+        body: "By improving peripheral vision and focus, it contributes to faster reading.",
+      },
+      {
+        title: "Hand-eye coordination:",
+        body: "As you spot numbers in sequence, the link between what you see and what you do keeps getting sharper.",
+      },
+      {
+        title: "Stronger memory:",
+        body: "Regular practice strengthens visual memory and increases its capacity.",
+      },
+    ],
+    closing:
+      "The state of focus reached while training with Schulte tables is comparable to meditation, and it works for both adults and children.",
+    client: {
+      start: "Start",
+      reset: "Reset",
+      playAgain: "Play again",
+      next: "Next: {n}",
+      find: "Find number {n}",
+      wrong: "Wrong number! Look for {n}",
+      clickToStart: 'Click "Start" to begin!',
+      clickToStartOrGrid: 'Click "Start" to begin! Or click the grid',
+      completed: "Well done! You finished in {time}!",
+      time: "⏱️ Time: {time}",
+      go: "GO!",
+    },
+  },
+}[locale];
+
+const refs = [
+  { link: "https://calcopedia.com/pt/tables/", index: "2" },
+  { link: "https://fastreading.yurkap.com/pt", index: "3" },
+  { link: "https://fastreading.yurkap.com/pt", index: "3" },
+  { link: "https://calcopedia.com/pt/tables/", index: "2" },
+  { link: "http://pt.nextews.com/4439105a/", index: "1" },
+];
+const apkRef = "https://m.apkpure.com/schulte-table-brain-training/ru.kriopeg.schultetable";
+---
+
+<Layout title={text.title} header={false} description={text.description}>
+  <script is:inline type="application/json" id="schulte-i18n" set:html={JSON.stringify(text.client)} />
+  <div class="game-container">
+    <div class="game-header">
+      <button id="back-btn" class="back-btn" aria-label={text.back}>
+        <span class="back-icon">←</span>
+      </button>
+      <h1>{text.title}</h1>
+      <p>{text.lead}</p>
+      <button id="theme-toggle" class="theme-toggle" aria-label={text.toggleTheme}>
+        <span class="theme-icon">🌙</span>
+      </button>
+    </div>
+
+    <div class="game-controls">
+      <div class="control-group">
+        <label for="gridSize">{text.gridSize}</label>
+        <select id="gridSize">
+          <option value="4">4x4</option>
+          <option value="5" selected>5x5</option>
+          <option value="6">6x6</option>
+          <option value="7">7x7</option>
+          <option value="8">8x8</option>
+          <option value="9">9x9</option>
+        </select>
+      </div>
+
+      <div class="control-group">
+        <button id="gameBtn" class="btn btn-primary">{text.client.start}</button>
+      </div>
+    </div>
+
+    <div class="game-info">
+      <div id="timer" class="timer">00:00</div>
+      <div id="nextNumber" class="next-number">{text.client.next.replace("{n}", "1")}</div>
+      <div id="gameMessage" class="game-message">
+        {text.client.clickToStart}
+      </div>
+    </div>
+
+    <div class="grid-container">
+      <div id="countdown" class="countdown hidden">3</div>
+      <div id="schulteGrid" class="schulte-grid"></div>
+    </div>
+
+    <!-- Modal de Parabéns -->
+    <div id="congratulations-modal" class="congratulations-modal">
+      <div class="modal-content">
+        <h2>{text.congratsTitle}</h2>
+        <p>{text.congratsBody}</p>
+        <p id="completion-time" class="completion-time"></p>
+        <button id="reload-button" class="reload-button">{text.restart}</button>
+      </div>
+    </div>
+
+    <!-- Seção de Explicação -->
+    <div class="explanation-section">
+      <h2>{text.whatIs}</h2>
+      <p>
+        {text.whatIsBody} <mcreference link={apkRef} index="4">4</mcreference>
+      </p>
+
+      <h3>{text.howItWorks}</h3>
+      <p>
+        {text.howItWorksBody} <mcreference link={apkRef} index="4">4</mcreference>
+      </p>
+
+      <h3>{text.benefitsTitle}</h3>
+      <ul>
+        {
+          text.benefits.map((benefit, i) => (
+            <li>
+              <strong>{benefit.title}</strong> {benefit.body}{" "}
+              <mcreference link={refs[i]?.link} index={refs[i]?.index}>
+                {refs[i]?.index}
+              </mcreference>
+            </li>
+          ))
+        }
+      </ul>
+
+      <p>
+        {text.closing} <mcreference link="https://fastreading.yurkap.com/pt" index="3">3</mcreference>
+      </p>
+    </div>
+  </div>
+</Layout>
+
+
+<style>
+  .game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  @media (max-width: 768px) {
+    .game-container {
+      padding: 15px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .game-container {
+      padding: 10px;
+    }
+  }
+
+  .game-header {
+    position: relative;
+  }
+
+  .game-header h1 {
+    color: #333;
+    margin-bottom: 10px;
+  }
+
+  .game-header p {
+    color: #666;
+    margin-bottom: 30px;
+  }
+
+  .back-btn {
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #f0f0f0;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+    color: #333;
+  }
+
+  .back-btn:hover {
+    background: #e0e0e0;
+    transform: scale(1.1);
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #f0f0f0;
+    border: 2px solid #ddd;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: all 0.3s ease;
+  }
+
+  .theme-toggle:hover {
+    background: #e0e0e0;
+    transform: scale(1.1);
+  }
+
+  /* Ajustes para mobile - reposicionar botões */
+  @media (max-width: 768px) {
+    .back-btn {
+      position: static;
+      margin: 10px auto 10px auto;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+    }
+
+    .theme-toggle {
+      position: static;
+      margin: 10px auto 20px auto;
+      width: 45px;
+      height: 45px;
+      font-size: 18px;
+    }
+
+    .game-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  .game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .control-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .control-group label {
+    font-weight: bold;
+    color: #333;
+  }
+
+  select {
+    padding: 8px 12px;
+    border: 2px solid #ddd;
+    border-radius: 6px;
+    font-size: 16px;
+    background: white;
+  }
+
+  .btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .btn-primary {
+    background: #4caf50;
+    color: white;
+  }
+
+  .btn-primary:hover {
+    background: #45a049;
+  }
+
+  .btn-secondary {
+    background: #f44336;
+    color: white;
+  }
+
+  .btn-secondary:hover {
+    background: #da190b;
+  }
+
+  /* Explanation Section */
+  .explanation-section {
+    max-width: 800px;
+    margin: 40px auto 0;
+    padding: 30px;
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: left;
+  }
+
+  .explanation-section h2 {
+    color: #333;
+    font-size: 28px;
+    margin-bottom: 20px;
+    text-align: center;
+  }
+
+  .explanation-section h3 {
+    color: #333;
+    font-size: 22px;
+    margin: 25px 0 15px;
+  }
+
+  .explanation-section p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+  }
+
+  .explanation-section ul {
+    color: #666;
+    margin: 15px 0;
+    padding-left: 20px;
+  }
+
+  .explanation-section li {
+    margin-bottom: 10px;
+    line-height: 1.6;
+  }
+
+  .explanation-section strong {
+    color: #4caf50;
+  }
+
+  .dark-mode .explanation-section {
+    background-color: #333;
+  }
+
+  .dark-mode .explanation-section h2 {
+    color: #e0e0e0;
+  }
+
+  .dark-mode .explanation-section h3 {
+    color: #e0e0e0;
+  }
+
+  .dark-mode .explanation-section p {
+    color: #b0b0b0;
+  }
+
+  .dark-mode .explanation-section ul {
+    color: #b0b0b0;
+  }
+
+  .dark-mode .explanation-section strong {
+    color: #4caf50;
+  }
+
+  .btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .game-info {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+  }
+
+  .timer {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    background: #f0f0f0;
+    padding: 10px 20px;
+    border-radius: 6px;
+  }
+
+  .next-number {
+    font-size: 18px;
+    font-weight: bold;
+    color: #4caf50;
+  }
+
+  .game-message {
+    font-size: 16px;
+    font-weight: bold;
+    color: #666;
+  }
+
+  .grid-container {
+    position: relative;
+    max-width: 700px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .countdown {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 120px;
+    font-weight: bold;
+    color: #4caf50;
+    z-index: 10;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    animation: countdownPulse 1s ease-in-out;
+  }
+
+  .countdown.hidden {
+    display: none;
+  }
+
+  @keyframes countdownPulse {
+    0% {
+      transform: translate(-50%, -50%) scale(0.5);
+      opacity: 0;
+    }
+    50% {
+      transform: translate(-50%, -50%) scale(1.1);
+      opacity: 1;
+    }
+    100% {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+  }
+
+  .schulte-grid {
+    display: grid;
+    gap: 5px;
+    padding: 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    width: 100%;
+    box-sizing: border-box;
+
+    .cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #1a1a1a !important;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      min-height: 55px;
+      min-width: 55px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsividade para dispositivos móveis */
+    @media (max-width: 768px) {
+      max-width: 95vw;
+      padding: 10px;
+      gap: 3px;
+
+      .cell {
+        min-height: 40px;
+        min-width: 40px;
+        font-size: 16px;
+        border-width: 1px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      max-width: 98vw;
+      padding: 5px;
+      gap: 2px;
+
+      .cell {
+        min-height: 35px;
+        min-width: 35px;
+        font-size: 14px;
+        border-width: 1px;
+      }
+    }
+
+    .cell:hover {
+      background: #e3f2fd;
+      border-color: #2196f3;
+      transform: scale(1.05);
+    }
+
+    .cell.correct {
+      background: #dbe7dc !important;
+      border-color: #93b194 !important;
+      /* color: #6a8a6c; */
+    }
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    25% {
+      transform: translateX(-5px);
+    }
+    75% {
+      transform: translateX(5px);
+    }
+  }
+
+  .cell.shake {
+    animation: shake 0.5s;
+  }
+
+  /* Modo Escuro */
+  body.dark-mode {
+    background: #1a1a1a;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .game-container {
+    background: #2d2d2d;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .game-header h1 {
+    color: #e0e0e0;
+  }
+
+  .dark-mode .game-header p {
+    color: #b0b0b0;
+  }
+
+  .dark-mode .back-btn {
+    background: #404040;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .back-btn:hover {
+    background: #505050;
+  }
+
+  .dark-mode .theme-toggle {
+    background: #404040;
+    border-color: #555;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .theme-toggle:hover {
+    background: #505050;
+  }
+
+  .dark-mode .btn-primary {
+    background: #4caf50;
+    border-color: #4caf50;
+  }
+
+  .dark-mode .btn-secondary {
+    background: #666;
+    border-color: #666;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .countdown {
+    color: #4caf50;
+    background: rgba(45, 45, 45, 0.95);
+  }
+
+  .dark-mode .schulte-grid {
+    background: #333;
+  }
+
+  .dark-mode .cell {
+    background: #404040;
+    border-color: #555;
+    color: #e0e0e0 !important;
+  }
+
+  .dark-mode .cell:hover {
+    background: #505050;
+    border-color: #4caf50;
+  }
+
+  .dark-mode .cell.correct {
+    background: #2e7d32 !important;
+    border-color: #4caf50 !important;
+    color: #e0e0e0 !important;
+  }
+
+  .dark-mode .timer {
+    color: #4caf50;
+  }
+
+  .dark-mode .next-number {
+    color: #4caf50;
+  }
+
+  .dark-mode .game-message {
+    color: #b0b0b0;
+  }
+
+  /* Modal de Parabéns */
+  .congratulations-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+  }
+
+  .modal-content {
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    max-width: 400px;
+    width: 90%;
+  }
+
+  .modal-content h2 {
+    color: #4caf50;
+    margin-bottom: 20px;
+    font-size: 2em;
+  }
+
+  .modal-content p {
+    color: #333;
+    margin-bottom: 20px;
+    font-size: 1.2em;
+  }
+
+  .completion-time {
+    color: #4caf50 !important;
+    font-weight: bold;
+    font-size: 1.4em !important;
+    margin-bottom: 30px !important;
+  }
+
+  .reload-button {
+    background: #4caf50;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+
+  .reload-button:hover {
+    background: #45a049;
+  }
+
+  /* Dark mode para o modal */
+  .dark-mode .modal-content {
+    background: #2d2d2d;
+    color: #e0e0e0;
+  }
+
+  .dark-mode .modal-content h2 {
+    color: #4caf50;
+  }
+
+  .dark-mode .modal-content p {
+    color: #b0b0b0;
+  }
+
+  .dark-mode .completion-time {
+    color: #4caf50 !important;
+  }
+
+  @media (max-width: 600px) {
+    .game-controls {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .game-info {
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .schulte-grid {
+      max-width: 350px;
+    }
+
+    .cell {
+      font-size: 16px;
+    }
+
+    .theme-toggle {
+      width: 40px;
+      height: 40px;
+      font-size: 16px;
+    }
+  }
+</style>
+
+<script>
+  // Textos vêm do JSON que o servidor renderiza no idioma da página.
+  type ClientText = Record<
+    | "start" | "reset" | "playAgain" | "next" | "find" | "wrong"
+    | "clickToStart" | "clickToStartOrGrid" | "completed" | "time" | "go",
+    string
+  >;
+  const t: ClientText = JSON.parse(
+    document.getElementById("schulte-i18n")?.textContent || "{}"
+  );
+  const fill = (template: string, values: Record<string, string | number>): string =>
+    template.replace(/\{(\w+)\}/g, (_, key: string) => String(values[key] ?? ""));
+
+  // Game state variables
+  let gridSize: number = 5;
+  let maxNumber: number = gridSize * gridSize;
+  let currentNumber: number = 1;
+  let startTime: number | null = null;
+  let timerInterval: ReturnType<typeof setInterval> | null = null;
+  let isGameActive: boolean = false;
+
+  // DOM elements
+  let gridSizeSelect: HTMLSelectElement | null = null;
+  let gameBtn: HTMLButtonElement | null = null;
+  let timerDisplay: HTMLElement | null = null;
+  let nextNumberDisplay: HTMLElement | null = null;
+  let schulteGrid: HTMLElement | null = null;
+  let gameMessage: HTMLElement | null = null;
+
+  function initializeGame(): void {
+    console.log("Initializing game...");
+
+    // Get DOM elements
+    gridSizeSelect = document.getElementById("gridSize") as HTMLSelectElement;
+    gameBtn = document.getElementById("gameBtn") as HTMLButtonElement;
+    timerDisplay = document.getElementById("timer");
+    nextNumberDisplay = document.getElementById("nextNumber");
+    schulteGrid = document.getElementById("schulteGrid");
+    gameMessage = document.getElementById("gameMessage");
+
+    if (!schulteGrid) {
+      console.error("schulteGrid element not found!");
+      return;
+    }
+
+    // Bind events
+    bindEvents();
+
+    // Generate initial grid
+    generateGrid();
+  }
+
+  function bindEvents(): void {
+    if (gridSizeSelect) {
+      gridSizeSelect.addEventListener("change", () => {
+        if (gridSizeSelect) {
+          const newSize = parseInt(gridSizeSelect.value, 10);
+          if (!isNaN(newSize)) {
+            gridSize = newSize;
+            resetGame();
+          }
+        }
+      });
+    }
+
+    if (gameBtn) {
+      gameBtn.addEventListener("click", () => {
+        if (isGameActive) {
+          resetGame();
+        } else if (gameBtn && gameBtn.textContent === t.playAgain) {
+          resetGame();
+        } else {
+          startGame();
+        }
+      });
+    }
+  }
+
+  function generateGrid(): void {
+    console.log("Generating grid with size:", gridSize);
+
+    if (!schulteGrid) {
+      console.error("schulteGrid not available!");
+      return;
+    }
+
+    schulteGrid.innerHTML = "";
+    schulteGrid.style.gridTemplateColumns = `repeat(${gridSize}, 1fr)`;
+
+    const numbers = Array.from({ length: maxNumber }, (_, index) => index + 1);
+    shuffle(numbers);
+
+    console.log("Creating cells for numbers:", numbers);
+
+    numbers.forEach((number) => {
+      const cell = document.createElement("div");
+      cell.className = "cell";
+      cell.textContent = number.toString();
+      cell.dataset.number = number.toString();
+
+      cell.addEventListener("click", () => {
+        handleCellClick(cell, number);
+      });
+
+      if (schulteGrid) {
+        schulteGrid.appendChild(cell);
+      }
+    });
+
+    console.log("Grid generated successfully with", numbers.length, "cells");
+  }
+
+  function shuffle(array: number[]): number[] {
+    for (let i = array.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const temp = array[i];
+      if (temp !== undefined && array[j] !== undefined) {
+        array[i] = array[j]!;
+        array[j] = temp;
+      }
+    }
+    return array;
+  }
+
+  function startGame(): void {
+    console.log("Starting countdown...");
+
+    // Disable button during countdown
+    if (gameBtn) {
+      gameBtn.disabled = true;
+    }
+    if (gridSizeSelect) gridSizeSelect.disabled = true;
+
+    // Show countdown
+    const countdownElement = document.getElementById("countdown");
+    if (countdownElement) {
+      countdownElement.classList.remove("hidden");
+
+      let count = 3;
+      countdownElement.textContent = count.toString();
+
+      const countdownInterval = setInterval(() => {
+        count--;
+        if (count > 0) {
+          countdownElement.textContent = count.toString();
+          // Restart animation
+          countdownElement.style.animation = "none";
+          countdownElement.offsetHeight; // Trigger reflow
+          countdownElement.style.animation = "countdownPulse 1s ease-in-out";
+        } else {
+          countdownElement.textContent = t.go;
+          countdownElement.style.animation = "none";
+          countdownElement.offsetHeight;
+          countdownElement.style.animation = "countdownPulse 1s ease-in-out";
+
+          setTimeout(() => {
+            countdownElement.classList.add("hidden");
+            actuallyStartGame();
+          }, 1000);
+
+          clearInterval(countdownInterval);
+        }
+      }, 1000);
+    } else {
+      // Fallback if countdown element not found
+      actuallyStartGame();
+    }
+  }
+
+  function actuallyStartGame(): void {
+    console.log("Starting game...");
+    isGameActive = true;
+    currentNumber = 1;
+    startTime = Date.now();
+
+    if (nextNumberDisplay)
+      nextNumberDisplay.textContent = fill(t.next, { n: currentNumber });
+
+    if (gameBtn) {
+      gameBtn.textContent = t.reset;
+      gameBtn.className = "btn btn-secondary";
+      gameBtn.disabled = false;
+    }
+    if (gridSizeSelect) gridSizeSelect.disabled = true;
+
+    if (gameMessage) {
+      gameMessage.textContent = fill(t.find, { n: currentNumber });
+      gameMessage.style.color = "#4CAF50";
+    }
+
+    startTimer();
+  }
+
+  function startTimer(): void {
+    timerInterval = setInterval(() => {
+      if (isGameActive && startTime && timerDisplay) {
+        const elapsed = Date.now() - startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        timerDisplay.textContent = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+      }
+    }, 100);
+  }
+
+  function handleCellClick(cell: HTMLElement, number: number): void {
+    if (!isGameActive) {
+      // Se o jogo não estiver ativo, iniciar a contagem regressiva
+      if (gameBtn && gameBtn.textContent === t.start) {
+        startGame();
+      } else if (gameMessage) {
+        gameMessage.textContent = t.clickToStartOrGrid;
+        gameMessage.style.color = "#ff6b6b";
+      }
+      return;
+    }
+
+    if (number === currentNumber) {
+      cell.classList.add("correct");
+      currentNumber++;
+      if (nextNumberDisplay)
+        nextNumberDisplay.textContent = fill(t.next, { n: currentNumber });
+
+      if (currentNumber > maxNumber) {
+        endGame(true);
+      } else {
+        if (gameMessage) {
+          gameMessage.textContent = fill(t.find, { n: currentNumber });
+          gameMessage.style.color = "#4CAF50";
+        }
+      }
+    } else {
+      if (gameMessage) {
+        gameMessage.textContent = fill(t.wrong, { n: currentNumber });
+        gameMessage.style.color = "#ff6b6b";
+      }
+      cell.classList.add("shake");
+      setTimeout(() => {
+        cell.classList.remove("shake");
+      }, 500);
+    }
+  }
+
+  function showCongulations(completionTime: string): void {
+    const modal = document.getElementById("congratulations-modal");
+    if (!modal) return;
+
+    // Exibir o tempo de finalização
+    const timeElement = document.getElementById("completion-time");
+    if (timeElement) {
+      timeElement.textContent = fill(t.time, { time: completionTime });
+    }
+
+    modal.style.display = "flex";
+
+    // Adicionar event listener para o botão de reload
+    const reloadButton = document.getElementById("reload-button");
+    if (reloadButton) {
+      reloadButton.onclick = () => {
+        modal.style.display = "none";
+        resetGame();
+      };
+    }
+  }
+
+  function endGame(completed: boolean): void {
+    isGameActive = false;
+    if (timerInterval) {
+      clearInterval(timerInterval);
+    }
+
+    if (completed) {
+      const elapsed = Date.now() - (startTime || 0);
+      const minutes = Math.floor(elapsed / 60000);
+      const seconds = Math.floor((elapsed % 60000) / 1000);
+      const totalTime = `${minutes.toString().padStart(2, "0")}:${seconds.toString().padStart(2, "0")}`;
+      if (gameMessage) {
+        gameMessage.textContent = fill(t.completed, { time: totalTime });
+        gameMessage.style.color = "#4CAF50";
+      }
+
+      // Mostrar modal de parabéns com o tempo
+      showCongulations(totalTime);
+    }
+
+    if (gameBtn) {
+      gameBtn.textContent = t.playAgain;
+      gameBtn.className = "btn btn-secondary";
+    }
+    if (gridSizeSelect) gridSizeSelect.disabled = false;
+  }
+
+  function resetGame(): void {
+    isGameActive = false;
+    currentNumber = 1;
+    if (nextNumberDisplay)
+      nextNumberDisplay.textContent = fill(t.next, { n: currentNumber });
+
+    if (timerInterval) {
+      clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    if (timerDisplay) timerDisplay.textContent = "00:00";
+    if (gameMessage) {
+      gameMessage.textContent = t.clickToStart;
+      gameMessage.style.color = "#666";
+    }
+
+    if (gameBtn) {
+      gameBtn.textContent = t.start;
+      gameBtn.className = "btn btn-primary";
+    }
+    if (gridSizeSelect) gridSizeSelect.disabled = false;
+
+    maxNumber = gridSize * gridSize;
+    generateGrid();
+  }
+
+  // Initialize the game when the page loads
+  document.addEventListener("DOMContentLoaded", () => {
+    console.log("DOM loaded, initializing game...");
+    setTimeout(() => {
+      initializeGame();
+
+      // Back button functionality
+      const backBtn = document.getElementById(
+        "back-btn"
+      ) as HTMLButtonElement | null;
+      if (backBtn) {
+        backBtn.addEventListener("click", () => {
+          window.history.back();
+        });
+      }
+
+      // Theme toggle functionality
+      const themeToggle = document.getElementById(
+        "theme-toggle"
+      ) as HTMLButtonElement | null;
+
+      if (themeToggle) {
+        // Check saved theme
+        const savedTheme = localStorage.getItem("schulte-theme");
+        if (savedTheme === "dark") {
+          document.body.classList.add("dark-mode");
+          const themeIcon = themeToggle.querySelector(".theme-icon");
+          if (themeIcon) themeIcon.textContent = "☀️";
+        }
+
+        themeToggle.addEventListener("click", () => {
+          document.body.classList.toggle("dark-mode");
+          const isDark = document.body.classList.contains("dark-mode");
+          const themeIcon = themeToggle.querySelector(".theme-icon");
+
+          if (themeIcon) {
+            themeIcon.textContent = isDark ? "☀️" : "🌙";
+          }
+
+          // Save preference
+          localStorage.setItem("schulte-theme", isDark ? "dark" : "light");
+        });
+      }
+    }, 100);
+  });
+</script>

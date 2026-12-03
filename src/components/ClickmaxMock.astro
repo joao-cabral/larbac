@@ -3,69 +3,169 @@
  * Mocks animados e ilustrativos das áreas do Clickmax em que atuo.
  * Nenhum dado real: apenas formas e textos genéricos.
  */
+import { getLocale } from '../i18n';
+
 interface Props {
   kind: 'max' | 'canvas' | 'experiments' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
 }
 const { kind } = Astro.props;
+const locale = getLocale(Astro.url);
+
+const text = {
+  pt: {
+    maxAsk: 'Recupere as vendas de carrinhos abandonados desta semana',
+    maxSteps: ['Consultando pedidos', 'Montando segmento', 'Preparando e-mail'],
+    maxReply: 'Montei uma automação de recuperação. Quer revisar antes de ativar?',
+    maxResult: 'Automação pronta para revisão',
+    maxPending: 'Aguardando sua aprovação',
+    review: 'Revisar',
+    composer: 'Pergunte ao Max…',
+    suggestTitle: 'Oportunidades para hoje',
+    suggestions: [
+      ['lime', 'Leads quentes sem contato', 'Retomar'],
+      ['blue', 'Clientes prontos para recompra', 'Ver lista'],
+      ['amber', 'Canal de WhatsApp desconectado', 'Conectar'],
+    ],
+    firstSteps: 'Primeiros passos',
+    blocks: ['Texto', 'Imagem', 'Botão', 'Rodapé'],
+    button: 'Botão',
+    pagePrompt: 'Página de vendas para um e-book…',
+    pageChecks: ['Estrutura', 'Checkout', 'Publicação'],
+    storefront: 'Vitrine',
+    affiliate: 'Afiliar-se',
+    opened: 'Abriu',
+    ofLast: 'das últimas 5 campanhas',
+    and: 'E',
+    temperature: 'Temperatura',
+    hot: 'quente',
+    contacts: 'Contatos no segmento',
+    canvasTitle: 'Canvas da campanha',
+    canvasShared: 'Compartilhado',
+    canvasGoal: 'Objetivo',
+    canvasGoalText: 'Preparar o lançamento',
+    canvasGoalTags: 'Público · Oferta · Próximos passos',
+    canvasPlan: 'Plano com o Max',
+    canvasPlanItems: ['Revisar a página', 'Preparar a campanha', 'Validar com a equipe'],
+    canvasComment: 'Vamos revisar esta etapa juntos.',
+    canvasCaption: 'Exemplo ilustrativo · sem dados reais',
+    experimentTitle: 'Experimento de página',
+    experimentStatus: 'Em revisão',
+    variantA: 'A · Original',
+    variantAText: 'Conheça nossa solução',
+    variantACta: 'Saiba mais',
+    variantB: 'B · Variante com IA',
+    variantBText: 'Seu próximo passo começa aqui',
+    variantBCta: 'Quero conhecer',
+    experimentFlow: 'Revisão → Amostra → Decisão',
+    pause: 'Pausar',
+    experimentCaption: 'Exemplo ilustrativo · sem resultados reais',
+  },
+  en: {
+    maxAsk: "Recover this week's abandoned cart sales",
+    maxSteps: ['Checking orders', 'Building segment', 'Drafting email'],
+    maxReply: 'I built a recovery automation. Want to review it before turning it on?',
+    maxResult: 'Automation ready for review',
+    maxPending: 'Waiting for your approval',
+    review: 'Review',
+    composer: 'Ask Max…',
+    suggestTitle: "Today's opportunities",
+    suggestions: [
+      ['lime', 'Hot leads not contacted yet', 'Follow up'],
+      ['blue', 'Customers ready to buy again', 'View list'],
+      ['amber', 'WhatsApp channel disconnected', 'Connect'],
+    ],
+    firstSteps: 'Getting started',
+    blocks: ['Text', 'Image', 'Button', 'Footer'],
+    button: 'Button',
+    pagePrompt: 'Sales page for an e-book…',
+    pageChecks: ['Structure', 'Checkout', 'Publishing'],
+    storefront: 'Storefront',
+    affiliate: 'Become affiliate',
+    opened: 'Opened',
+    ofLast: 'of the last 5 campaigns',
+    and: 'AND',
+    temperature: 'Temperature',
+    hot: 'hot',
+    contacts: 'Contacts in segment',
+    canvasTitle: 'Campaign canvas',
+    canvasShared: 'Shared',
+    canvasGoal: 'Goal',
+    canvasGoalText: 'Prepare the launch',
+    canvasGoalTags: 'Audience · Offer · Next steps',
+    canvasPlan: 'Plan with Max',
+    canvasPlanItems: ['Review the page', 'Prepare the campaign', 'Validate with the team'],
+    canvasComment: "Let's review this step together.",
+    canvasCaption: 'Illustrative example · no real data',
+    experimentTitle: 'Page experiment',
+    experimentStatus: 'In review',
+    variantA: 'A · Original',
+    variantAText: 'Discover our solution',
+    variantACta: 'Learn more',
+    variantB: 'B · AI variant',
+    variantBText: 'Your next step starts here',
+    variantBCta: 'I want to know more',
+    experimentFlow: 'Review → Sample → Decision',
+    pause: 'Pause',
+    experimentCaption: 'Illustrative example · no real results',
+  },
+}[locale];
 ---
 
-<div class={`cx-mock cx-mock--${kind}`} aria-hidden="true">
+<div class={`cx-mock cx-mock--${kind} cx-mock--${locale}`} aria-hidden="true">
   {kind === 'canvas' && (
     <div class="canvas-preview">
-      <div class="canvas-preview__header"><span>Canvas da campanha</span><em>Compartilhado</em></div>
+      <div class="canvas-preview__header"><span>{text.canvasTitle}</span><em>{text.canvasShared}</em></div>
       <div class="canvas-preview__grid">
-        <div class="canvas-preview__note"><small>Objetivo</small><strong>Preparar o lançamento</strong><span>Público · Oferta · Próximos passos</span></div>
-        <div class="canvas-preview__note"><small>Plano com o Max</small><span>↳ Revisar a página</span><span>↳ Preparar a campanha</span><span>↳ Validar com a equipe</span></div>
+        <div class="canvas-preview__note"><small>{text.canvasGoal}</small><strong>{text.canvasGoalText}</strong><span>{text.canvasGoalTags}</span></div>
+        <div class="canvas-preview__note"><small>{text.canvasPlan}</small>{text.canvasPlanItems.map((item) => <span>↳ {item}</span>)}</div>
       </div>
-      <div class="canvas-preview__comment"><b>↳</b><span>Vamos revisar esta etapa juntos.</span></div>
-      <small class="preview-caption">Exemplo ilustrativo · sem dados reais</small>
+      <div class="canvas-preview__comment"><b>↳</b><span>{text.canvasComment}</span></div>
+      <small class="preview-caption">{text.canvasCaption}</small>
     </div>
   )}
 
   {kind === 'experiments' && (
     <div class="experiment-preview">
-      <div class="canvas-preview__header"><span>Experimento de página</span><em>Em revisão</em></div>
+      <div class="canvas-preview__header"><span>{text.experimentTitle}</span><em>{text.experimentStatus}</em></div>
       <div class="experiment-preview__variants">
-        <div><small>A · Original</small><strong>Conheça nossa solução</strong><i></i><i></i><span>Saiba mais</span></div>
-        <div><small>B · Variante com IA</small><strong>Seu próximo passo começa aqui</strong><i></i><i></i><span>Quero conhecer</span></div>
+        <div><small>{text.variantA}</small><strong>{text.variantAText}</strong><i></i><i></i><span>{text.variantACta}</span></div>
+        <div><small>{text.variantB}</small><strong>{text.variantBText}</strong><i></i><i></i><span>{text.variantBCta}</span></div>
       </div>
-      <div class="experiment-preview__status"><span>Revisão → Amostra → Decisão</span><b>Ⅱ Pausar</b></div>
-      <small class="preview-caption">Exemplo ilustrativo · sem resultados reais</small>
+      <div class="experiment-preview__status"><span>{text.experimentFlow}</span><b>Ⅱ {text.pause}</b></div>
+      <small class="preview-caption">{text.experimentCaption}</small>
     </div>
   )}
 
   {kind === 'max' && (
     <div class="chat">
-      <div class="chat__bubble chat__bubble--user">Recupere as vendas de carrinhos abandonados desta semana</div>
+      <div class="chat__bubble chat__bubble--user">{text.maxAsk}</div>
       <div class="chat__steps">
-        <span class="step step--1"><i></i>Consultando pedidos</span>
-        <span class="step step--2"><i></i>Montando segmento</span>
-        <span class="step step--3"><i></i>Preparando e-mail</span>
+        {text.maxSteps.map((step, i) => <span class={`step step--${i + 1}`}><i></i>{step}</span>)}
       </div>
-      <div class="chat__bubble chat__bubble--max">Montei uma automação de recuperação. Quer revisar antes de ativar?</div>
+      <div class="chat__bubble chat__bubble--max">{text.maxReply}</div>
       <div class="chat__result">
         <b class="thumb"></b>
-        <span><strong>Automação pronta para revisão</strong><small>Aguardando sua aprovação</small></span>
-        <em>Revisar</em>
+        <span><strong>{text.maxResult}</strong><small>{text.maxPending}</small></span>
+        <em>{text.review}</em>
       </div>
-      <div class="chat__composer"><span>Pergunte ao Max…</span><b>↑</b></div>
+      <div class="chat__composer"><span>{text.composer}</span><b>↑</b></div>
     </div>
   )}
 
   {kind === 'suggestions' && (
     <div class="suggest">
-      <div class="suggest__header"><span class="spark">✦</span>Oportunidades para hoje</div>
-      <div class="suggest__card"><b class="dot dot--lime"></b><span>Leads quentes sem contato</span><em>Retomar</em></div>
-      <div class="suggest__card"><b class="dot dot--blue"></b><span>Clientes prontos para recompra</span><em>Ver lista</em></div>
-      <div class="suggest__card"><b class="dot dot--amber"></b><span>Canal de WhatsApp desconectado</span><em>Conectar</em></div>
-      <div class="suggest__progress"><span>Primeiros passos</span><i><b></b></i></div>
+      <div class="suggest__header"><span class="spark">✦</span>{text.suggestTitle}</div>
+      {text.suggestions.map(([dot, label, action]) => (
+        <div class="suggest__card"><b class={`dot dot--${dot}`}></b><span>{label}</span><em>{action}</em></div>
+      ))}
+      <div class="suggest__progress"><span>{text.firstSteps}</span><i><b></b></i></div>
     </div>
   )}
 
   {kind === 'email' && (
     <div class="editor">
       <aside class="editor__blocks">
-        <span>Texto</span><span>Imagem</span><span class="is-dragging">Botão</span><span>Rodapé</span>
+        {text.blocks.map((block, i) => <span class:list={{ 'is-dragging': i === 2 }}>{block}</span>)}
       </aside>
       <div class="editor__canvas">
         <div class="mail">
@@ -75,31 +175,31 @@ const { kind } = Astro.props;
           <b class="mail__button"></b>
           <small class="mail__footer"></small>
         </div>
-        <span class="ghost">Botão</span>
+        <span class="ghost">{text.button}</span>
       </div>
     </div>
   )}
 
   {kind === 'pages' && (
     <div class="builder">
-      <div class="builder__prompt"><span class="spark">✦</span><span class="typing">Página de vendas para um e-book…</span></div>
+      <div class="builder__prompt"><span class="spark">✦</span><span class="typing">{text.pagePrompt}</span></div>
       <div class="builder__page">
         <div class="section section--1"><b></b><i></i><i class="short"></i></div>
         <div class="section section--2"><span></span><span></span><span></span></div>
         <div class="section section--3"><b class="cta"></b></div>
       </div>
       <div class="builder__check">
-        <span>Estrutura</span><span>Checkout</span><span>Publicação</span>
+        {text.pageChecks.map(check => <span>{check}</span>)}
       </div>
     </div>
   )}
 
   {kind === 'marketplace' && (
     <div class="market">
-      <div class="market__profile"><b class="avatar"></b><span><strong></strong><small></small></span><em>Vitrine</em></div>
+      <div class="market__profile"><b class="avatar"></b><span><strong></strong><small></small></span><em>{text.storefront}</em></div>
       <div class="market__grid">
         {[0, 1, 2].map(i => (
-          <div class="product" style={`--i:${i}`}><b></b><i></i><i class="short"></i><span>Afiliar-se</span></div>
+          <div class="product" style={`--i:${i}`}><b></b><i></i><i class="short"></i><span>{text.affiliate}</span></div>
         ))}
       </div>
     </div>
@@ -107,11 +207,11 @@ const { kind } = Astro.props;
 
   {kind === 'segments' && (
     <div class="segments">
-      <div class="rule"><span>Abriu</span><b>≥ 2</b><span>das últimas 5 campanhas</span></div>
-      <div class="rule rule--and"><span>E</span></div>
-      <div class="rule"><span>Temperatura</span><b>quente</b></div>
+      <div class="rule"><span>{text.opened}</span><b>≥ 2</b><span>{text.ofLast}</span></div>
+      <div class="rule rule--and"><span>{text.and}</span></div>
+      <div class="rule"><span>{text.temperature}</span><b>{text.hot}</b></div>
       <div class="segments__meter">
-        <span>Contatos no segmento</span>
+        <span>{text.contacts}</span>
         <strong><i class="count"></i></strong>
         <i class="bar"><b></b></i>
       </div>
@@ -232,6 +332,7 @@ const { kind } = Astro.props;
   .segments__meter { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-top: 4px; color: var(--muted); }
   .segments__meter strong { color: var(--text); font-size: 15px; }
   .count::after { content: '184'; animation: count 6s steps(1) infinite; }
+  .cx-mock--en .count::after { animation-name: count-en; }
   .segments__meter .bar { grid-column: 1 / -1; height: 6px; border-radius: 9px; background: var(--line); overflow: hidden; }
   .segments__meter .bar b { display: block; height: 100%; background: linear-gradient(90deg, #8cc8f0, var(--accent)); animation: fill 6s ease-in-out infinite; }
 
@@ -247,6 +348,7 @@ const { kind } = Astro.props;
   @keyframes check { 0%, 5% { border-color: var(--line); color: var(--muted); } 10%, 80% { border-color: var(--accent); color: var(--accent); background: #caf37e14; } 90%, 100% { border-color: var(--line); color: var(--muted); } }
   @keyframes float { 50% { transform: translateY(-4px); } }
   @keyframes count { 0% { content: '184'; } 15% { content: '184'; } 30% { content: '612'; } 45%, 100% { content: '1.248'; } }
+  @keyframes count-en { 0% { content: '184'; } 15% { content: '184'; } 30% { content: '612'; } 45%, 100% { content: '1,248'; } }
 
   @media (prefers-reduced-motion: reduce) {
     .cx-mock *, .cx-mock *::after { animation: none !important; }
@@ -254,5 +356,6 @@ const { kind } = Astro.props;
     .typing { width: 100%; }
     .ghost { display: none; }
     .count::after { content: '1.248'; }
+    .cx-mock--en .count::after { content: '1,248'; }
   }
 </style>

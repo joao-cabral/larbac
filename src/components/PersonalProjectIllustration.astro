@@ -1,10 +1,35 @@
 ---
+import { getLocale } from '../i18n';
+
 interface Props { kind: 'air' | 'print'; }
 const { kind } = Astro.props;
+const locale = getLocale(Astro.url);
+const text = {
+  pt: {
+    airLabel: 'Ilustração de um mapa de Manaus com vento em movimento e sensores de qualidade do ar',
+    printLabel: 'Ilustração de uma impressora 3D criando uma estrela em camadas',
+    airTitle: 'Ar Manaus — enxergar o ar, cuidar da cidade',
+    printTitle: 'Cabral 3D Lab — ideias que ganham forma',
+    lookAtCity: 'OLHAR PARA A CIDADE', sensorsForecast: 'Sensores e previsão',
+    airCaption: 'ENXERGAR O AR. CUIDAR DE MANAUS.', airFootnote: 'MAPA ILUSTRATIVO · SEM LEITURAS REAIS',
+    printCaption: 'IDEIAS QUE SAEM DA TELA.', filament: 'Um fio. Muitas ideias.',
+    printFootnote: 'CAMADA POR CAMADA · ILUSTRAÇÃO DO PROCESSO',
+  },
+  en: {
+    airLabel: 'Illustration of a map of Manaus with moving wind and air quality sensors',
+    printLabel: 'Illustration of a 3D printer building a star layer by layer',
+    airTitle: 'Ar Manaus — see the air, care for the city',
+    printTitle: 'Cabral 3D Lab — ideas that take shape',
+    lookAtCity: 'A LOOK AT THE CITY', sensorsForecast: 'Sensors and forecast',
+    airCaption: 'SEE THE AIR. CARE FOR MANAUS.', airFootnote: 'ILLUSTRATIVE MAP · NO REAL READINGS',
+    printCaption: 'IDEAS THAT LEAVE THE SCREEN.', filament: 'One filament. Many ideas.',
+    printFootnote: 'LAYER BY LAYER · PROCESS ILLUSTRATION',
+  },
+}[locale];
 const star = 'M275 126L281 139L296 141L285 151L288 166L275 159L262 166L265 151L254 141L269 139Z';
 ---
-<svg class={`personal-illustration personal-illustration--${kind}`} data-personal-kind={kind} viewBox="0 0 440 220" preserveAspectRatio="xMinYMid slice" role="img" aria-label={kind === 'air' ? 'Ilustração de um mapa de Manaus com vento em movimento e sensores de qualidade do ar' : 'Ilustração de uma impressora 3D criando uma estrela em camadas'}>
-  <title>{kind === 'air' ? 'Ar Manaus — enxergar o ar, cuidar da cidade' : 'Cabral 3D Lab — ideias que ganham forma'}</title>
+<svg class={`personal-illustration personal-illustration--${kind}`} data-personal-kind={kind} viewBox="0 0 440 220" preserveAspectRatio="xMinYMid slice" role="img" aria-label={kind === 'air' ? text.airLabel : text.printLabel}>
+  <title>{kind === 'air' ? text.airTitle : text.printTitle}</title>
   {kind === 'air' ? (
     <g class="air-scene">
       <rect width="440" height="220" fill="#e6f0e9" />
@@ -39,13 +64,13 @@ const star = 'M275 126L281 139L296 141L285 151L288 166L275 159L262 166L265 151L2
       <g class="air-observatory">
         <rect x="21" y="42" width="127" height="126" rx="14" fill="#244d43" />
         <circle cx="38" cy="62" r="3" fill="#bedc9a" />
-        <text x="48" y="65" class="micro" fill="#bed8c8">OLHAR PARA A CIDADE</text>
+        <text x="48" y="65" class="micro" fill="#bed8c8">{text.lookAtCity}</text>
         <text x="34" y="91" class="scene-title" fill="#f4f7e9">Ar Manaus</text>
         <path d="M35 109H75Q85 109 85 102Q85 96 78 99M35 119H106Q117 119 117 111M35 129H70Q79 129 79 135" class="air-symbol" />
-        <text x="34" y="153" class="small" fill="#c5d6c9">Sensores e previsão</text>
+        <text x="34" y="153" class="small" fill="#c5d6c9">{text.sensorsForecast}</text>
       </g>
-      <text x="22" y="25" class="caption" fill="#416354">ENXERGAR O AR. CUIDAR DE MANAUS.</text>
-      <circle cx="23" cy="199" r="3" fill="#4a826b" /><text x="32" y="202" class="micro" fill="#3a6257">MAPA ILUSTRATIVO · SEM LEITURAS REAIS</text>
+      <text x="22" y="25" class="caption" fill="#416354">{text.airCaption}</text>
+      <circle cx="23" cy="199" r="3" fill="#4a826b" /><text x="32" y="202" class="micro" fill="#3a6257">{text.airFootnote}</text>
       <path d="M407 197V180M402 186L407 180L412 186" fill="none" stroke="#416d60" stroke-width="1.5" stroke-linecap="round" />
       <text x="407" y="211" class="micro" text-anchor="middle" fill="#416d60">N</text>
     </g>
@@ -55,7 +80,7 @@ const star = 'M275 126L281 139L296 141L285 151L288 166L275 159L262 166L265 151L2
       <circle cx="301" cy="91" r="88" fill="#f1d9bd" />
       <path d="M0 184Q126 142 221 171T440 160V220H0Z" fill="#eedcc8" />
       <ellipse cx="281" cy="187" rx="119" ry="13" fill="#c6a98b" opacity=".25" />
-      <text x="22" y="25" class="caption" fill="#855a38">IDEIAS QUE SAEM DA TELA.</text>
+      <text x="22" y="25" class="caption" fill="#855a38">{text.printCaption}</text>
       <g class="filament-spool">
         <circle cx="80" cy="112" r="43" fill="#d7b693" stroke="#b9916d" />
         <circle cx="80" cy="112" r="34" fill="#efd1aa" stroke="#b9916d" />
@@ -96,8 +121,8 @@ const star = 'M275 126L281 139L296 141L285 151L288 166L275 159L262 166L265 151L2
         <path d="M145 123V133M140 128H150M393 75V85M388 80H398" />
         <circle cx="147" cy="155" r="2" /><circle cx="404" cy="120" r="2" />
       </g>
-      <text x="80" y="174" text-anchor="middle" class="small" fill="#946b48">Um fio. Muitas ideias.</text>
-      <text x="22" y="203" class="micro" fill="#875d3d">CAMADA POR CAMADA · ILUSTRAÇÃO DO PROCESSO</text>
+      <text x="80" y="174" text-anchor="middle" class="small" fill="#946b48">{text.filament}</text>
+      <text x="22" y="203" class="micro" fill="#875d3d">{text.printFootnote}</text>
     </g>
   )}
 </svg>
