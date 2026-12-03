@@ -143,10 +143,14 @@
   margin: 0;
 }
 
-.cv-entry {
-  display: grid;
-  grid-template-columns: 108px minmax(0, 1fr);
-  gap: 22px;
+/* Uma coluna só: cargo e período na mesma linha, para o ATS ler na ordem certa. */
+.cv-entry-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 2px 16px;
+  margin-bottom: 8px;
 }
 
 .cv-entry + .cv-entry {
@@ -154,26 +158,20 @@
 }
 
 .cv-dates {
-  text-align: right;
+  flex: none;
   color: #555;
   font-size: 15px;
-  font-variant-numeric: tabular-nums;
-}
-
-.cv-period {
   font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
-.cv-period span {
-  display: block;
-}
-
-.cv-entry-body h3 {
+.cv-entry h3 {
   font-size: 18px;
-  margin: 0 0 8px;
+  margin: 0;
 }
 
-.cv-entry-body h3 small {
+.cv-entry h3 small {
   font-size: inherit;
   font-weight: 400;
 }
@@ -230,25 +228,8 @@
     overflow-wrap: anywhere;
   }
 
-  .cv-entry {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .cv-dates {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 16px;
-    text-align: left;
-  }
-
-  .cv-period {
-    display: flex;
-    gap: 5px;
-  }
-
-  .cv-period span + span::before {
-    content: "– ";
+  .cv-entry-heading {
+    flex-direction: column;
   }
 }
 
@@ -305,9 +286,9 @@
     font-size: 9pt;
   }
 
-  .cv-entry {
-    grid-template-columns: 62pt minmax(0, 1fr);
-    gap: 12pt;
+  .cv-entry-heading {
+    margin-bottom: 4pt;
+    break-after: avoid;
   }
 
   /* As experiências são longas: podem quebrar entre páginas, mas cada item fica inteiro. */
@@ -326,9 +307,8 @@
     font-size: 9.5pt;
   }
 
-  .cv-entry-body h3 {
+  .cv-entry h3 {
     font-size: 11pt;
-    margin-bottom: 4pt;
   }
 
   .cv-highlights {

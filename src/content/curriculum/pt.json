@@ -28,7 +28,7 @@
         "Implementei o <b>pipeline de geração de páginas por IA</b>, com receitas por tipo de página, validação do resultado, importação de HTML e vínculo com checkout e ofertas.",
         "Migrei o editor de e-mail para GrapesJS e evoluí CRM e automações: segmentos por engajamento, confirmação de inscrição com token assinado e temperatura de contatos.",
         "Entreguei de ponta a ponta o <b>Mercado de afiliação</b> (perfil do produtor, vitrine e moderação), com Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e mensageria AMQP.",
-        "Na fase inicial, participei da migração de micro frontends para monorepo e da criação de componentes do Design System com React, Next.js, TypeScript, TanStack e Vite.",
+        "Participei da migração de micro frontends para monorepo e da criação de componentes do Design System com React, Next.js, TypeScript, TanStack e Vite, na fase inicial do projeto.",
         "Mantenho a qualidade com testes unitários e E2E, code review, Sentry, feature flags e CI/CD, acompanhando as entregas em produção."
       ]
     },
@@ -93,7 +93,7 @@
       ]
     }
   ],
-  "skillsName": "Competências técnicas",
+  "skillsName": "Habilidades",
   "skills": [
     "<b>Front-end:</b> React, Next.js, TypeScript, Redux, TanStack, Vite, micro frontends, GrapesJS, Design Systems, componentes compartilhados, Material UI, Tailwind CSS, Electron.",
     "<b>Mobile:</b> React Native, Flutter, MobX, Provider, integração com dispositivos, MQTT, Bluetooth, rastreamento em tempo real.",
@@ -117,6 +117,6 @@
     "download": "Baixar PDF",
     "home": "Página inicial",
     "contact": "Contato",
-    "summary": "Resumo profissional"
+    "summary": "Resumo"
   }
 }

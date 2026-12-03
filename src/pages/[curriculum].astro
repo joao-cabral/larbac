@@ -59,7 +59,8 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
     </ul>
   </header>
 
-  <section class="cv-summary" aria-label={cv.labels.summary}>
+  <section class="cv-section cv-summary" aria-labelledby="summary">
+    <h2 id="summary">{cv.labels.summary}</h2>
     {cv.about.map((paragraph) => <p set:html={paragraph} />)}
   </section>
 
@@ -69,18 +70,16 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
     <ul class="cv-entries">
       {cv.experiences.map((experience) => (
         <li class="cv-entry">
-          <div class="cv-dates">
-            <div class="cv-period"><span>{experience.start}</span><span>{experience.end}</span></div>
-          </div>
-          <div class="cv-entry-body">
+          <div class="cv-entry-heading">
             <h3 set:html={experience.title} />
-            {experience.about.map((paragraph) => <p set:html={paragraph} />)}
-            {experience.highlights.length > 0 && (
-              <ul class="cv-highlights">
-                {experience.highlights.map((highlight) => <li set:html={highlight} />)}
-              </ul>
-            )}
+            <span class="cv-dates">{experience.start} – {experience.end}</span>
           </div>
+          {experience.about.map((paragraph) => <p set:html={paragraph} />)}
+          {experience.highlights.length > 0 && (
+            <ul class="cv-highlights">
+              {experience.highlights.map((highlight) => <li set:html={highlight} />)}
+            </ul>
+          )}
         </li>
       ))}
     </ul>
@@ -98,11 +97,11 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
     <ul class="cv-entries">
       {cv.education.map((education) => (
         <li class="cv-entry cv-education">
-          <div class="cv-dates">{education.date}</div>
-          <div class="cv-entry-body">
+          <div class="cv-entry-heading">
             <h3 set:html={education.title} />
-            <p class="cv-institution">{education.institution}</p>
+            <span class="cv-dates">{education.date}</span>
           </div>
+          <p class="cv-institution">{education.institution}</p>
         </li>
       ))}
     </ul>
