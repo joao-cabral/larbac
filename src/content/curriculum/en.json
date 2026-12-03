@@ -9,8 +9,8 @@
   "location": "Manaus, AM, Brazil",
   "email": "joao@larbac.me",
   "about": [
-    "<b>Full Stack Software Engineer</b> with <b>7+ years of experience</b> building web, mobile and desktop applications. Specialized in <b>React, Next.js, TypeScript, React Native and Node.js</b>, currently focused on <b>AI applied to product (agents, MCP tools and content generation)</b>, working on SaaS products and solutions for Agribusiness, IoT, Digital Marketing, Logistics and Test Automation.",
-    "Experienced in <b>frontend architecture, API integration, performance, CI/CD and production support</b>. Background in <b>technical leadership, planning, code reviews and mentoring</b>, working directly with Product, Design, clients and stakeholders."
+    "<b>Full Stack Software Engineer</b> with <b>7+ years of experience</b> in web, mobile and desktop applications. Working with <b>React, TypeScript, React Native, Node.js and PostgreSQL</b>, currently focused on <b>AI applied to product: agents that build pages, set up automations and take actions on the platform through MCP tools</b>. Experience with SaaS products and solutions for Agribusiness, IoT, Digital Marketing and Test Automation.",
+    "I work end to end, from data modeling and APIs to the interface, observability and production support. Background in <b>technical leadership, frontend architecture, CI/CD and code reviews</b>, working with Product, Design and clients."
   ],
   "experienceName": "Experience",
   "experiences": [
@@ -22,13 +22,14 @@
         "Fullstack development of <a href=\"https://clickmax.io/\">Clickmax</a>, a SaaS platform for marketing, sales and AI, focused on Max, the product's AI assistant."
       ],
       "highlights": [
-        "Build the <b>MCP tools</b> that let Max operate the platform (query data, create pages, set up automations and navigate the user), with typed contracts, pagination, validation and approval-gated actions.",
-        "Built Max's <b>suggestion engine</b>, with opportunity detectors (uncontacted leads, repurchase, sales recovery), plus account memory, sessions, guided onboarding and the mobile chat experience.",
-        "Implemented the <b>AI page generation pipeline</b>, with recipes per page type, output validation, HTML import and linking to checkout and offers.",
-        "Migrated the email editor to GrapesJS and evolved CRM and automations: engagement-based segments, double opt-in with signed tokens and contact temperature.",
-        "Delivered the <b>affiliate marketplace</b> end to end (producer profile, storefront and moderation), with Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP messaging.",
-        "Helped migrate micro frontends to a monorepo and build Design System components with React, Next.js, TypeScript, TanStack and Vite in the project's early phase.",
-        "Keep quality high with unit and E2E tests, code review, Sentry, feature flags and CI/CD, following deliveries in production."
+        "Built <b>MCP tools</b>, the suggestion engine and Max's integrations with the visual builders; implemented its <b>canvas</b> with typed contracts, PostgreSQL persistence, workspace sharing and comments.",
+        "Built an <b>A/B experimentation system</b> for funnels, with AI-generated page variants and automated experiment rounds based on statistical criteria and execution controls.",
+        "Evolved <b>AI page generation and editing</b>, preserving manual changes, plus React components for lead capture, checkout and tracking, and the site publishing manifest.",
+        "Migrated and evolved the email editor with GrapesJS, integrating double opt-in consent, engagement-based segments and contact temperature into the CRM; also delivered the <b>affiliate marketplace</b>, from the database to the interface.",
+        "Implemented paywall events and churn tracking for Customer Success, with asynchronous processing and an admin dashboard, using Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP.",
+        "Improved messaging worker reliability and <b>backend observability</b>, with PostgreSQL connection management and event loop and pool queue instrumentation.",
+        "Built the new corporate website experience with an interactive demo and structured SEO; in the Expo/React Native app, integrated web login, push notifications and deep navigation from notifications.",
+        "Took part in the micro frontend to monorepo migration and the Design System; work with React, TanStack and Vite, unit and E2E tests, code review, Sentry, feature flags and CI/CD."
       ]
     },
     {
@@ -95,9 +96,9 @@
   "skillsName": "Skills",
   "skills": [
     "<b>Frontend:</b> React, Next.js, TypeScript, Redux, TanStack, Vite, micro frontends, GrapesJS, Design Systems, shared components, Material UI, Tailwind CSS, Electron.",
-    "<b>Mobile:</b> React Native, Flutter, MobX, Provider, device integration, MQTT, Bluetooth, real-time tracking.",
+    "<b>Mobile:</b> React Native, Expo, Flutter, push notifications, WebView, MobX, Provider, device integration, MQTT, Bluetooth, real-time tracking.",
     "<b>Backend:</b> Node.js, Express, Fastify, PostgreSQL, Prisma, Kysely, OpenAPI, AMQP, REST APIs.",
-    "<b>Applied AI:</b> AI agents, MCP (Model Context Protocol), tool calling, suggestion engines, page generation and validation.",
+    "<b>Applied AI:</b> AI agents, MCP (Model Context Protocol), tool calling, suggestion engines, page generation and editing, A/B experimentation with AI variants.",
     "<b>Architecture and performance:</b> monorepos, event-driven architecture, SSR, SSG, lazy loading, bundle optimization, scalable componentization, frontend observability.",
     "<b>Cloud and DevOps:</b> AWS, CI/CD, Jenkins, Docker, build and deploy pipelines.",
     "<b>Testing and quality:</b> unit and E2E tests, Sentry, QA automation, release validation.",

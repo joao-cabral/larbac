@@ -29,8 +29,8 @@ const projects: ProjectSource[] = [
       en: 'All-in-one marketing, sales and AI platform, with pages, checkouts, CRM, automations, affiliates and the Max assistant.',
     },
     contribution: {
-      pt: 'Fullstack com IA aplicada: tools MCP e motor de sugestões do Max, páginas geradas por IA, editor de e-mail e Mercado de afiliação.',
-      en: 'Fullstack with applied AI: MCP tools and the Max suggestion engine, AI-generated pages, email editor and affiliate marketplace.',
+      pt: 'Fullstack e IA aplicada: tools MCP, canvas colaborativo do Max, testes A/B com IA e componentes React para páginas e checkout.',
+      en: 'Fullstack and applied AI: MCP tools, Max\'s collaborative canvas, AI-powered A/B tests and React components for pages and checkout.',
     },
     href: '/projects/clickmax-project', website: 'https://clickmax.io/',
     flow: 'clickmax', featured: true, current: true,

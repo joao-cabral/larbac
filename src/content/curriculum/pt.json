@@ -9,8 +9,8 @@
   "location": "Manaus, AM, Brasil",
   "email": "joao@larbac.me",
   "about": [
-    "<b>Engenheiro de Software Full Stack</b> com <b>mais de 7 anos de experiência</b> em tecnologia, desenvolvendo aplicações web, mobile e desktop. Especialista em <b>React, Next.js, TypeScript, React Native e Node.js</b>, atualmente com foco em <b>IA aplicada a produto (agentes, tools MCP e geração de conteúdo)</b>, com atuação em produtos SaaS e soluções para Agronegócio, IoT, Marketing Digital, Logística e Automação de Testes.",
-    "Experiência em <b>arquitetura frontend, integração com APIs, performance, CI/CD e sustentação em produção</b>. Vivência em <b>liderança técnica, planejamento, code reviews e mentoria</b>, com colaboração direta com Produto, Design, clientes e stakeholders."
+    "<b>Engenheiro de Software Full Stack</b> com <b>mais de 7 anos de experiência</b> em aplicações web, mobile e desktop. Atuação com <b>React, TypeScript, React Native, Node.js e PostgreSQL</b>, com foco atual em <b>IA aplicada a produto: agentes que criam páginas, estruturam automações e executam ações na plataforma por meio de tools MCP</b>. Experiência em produtos SaaS e soluções para Agronegócio, IoT, Marketing Digital e Automação de Testes.",
+    "Trabalho de ponta a ponta, da modelagem de dados e APIs à interface, observabilidade e sustentação em produção. Vivência em <b>liderança técnica, arquitetura frontend, CI/CD e code reviews</b>, em colaboração com Produto, Design e clientes."
   ],
   "experienceName": "Experiência",
   "experiences": [
@@ -22,13 +22,14 @@
         "Desenvolvimento fullstack do <a href=\"https://clickmax.io/\">Clickmax</a>, plataforma SaaS de marketing, vendas e IA, com foco no Max, o assistente de IA do produto."
       ],
       "highlights": [
-        "Desenvolvo as <b>tools MCP</b> que permitem ao Max operar a plataforma (consultar dados, criar páginas, montar automações e navegar o usuário), com contratos tipados, paginação, validação e ações sujeitas a aprovação.",
-        "Construí o <b>motor de sugestões</b> do Max, com detectores de oportunidade (leads sem contato, recompra, recuperação de vendas), além de memória da conta, sessões, onboarding guiado e experiência mobile do chat.",
-        "Implementei o <b>pipeline de geração de páginas por IA</b>, com receitas por tipo de página, validação do resultado, importação de HTML e vínculo com checkout e ofertas.",
-        "Migrei o editor de e-mail para GrapesJS e evoluí CRM e automações: segmentos por engajamento, confirmação de inscrição com token assinado e temperatura de contatos.",
-        "Entreguei de ponta a ponta o <b>Mercado de afiliação</b> (perfil do produtor, vitrine e moderação), com Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e mensageria AMQP.",
-        "Participei da migração de micro frontends para monorepo e da criação de componentes do Design System com React, Next.js, TypeScript, TanStack e Vite, na fase inicial do projeto.",
-        "Mantenho a qualidade com testes unitários e E2E, code review, Sentry, feature flags e CI/CD, acompanhando as entregas em produção."
+        "Desenvolvi <b>tools MCP</b>, motor de sugestões e integrações do Max com os construtores visuais; implementei seu <b>canvas</b> com contratos tipados, persistência em PostgreSQL, compartilhamento por workspace e comentários.",
+        "Desenvolvi um <b>sistema de experimentação A/B</b> para funis, com geração de variantes de páginas por IA e evolução automatizada dos experimentos com critérios estatísticos e controles de execução.",
+        "Evoluí a <b>geração e edição de páginas com IA</b>, preservando alterações manuais, e componentes React para captura de leads, checkout e tracking, além do manifesto de publicação de sites.",
+        "Migrei e evoluí o editor de e-mail com GrapesJS, integrando consentimento double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; também entreguei o <b>Mercado de afiliação</b>, do banco à interface.",
+        "Implementei eventos de paywall e acompanhamento de abandono para Customer Success, com processamento assíncrono e painel administrativo, usando Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
+        "Aprimorei a confiabilidade de workers de mensageria e a <b>observabilidade do backend</b>, com gestão de conexões PostgreSQL e instrumentação do event loop e da fila do pool.",
+        "Desenvolvi a nova experiência do site corporativo com demonstração interativa e SEO estruturado; no app Expo/React Native, integrei login web, notificações push e navegação ao tocar uma notificação.",
+        "Participei da migração de micro frontends para monorepo e do Design System; trabalho com React, TanStack e Vite, testes unitários e E2E, code review, Sentry, feature flags e CI/CD."
       ]
     },
     {
@@ -95,9 +96,9 @@
   "skillsName": "Habilidades",
   "skills": [
     "<b>Front-end:</b> React, Next.js, TypeScript, Redux, TanStack, Vite, micro frontends, GrapesJS, Design Systems, componentes compartilhados, Material UI, Tailwind CSS, Electron.",
-    "<b>Mobile:</b> React Native, Flutter, MobX, Provider, integração com dispositivos, MQTT, Bluetooth, rastreamento em tempo real.",
+    "<b>Mobile:</b> React Native, Expo, Flutter, notificações push, WebView, MobX, Provider, integração com dispositivos, MQTT, Bluetooth, rastreamento em tempo real.",
     "<b>Back-end:</b> Node.js, Express, Fastify, PostgreSQL, Prisma, Kysely, OpenAPI, AMQP, APIs REST.",
-    "<b>IA aplicada:</b> agentes de IA, MCP (Model Context Protocol), tool calling, motores de sugestão, geração e validação de páginas.",
+    "<b>IA aplicada:</b> agentes de IA, MCP (Model Context Protocol), tool calling, motores de sugestão, geração e edição de páginas, experimentação A/B com variantes por IA.",
     "<b>Arquitetura e performance:</b> monorepos, arquitetura orientada a eventos, SSR, SSG, lazy loading, otimização de bundles, componentização escalável, observabilidade frontend.",
     "<b>Cloud e DevOps:</b> AWS, CI/CD, Jenkins, Docker, pipelines de build e deploy.",
     "<b>Testes e qualidade:</b> testes unitários e E2E, Sentry, automação de QA, validação de releases.",

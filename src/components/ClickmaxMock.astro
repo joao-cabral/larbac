@@ -6,7 +6,7 @@
 import { getLocale } from '../i18n';
 
 interface Props {
-  kind: 'max' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
+  kind: 'max' | 'canvas' | 'experiments' | 'suggestions' | 'email' | 'pages' | 'marketplace' | 'segments';
 }
 const { kind } = Astro.props;
 const locale = getLocale(Astro.url);
@@ -39,6 +39,26 @@ const text = {
     temperature: 'Temperatura',
     hot: 'quente',
     contacts: 'Contatos no segmento',
+    canvasTitle: 'Canvas da campanha',
+    canvasShared: 'Compartilhado',
+    canvasGoal: 'Objetivo',
+    canvasGoalText: 'Preparar o lançamento',
+    canvasGoalTags: 'Público · Oferta · Próximos passos',
+    canvasPlan: 'Plano com o Max',
+    canvasPlanItems: ['Revisar a página', 'Preparar a campanha', 'Validar com a equipe'],
+    canvasComment: 'Vamos revisar esta etapa juntos.',
+    canvasCaption: 'Exemplo ilustrativo · sem dados reais',
+    experimentTitle: 'Experimento de página',
+    experimentStatus: 'Em revisão',
+    variantA: 'A · Original',
+    variantAText: 'Conheça nossa solução',
+    variantACta: 'Saiba mais',
+    variantB: 'B · Variante com IA',
+    variantBText: 'Seu próximo passo começa aqui',
+    variantBCta: 'Quero conhecer',
+    experimentFlow: 'Revisão → Amostra → Decisão',
+    pause: 'Pausar',
+    experimentCaption: 'Exemplo ilustrativo · sem resultados reais',
   },
   en: {
     maxAsk: "Recover this week's abandoned cart sales",
@@ -67,11 +87,55 @@ const text = {
     temperature: 'Temperature',
     hot: 'hot',
     contacts: 'Contacts in segment',
+    canvasTitle: 'Campaign canvas',
+    canvasShared: 'Shared',
+    canvasGoal: 'Goal',
+    canvasGoalText: 'Prepare the launch',
+    canvasGoalTags: 'Audience · Offer · Next steps',
+    canvasPlan: 'Plan with Max',
+    canvasPlanItems: ['Review the page', 'Prepare the campaign', 'Validate with the team'],
+    canvasComment: "Let's review this step together.",
+    canvasCaption: 'Illustrative example · no real data',
+    experimentTitle: 'Page experiment',
+    experimentStatus: 'In review',
+    variantA: 'A · Original',
+    variantAText: 'Discover our solution',
+    variantACta: 'Learn more',
+    variantB: 'B · AI variant',
+    variantBText: 'Your next step starts here',
+    variantBCta: 'I want to know more',
+    experimentFlow: 'Review → Sample → Decision',
+    pause: 'Pause',
+    experimentCaption: 'Illustrative example · no real results',
   },
 }[locale];
 ---
 
 <div class={`cx-mock cx-mock--${kind} cx-mock--${locale}`} aria-hidden="true">
+  {kind === 'canvas' && (
+    <div class="canvas-preview">
+      <div class="canvas-preview__header"><span>{text.canvasTitle}</span><em>{text.canvasShared}</em></div>
+      <div class="canvas-preview__grid">
+        <div class="canvas-preview__note"><small>{text.canvasGoal}</small><strong>{text.canvasGoalText}</strong><span>{text.canvasGoalTags}</span></div>
+        <div class="canvas-preview__note"><small>{text.canvasPlan}</small>{text.canvasPlanItems.map((item) => <span>↳ {item}</span>)}</div>
+      </div>
+      <div class="canvas-preview__comment"><b>↳</b><span>{text.canvasComment}</span></div>
+      <small class="preview-caption">{text.canvasCaption}</small>
+    </div>
+  )}
+
+  {kind === 'experiments' && (
+    <div class="experiment-preview">
+      <div class="canvas-preview__header"><span>{text.experimentTitle}</span><em>{text.experimentStatus}</em></div>
+      <div class="experiment-preview__variants">
+        <div><small>{text.variantA}</small><strong>{text.variantAText}</strong><i></i><i></i><span>{text.variantACta}</span></div>
+        <div><small>{text.variantB}</small><strong>{text.variantBText}</strong><i></i><i></i><span>{text.variantBCta}</span></div>
+      </div>
+      <div class="experiment-preview__status"><span>{text.experimentFlow}</span><b>Ⅱ {text.pause}</b></div>
+      <small class="preview-caption">{text.experimentCaption}</small>
+    </div>
+  )}
+
   {kind === 'max' && (
     <div class="chat">
       <div class="chat__bubble chat__bubble--user">{text.maxAsk}</div>
@@ -166,6 +230,23 @@ const text = {
   .cx-mock *, .cx-mock *::before { box-sizing: border-box; }
   .cx-mock i, .cx-mock b, .cx-mock em { font-style: normal; }
   .spark { color: var(--accent); }
+
+  .canvas-preview, .experiment-preview { display: flex; flex-direction: column; gap: 12px; height: 100%; }
+  .canvas-preview__header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .canvas-preview__header em { padding: 3px 7px; border: 1px solid var(--line); border-radius: 20px; color: var(--accent); font-size: 9px; white-space: nowrap; }
+  .canvas-preview__grid, .experiment-preview__variants { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; flex: 1; }
+  .canvas-preview__note, .experiment-preview__variants > div { display: flex; flex-direction: column; gap: 7px; padding: 12px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); min-width: 0; }
+  .canvas-preview__note small, .experiment-preview__variants small { color: var(--accent); font-size: 9px; }
+  .canvas-preview__note strong, .experiment-preview__variants strong { font-size: 11px; }
+  .canvas-preview__note span { font-size: 10px; color: var(--muted); }
+  .canvas-preview__comment { display: flex; align-items: center; gap: 8px; font-size: 10px; }
+  .canvas-preview__comment b { color: var(--accent); }
+  .preview-caption { font-size: 8px; color: var(--muted); }
+  .experiment-preview__variants > div:last-child { border-color: #70884e; }
+  .experiment-preview__variants i { display: block; height: 3px; width: 85%; background: var(--line); border-radius: 3px; }
+  .experiment-preview__variants span { align-self: flex-start; margin-top: auto; padding: 4px 7px; border-radius: 4px; background: #344330; color: var(--accent); font-size: 9px; }
+  .experiment-preview__status { display: flex; justify-content: space-between; gap: 6px; font-size: 9px; color: var(--muted); }
+  .experiment-preview__status b { font-weight: 500; white-space: nowrap; }
 
   /* Max — conversa com etapas de ferramentas */
   .chat { display: flex; flex-direction: column; gap: 12px; height: 100%; }
