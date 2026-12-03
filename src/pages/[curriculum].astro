@@ -21,8 +21,8 @@ const home = localizePath('/', cv.locale === 'en' ? 'en' : 'pt');
 // localmente por `pnpm cv:privado`, que lê o número de .env.private.
 const phone = process.env.CV_PHONE;
 
-// Os links abrem em nova aba, exceto a troca de idioma (troca na mesma aba) e
-// telefone/e-mail (abrem apps).
+// Os links abrem em nova aba, exceto a navegação do próprio site (página inicial e
+// troca de idioma, na mesma aba) e telefone/e-mail (abrem apps).
 const blank = { target: '_blank', rel: 'noopener noreferrer' };
 const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" rel="noopener noreferrer" href=');
 ---
@@ -44,7 +44,7 @@ const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" r
   <link slot="head" rel="preload" href="/fonts/source-sans-3/latin.woff2" as="font" type="font/woff2" crossorigin />
 
   <nav class="cv-actions" aria-label={cv.labels.actions}>
-    <a {...blank} class="cv-actions__start" href={home}>{cv.labels.home}</a>
+    <a class="cv-actions__start" href={home}>{cv.labels.home}</a>
     <div class="cv-actions__center">
       <a {...blank} href={`/${cv.id}.pdf`} download={`joao-cabral-${cv.id}.pdf`}>{cv.labels.download}</a>
       <a {...blank} href={`/${cv.id}.md`}>Markdown</a>
