@@ -19,7 +19,7 @@ export const personJsonLd = {
   jobTitle: 'Fullstack/Mobile Software Engineer',
   url: SITE_URL,
   image: `${SITE_URL}/images/joao-cabral.png`,
-  email: 'joaocabral1232@gmail.com',
+  email: 'joao@larbac.me',
   sameAs: Object.values(PROFILE_LINKS),
   address: {
     '@type': 'PostalAddress',
