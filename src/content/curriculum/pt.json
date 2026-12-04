@@ -23,13 +23,13 @@
       ],
       "highlights": [
         "Sou o principal autor do <b>runtime do Max</b> e da interface do AI Studio (chat, preview lado a lado e painéis dos construtores), que conecta o agente às ferramentas da plataforma.",
-        "Criei <b>mais de 80 tools MCP</b> do Max, cobrindo páginas e domínios, checkouts externos (Hotmart, Stripe, Pagar.me), CRM, e-mail, funis, automações e área de membros, com contratos tipados e validação.",
+        "Construí <b>mais de 80 tools MCP</b> do Max, cobrindo páginas e domínios, checkouts externos (Hotmart, Stripe, Pagar.me), CRM, e-mail, funis, automações e área de membros, com contratos tipados e validação.",
         "Implementei o ciclo de <b>melhoria contínua do Max</b>: sinais de cada resposta (falhas de ferramentas, consumo e avaliação do usuário com motivo) e painel administrativo com taxa de falha e pontos de erro para priorizar melhorias.",
-        "Criei o <b>editor de e-mail</b> com GrapesJS e o reconstruí, integrando double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; desenvolvi o novo <b>editor de páginas</b> e o canvas colaborativo do Max, com compartilhamento por workspace.",
-        "Desenvolvi a <b>experimentação A/B</b> do editor de funis, com variantes de páginas geradas por IA e rodadas automatizadas com critérios estatísticos.",
-        "Identifiquei e corrigi <b>loops em Durable Objects da Cloudflare</b> que elevavam o custo de infraestrutura (conexões PostgreSQL abertas e alarmes reagendados sem fim), com redução prevista de <b>92% a 98%</b> nos alarmes do regulador de e-mail, e defini o plano de monitoramento para evitar recorrência.",
+        "Criei o <b>editor de e-mail</b> com GrapesJS e o reconstruí, integrando double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; lancei o novo <b>editor de páginas</b> e o canvas colaborativo do Max, com compartilhamento por workspace.",
+        "Estruturei a <b>experimentação A/B</b> do editor de funis, com variantes de páginas geradas por IA e rodadas automatizadas com critérios estatísticos.",
+        "Investiguei e corrigi um <b>incidente de produção</b>: loops em <b>Durable Objects da Cloudflare</b> que elevavam o custo de infraestrutura (conexões PostgreSQL abertas e alarmes reagendados sem fim), com redução prevista de <b>92% a 98%</b> nos alarmes do regulador de e-mail, e montei o plano de monitoramento para evitar recorrência.",
         "Implementei eventos de paywall e acompanhamento de abandono para Customer Success e melhorei a confiabilidade de workers de mensageria e a observabilidade do backend, com Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
-        "Desenvolvi o site corporativo com demonstração interativa e SEO e integrei login web e notificações push no app Expo/React Native; participei da migração para monorepo e do Design System, com testes, code review, Sentry, feature flags e CI/CD."
+        "Reformulei o site corporativo com demonstração interativa e SEO e integrei login web e notificações push no app Expo/React Native; participei da migração para monorepo e do Design System, com testes, code review, Sentry, feature flags e CI/CD."
       ]
     },
     {
@@ -40,7 +40,7 @@
         "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas."
       ],
       "highlights": [
-        "Desenvolvi e mantive interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",
+        "Mantive e evoluí interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",
         "Contribuí com evoluções fullstack, integrações e manutenção de funcionalidades, garantindo consistência entre as diferentes áreas do produto.",
         "Participei da análise de melhorias, resolução de problemas e sustentação da plataforma em produção.",
         "Colaborei diretamente com a equipe no planejamento e na entrega contínua de melhorias para o produto."
@@ -59,8 +59,8 @@
         "Arquitetei e desenvolvi uma nova interface com <b>React, Electron, TypeScript e Material UI</b>, substituindo a aplicação legada e facilitando sua evolução e manutenção.",
         "Apliquei lazy loading e divisão estratégica de bundles para melhorar o carregamento e a experiência de uso.",
         "Conduzi o desenvolvimento mobile com <b>React Native</b>, mantendo uma experiência consistente entre web, desktop e dispositivos móveis.",
-        "Desenvolvi funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
-        "Participei de CI/CD e da automação de build e deploy com Jenkins, apoiando entregas mais previsíveis e seguras."
+        "Construí funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
+        "Atuei em CI/CD e na automação de build e deploy com Jenkins, tornando as entregas mais previsíveis e seguras."
       ]
     },
     {
@@ -74,9 +74,9 @@
         "Tomei as <b>decisões de produto e de arquitetura</b> dos aplicativos mobile, da concepção à entrega, e conduzi a comunicação técnica com o time de sistemas embarcados.",
         "Defini a comunicação dos apps com placas <b>STM32</b> via Bluetooth e a coleta de dados por <b>MQTT</b> para exibição em tempo real, em <b>Flutter</b> com MobX e Provider.",
         "Desenvolvi o app mobile de configuração de placas IoT e o painel web em Angular para monitoramento, relatórios e operação dos dispositivos (projeto <b>Sensoriamento IoT</b>).",
-        "Defini a arquitetura de tempo real com <b>WebSocket</b> para exibir as rotas e a comunicação com o back-end, e entreguei o app com rastreamento para colaboradores e motoristas e o painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
-        "Defini com Design as novas interfaces a partir das especificações de cada cliente, participando diretamente das conversas com os clientes.",
-        "Conduzi planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
+        "Projetei a arquitetura de tempo real com <b>WebSocket</b> para exibir as rotas e a comunicação com o back-end, e entreguei o app com rastreamento para colaboradores e motoristas e o painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
+        "Desenhei com o time de Design as novas interfaces a partir das especificações de cada cliente, participando diretamente das conversas com os clientes.",
+        "Coordenei o planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
       ]
     },
     {
@@ -87,7 +87,7 @@
         "Automação de testes para smartphones Samsung e desenvolvimento de ferramentas internas para equipes de QA."
       ],
       "highlights": [
-        "Planejei, executei e desenvolvi testes automatizados para smartphones Samsung, contribuindo para a qualidade de releases globais.",
+        "Planejei, executei e automatizei testes para smartphones Samsung, contribuindo para a qualidade de releases globais.",
         "Tomei decisões sobre os testes de qualidade realizados pela equipe, definindo o que testar e como validar cada entrega.",
         "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que otimizou a coleta e a entrega dos resultados de testes de todo o time, reduzindo etapas manuais e o tempo de submissão.",
         "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala."
