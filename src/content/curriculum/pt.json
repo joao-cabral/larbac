@@ -73,8 +73,8 @@
       "highlights": [
         "Liderei o desenvolvimento de aplicativos mobile da concepção à entrega, colaborando com Design e clientes na definição de interfaces, fluxos e requisitos técnicos.",
         "Desenvolvi aplicações em <b>Flutter</b> com MobX e Provider, integradas a dispositivos IoT por MQTT, Bluetooth e comunicação em tempo real.",
-        "<b>Sensoriamento IoT</b>: desenvolvi app mobile para configuração de placas IoT e painel web em Angular para monitoramento, relatórios e operação dos dispositivos.",
-        "<b>Sistema de Rotas</b>: entreguei aplicativo mobile com rastreamento em tempo real para colaboradores e motoristas, complementado por painel administrativo em React e TypeScript.",
+        "Desenvolvi o app mobile de configuração de placas IoT e o painel web em Angular para monitoramento, relatórios e operação dos dispositivos (projeto <b>Sensoriamento IoT</b>).",
+        "Entreguei o aplicativo mobile com rastreamento em tempo real para colaboradores e motoristas, com painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
         "Conduzi planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
       ]
     },

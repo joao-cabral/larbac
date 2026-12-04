@@ -204,8 +204,22 @@
 .cv-highlights,
 .cv-skills {
   margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* O marcador é texto de verdade (não ::marker) para aparecer no texto do PDF:
+   é assim que os sistemas de triagem (ATS) reconhecem a lista de tópicos. */
+.cv-highlights li,
+.cv-skills li {
+  position: relative;
   padding-left: 18px;
-  list-style-type: disc;
+}
+
+.cv-bullet {
+  position: absolute;
+  left: 4px;
+  color: #a3a3a3;
 }
 
 .cv-skills {
@@ -215,11 +229,6 @@
 .cv-highlights li + li,
 .cv-skills li + li {
   margin-top: 4px;
-}
-
-.cv-highlights li::marker,
-.cv-skills li::marker {
-  color: #a3a3a3;
 }
 
 .cv-updated {

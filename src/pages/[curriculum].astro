@@ -86,7 +86,7 @@ const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" r
           {experience.about.map((paragraph) => <p set:html={newTab(paragraph)} />)}
           {experience.highlights.length > 0 && (
             <ul class="cv-highlights">
-              {experience.highlights.map((highlight) => <li set:html={newTab(highlight)} />)}
+              {experience.highlights.map((highlight) => <li><span class="cv-bullet" aria-hidden="true">•</span> <span set:html={newTab(highlight)} /></li>)}
             </ul>
           )}
         </li>
@@ -97,7 +97,7 @@ const newTab = (html: string) => html.replace(/<a href=/g, '<a target="_blank" r
   <section class="cv-section" aria-labelledby="skills">
     <h2 id="skills">{cv.skillsName}</h2>
     <ul class="cv-skills">
-      {cv.skills.map((skill) => <li set:html={newTab(skill)} />)}
+      {cv.skills.map((skill) => <li><span class="cv-bullet" aria-hidden="true">•</span> <span set:html={newTab(skill)} /></li>)}
     </ul>
   </section>
 

@@ -73,8 +73,8 @@
       "highlights": [
         "Led mobile app development from concept to delivery, working with Design and clients to define interfaces, flows and technical requirements.",
         "Built <b>Flutter</b> apps with MobX and Provider, integrated with IoT devices over MQTT, Bluetooth and real-time communication.",
-        "<b>IoT Sensing</b>: built a mobile app to configure IoT boards and an Angular web dashboard for monitoring, reporting and device operation.",
-        "<b>Routes System</b>: delivered a mobile app with real-time tracking for employees and drivers, plus an admin dashboard in React and TypeScript.",
+        "Built the mobile app to configure IoT boards and the Angular web dashboard for monitoring, reporting and device operation (<b>IoT Sensing</b> project).",
+        "Delivered the mobile app with real-time tracking for employees and drivers, plus an admin dashboard in React and TypeScript (<b>Routes System</b> project).",
         "Ran sprint planning, feature integration, testing, deployment and direct technical support to clients in production."
       ]
     },
