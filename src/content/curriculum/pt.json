@@ -19,17 +19,17 @@
       "start": "jun. 2024",
       "end": "atual",
       "about": [
-        "Desenvolvimento fullstack do <a href=\"https://clickmax.io/\">Clickmax</a>, plataforma SaaS de marketing, vendas e IA, com foco no Max, o assistente de IA do produto."
+        "Desenvolvimento fullstack do <a href=\"https://clickmax.io/\">Clickmax</a>, plataforma SaaS de marketing, vendas e IA usada por <b>milhares de contas</b>, com foco no Max, o assistente de IA do produto. Mais de 800 PRs mergeados desde 2025."
       ],
       "highlights": [
-        "Desenvolvi <b>tools MCP</b>, motor de sugestões e integrações do Max com os construtores visuais; implementei seu <b>canvas</b> com contratos tipados, persistência em PostgreSQL, compartilhamento por workspace e comentários.",
-        "Desenvolvi um <b>sistema de experimentação A/B</b> para funis, com geração de variantes de páginas por IA e evolução automatizada dos experimentos com critérios estatísticos e controles de execução.",
-        "Evoluí a <b>geração e edição de páginas com IA</b>, preservando alterações manuais, e componentes React para captura de leads, checkout e tracking, além do manifesto de publicação de sites.",
-        "Migrei e evoluí o editor de e-mail com GrapesJS, integrando consentimento double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; também entreguei o <b>Mercado de afiliação</b>, do banco à interface.",
-        "Implementei eventos de paywall e acompanhamento de abandono para Customer Success, com processamento assíncrono e painel administrativo, usando Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
-        "Aprimorei a confiabilidade de workers de mensageria e a <b>observabilidade do backend</b>, com gestão de conexões PostgreSQL e instrumentação do event loop e da fila do pool.",
-        "Desenvolvi a nova experiência do site corporativo com demonstração interativa e SEO estruturado; no app Expo/React Native, integrei login web, notificações push e navegação ao tocar uma notificação.",
-        "Participei da migração de micro frontends para monorepo e do Design System; trabalho com React, TanStack e Vite, testes unitários e E2E, code review, Sentry, feature flags e CI/CD."
+        "Sou o principal autor do <b>runtime do Max</b> e da interface do AI Studio (chat, preview lado a lado e painéis dos construtores), que conecta o agente às ferramentas da plataforma.",
+        "Criei <b>mais de 80 tools MCP</b> do Max, cobrindo páginas e domínios, checkouts externos (Hotmart, Stripe, Pagar.me), CRM, e-mail, funis, automações e área de membros, com contratos tipados e validação.",
+        "Implementei o ciclo de <b>melhoria contínua do Max</b>: sinais de cada resposta (falhas de ferramentas, consumo e avaliação do usuário com motivo) e painel administrativo com taxa de falha e pontos de erro para priorizar melhorias.",
+        "Criei o <b>editor de e-mail</b> com GrapesJS e o reconstruí, integrando double opt-in, segmentos por engajamento e temperatura de contatos ao CRM; desenvolvi o novo <b>editor de páginas</b> e o canvas colaborativo do Max, com compartilhamento por workspace.",
+        "Desenvolvi a <b>experimentação A/B</b> do editor de funis, com variantes de páginas geradas por IA e rodadas automatizadas com critérios estatísticos.",
+        "Identifiquei e corrigi <b>loops em Durable Objects da Cloudflare</b> que elevavam o custo de infraestrutura (conexões PostgreSQL abertas e alarmes reagendados sem fim), com redução prevista de <b>92% a 98%</b> nos alarmes do regulador de e-mail, e defini o plano de monitoramento para evitar recorrência.",
+        "Implementei eventos de paywall e acompanhamento de abandono para Customer Success e melhorei a confiabilidade de workers de mensageria e a observabilidade do backend, com Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
+        "Desenvolvi o site corporativo com demonstração interativa e SEO e integrei login web e notificações push no app Expo/React Native; participei da migração para monorepo e do Design System, com testes, code review, Sentry, feature flags e CI/CD."
       ]
     },
     {
@@ -51,16 +51,16 @@
       "start": "set. 2021",
       "end": "mar. 2025",
       "about": [
-        "Modernização de plataforma para grandes fazendas do Agronegócio, com aplicações web, desktop e mobile integradas."
+        "Modernização da plataforma de gestão de grandes fazendas de pecuária do Brasil, em projeto para a <b>Cargill</b>, com aplicações web, desktop e mobile integradas, implantada em <b>14 fazendas</b>."
       ],
       "highlights": [
-        "Liderei tecnicamente o time frontend, conduzindo planejamento, decisões de arquitetura, code reviews e mentoria de desenvolvedores júnior e pleno.",
+        "Liderei tecnicamente um time frontend de <b>4 desenvolvedores</b>, conduzindo planejamento, decisões de arquitetura e code reviews.",
+        "Atuei diretamente com a Cargill e as fazendas clientes, levantando especificações, validando escopo e entregando as funcionalidades solicitadas.",
         "Arquitetei e desenvolvi uma nova interface com <b>React, Electron, TypeScript e Material UI</b>, substituindo a aplicação legada e facilitando sua evolução e manutenção.",
         "Apliquei lazy loading e divisão estratégica de bundles para melhorar o carregamento e a experiência de uso.",
         "Conduzi o desenvolvimento mobile com <b>React Native</b>, mantendo uma experiência consistente entre web, desktop e dispositivos móveis.",
         "Desenvolvi funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
-        "Participei de CI/CD e da automação de build e deploy com Jenkins, apoiando entregas mais previsíveis e seguras.",
-        "Atuei como ponto focal técnico em reuniões com clientes, levantando requisitos, validando escopo e propondo soluções viáveis dentro de prazo."
+        "Participei de CI/CD e da automação de build e deploy com Jenkins, apoiando entregas mais previsíveis e seguras."
       ]
     },
     {
@@ -71,10 +71,11 @@
         "Desenvolvimento de soluções de IoT e logística para clientes corporativos, da concepção à implantação."
       ],
       "highlights": [
-        "Liderei o desenvolvimento de aplicativos mobile da concepção à entrega, colaborando com Design e clientes na definição de interfaces, fluxos e requisitos técnicos.",
-        "Desenvolvi aplicações em <b>Flutter</b> com MobX e Provider, integradas a dispositivos IoT por MQTT, Bluetooth e comunicação em tempo real.",
+        "Tomei as <b>decisões de produto e de arquitetura</b> dos aplicativos mobile, da concepção à entrega, e conduzi a comunicação técnica com o time de sistemas embarcados.",
+        "Defini a comunicação dos apps com placas <b>STM32</b> via Bluetooth e a coleta de dados por <b>MQTT</b> para exibição em tempo real, em <b>Flutter</b> com MobX e Provider.",
         "Desenvolvi o app mobile de configuração de placas IoT e o painel web em Angular para monitoramento, relatórios e operação dos dispositivos (projeto <b>Sensoriamento IoT</b>).",
-        "Entreguei o aplicativo mobile com rastreamento em tempo real para colaboradores e motoristas, com painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
+        "Defini a arquitetura de tempo real com <b>WebSocket</b> para exibir as rotas e a comunicação com o back-end, e entreguei o app com rastreamento para colaboradores e motoristas e o painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
+        "Defini com Design as novas interfaces a partir das especificações de cada cliente, participando diretamente das conversas com os clientes.",
         "Conduzi planejamento de sprints, integração de funcionalidades, testes, implantação e suporte técnico direto a clientes em produção."
       ]
     },
@@ -87,9 +88,9 @@
       ],
       "highlights": [
         "Planejei, executei e desenvolvi testes automatizados para smartphones Samsung, contribuindo para a qualidade de releases globais.",
-        "Desenvolvi ferramentas internas com React, Electron e Python para automatizar processos manuais, reduzir o tempo de submissão dos testes e apoiar a operação das equipes de QA.",
-        "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala.",
-        "Colaborei com diferentes times técnicos na validação de funcionalidades e na preparação de releases."
+        "Tomei decisões sobre os testes de qualidade realizados pela equipe, definindo o que testar e como validar cada entrega.",
+        "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que otimizou a coleta e a entrega dos resultados de testes de todo o time, reduzindo etapas manuais e o tempo de submissão.",
+        "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala."
       ]
     }
   ],
@@ -102,7 +103,7 @@
     "<b>Arquitetura e performance:</b> monorepos, arquitetura orientada a eventos, SSR, SSG, lazy loading, otimização de bundles, componentização escalável, observabilidade frontend.",
     "<b>Cloud e DevOps:</b> AWS, CI/CD, Jenkins, Docker, pipelines de build e deploy.",
     "<b>Testes e qualidade:</b> testes unitários e E2E, Sentry, automação de QA, validação de releases.",
-    "<b>Práticas:</b> Git, Jira, metodologias ágeis, code review, liderança técnica, mentoria, sustentação em produção."
+    "<b>Práticas:</b> Git, Jira, metodologias ágeis, code review, liderança técnica, sustentação em produção."
   ],
   "educationName": "Formação",
   "education": [

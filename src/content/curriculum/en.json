@@ -19,17 +19,17 @@
       "start": "Jun 2024",
       "end": "Present",
       "about": [
-        "Fullstack development of <a href=\"https://clickmax.io/\">Clickmax</a>, a SaaS platform for marketing, sales and AI, focused on Max, the product's AI assistant."
+        "Fullstack development of <a href=\"https://clickmax.io/\">Clickmax</a>, a SaaS platform for marketing, sales and AI used by <b>thousands of accounts</b>, focused on Max, the product's AI assistant. 800+ merged PRs since 2025."
       ],
       "highlights": [
-        "Built <b>MCP tools</b>, the suggestion engine and Max's integrations with the visual builders; implemented its <b>canvas</b> with typed contracts, PostgreSQL persistence, workspace sharing and comments.",
-        "Built an <b>A/B experimentation system</b> for funnels, with AI-generated page variants and automated experiment rounds based on statistical criteria and execution controls.",
-        "Evolved <b>AI page generation and editing</b>, preserving manual changes, plus React components for lead capture, checkout and tracking, and the site publishing manifest.",
-        "Migrated and evolved the email editor with GrapesJS, integrating double opt-in consent, engagement-based segments and contact temperature into the CRM; also delivered the <b>affiliate marketplace</b>, from the database to the interface.",
-        "Implemented paywall events and churn tracking for Customer Success, with asynchronous processing and an admin dashboard, using Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP.",
-        "Improved messaging worker reliability and <b>backend observability</b>, with PostgreSQL connection management and event loop and pool queue instrumentation.",
-        "Built the new corporate website experience with an interactive demo and structured SEO; in the Expo/React Native app, integrated web login, push notifications and deep navigation from notifications.",
-        "Took part in the micro frontend to monorepo migration and the Design System; work with React, TanStack and Vite, unit and E2E tests, code review, Sentry, feature flags and CI/CD."
+        "Main author of the <b>Max runtime</b> and the AI Studio interface (chat, side-by-side preview and builder panels), which connects the agent to the platform's tools.",
+        "Built <b>80+ MCP tools</b> for Max, covering pages and domains, external checkouts (Hotmart, Stripe, Pagar.me), CRM, email, funnels, automations and members area, with typed contracts and validation.",
+        "Implemented Max's <b>continuous improvement loop</b>: signals from every response (tool failures, usage and user rating with a reason) and an admin dashboard with failure rates and error hotspots to prioritize improvements.",
+        "Built the <b>email editor</b> with GrapesJS and rebuilt it, integrating double opt-in, engagement-based segments and contact temperature into the CRM; built the new <b>page editor</b> and Max's collaborative canvas, with workspace sharing.",
+        "Built <b>A/B experimentation</b> in the funnel editor, with AI-generated page variants and automated rounds based on statistical criteria.",
+        "Found and fixed <b>Cloudflare Durable Object loops</b> that were driving up infrastructure costs (open PostgreSQL connections and endlessly rescheduled alarms), with an expected <b>92% to 98%</b> reduction in email throttler alarms, and defined the monitoring plan to prevent recurrence.",
+        "Implemented paywall events and churn tracking for Customer Success and improved messaging worker reliability and backend observability, with Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP.",
+        "Built the corporate website with an interactive demo and SEO and integrated web login and push notifications in the Expo/React Native app; took part in the monorepo migration and the Design System, with tests, code review, Sentry, feature flags and CI/CD."
       ]
     },
     {
@@ -51,16 +51,16 @@
       "start": "Sep 2021",
       "end": "Mar 2025",
       "about": [
-        "Modernization of a platform for large agribusiness farms, with integrated web, desktop and mobile applications."
+        "Modernization of the management platform for large cattle farms in Brazil, in a project for <b>Cargill</b>, with integrated web, desktop and mobile applications, deployed to <b>14 farms</b>."
       ],
       "highlights": [
-        "Led the frontend team technically, driving planning, architecture decisions, code reviews and mentoring of junior and mid-level developers.",
+        "Led a frontend team of <b>4 developers</b> technically, driving planning, architecture decisions and code reviews.",
+        "Worked directly with Cargill and the client farms, gathering specifications, validating scope and delivering the requested features.",
         "Designed and built a new interface with <b>React, Electron, TypeScript and Material UI</b>, replacing the legacy application and making it easier to evolve and maintain.",
         "Applied lazy loading and strategic bundle splitting to improve load times and user experience.",
         "Led mobile development with <b>React Native</b>, keeping the experience consistent across web, desktop and mobile.",
         "Built fullstack features and APIs with Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI and Kita.",
-        "Took part in CI/CD and build and deploy automation with Jenkins, supporting more predictable and safer releases.",
-        "Acted as the technical point of contact in client meetings, gathering requirements, validating scope and proposing feasible solutions within deadlines."
+        "Took part in CI/CD and build and deploy automation with Jenkins, supporting more predictable and safer releases."
       ]
     },
     {
@@ -71,10 +71,11 @@
         "Development of IoT and logistics solutions for corporate clients, from concept to deployment."
       ],
       "highlights": [
-        "Led mobile app development from concept to delivery, working with Design and clients to define interfaces, flows and technical requirements.",
-        "Built <b>Flutter</b> apps with MobX and Provider, integrated with IoT devices over MQTT, Bluetooth and real-time communication.",
+        "Made the <b>product and architecture decisions</b> for the mobile apps, from concept to delivery, and led technical communication with the embedded systems team.",
+        "Defined how the apps communicate with <b>STM32</b> boards over Bluetooth and collect data over <b>MQTT</b> for real-time display, in <b>Flutter</b> with MobX and Provider.",
         "Built the mobile app to configure IoT boards and the Angular web dashboard for monitoring, reporting and device operation (<b>IoT Sensing</b> project).",
-        "Delivered the mobile app with real-time tracking for employees and drivers, plus an admin dashboard in React and TypeScript (<b>Routes System</b> project).",
+        "Defined the real-time <b>WebSocket</b> architecture to display routes and the communication with the backend, and delivered the tracking app for employees and drivers plus the admin dashboard in React and TypeScript (<b>Routes System</b> project).",
+        "Defined new interfaces with Design based on each client's specifications, taking part directly in client conversations.",
         "Ran sprint planning, feature integration, testing, deployment and direct technical support to clients in production."
       ]
     },
@@ -87,9 +88,9 @@
       ],
       "highlights": [
         "Planned, ran and developed automated tests for Samsung smartphones, contributing to the quality of global releases.",
-        "Built internal tools with React, Electron and Python to automate manual processes, reduce test submission time and support QA operations.",
-        "Analyzed failures, documented scenarios and tracked requests, bugs and validation cycles in a large-scale corporate environment.",
-        "Worked with several technical teams on feature validation and release preparation."
+        "Made decisions on the team's quality testing, defining what to test and how to validate each delivery.",
+        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that streamlined how the whole team collected and submitted test results, cutting manual steps and submission time.",
+        "Analyzed failures, documented scenarios and tracked requests, bugs and validation cycles in a large-scale corporate environment."
       ]
     }
   ],
@@ -102,7 +103,7 @@
     "<b>Architecture and performance:</b> monorepos, event-driven architecture, SSR, SSG, lazy loading, bundle optimization, scalable componentization, frontend observability.",
     "<b>Cloud and DevOps:</b> AWS, CI/CD, Jenkins, Docker, build and deploy pipelines.",
     "<b>Testing and quality:</b> unit and E2E tests, Sentry, QA automation, release validation.",
-    "<b>Practices:</b> Git, Jira, agile, code review, technical leadership, mentoring, production support."
+    "<b>Practices:</b> Git, Jira, agile, code review, technical leadership, production support."
   ],
   "educationName": "Education",
   "education": [
