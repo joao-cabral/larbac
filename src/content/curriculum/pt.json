@@ -29,7 +29,8 @@
         "Estruturei a <b>experimentação A/B</b> do editor de funis, com variantes de páginas geradas por IA e rodadas automatizadas com critérios estatísticos.",
         "Investiguei e corrigi um <b>incidente de produção</b>: loops em <b>Durable Objects da Cloudflare</b> que elevavam o custo de infraestrutura (conexões PostgreSQL abertas e alarmes reagendados sem fim), com redução prevista de <b>92% a 98%</b> nos alarmes do regulador de e-mail, e montei o plano de monitoramento para evitar recorrência.",
         "Implementei eventos de paywall e acompanhamento de abandono para Customer Success e melhorei a confiabilidade de workers de mensageria e a observabilidade do backend, com Node.js, OpenAPI, Prisma, Kysely, PostgreSQL e AMQP.",
-        "Reformulei o site corporativo com demonstração interativa e SEO e integrei login web e notificações push no app Expo/React Native; participei da migração para monorepo e do Design System, com testes, code review, Sentry, feature flags e CI/CD."
+        "Reformulei o site corporativo com demonstração interativa e SEO e integrei login web e notificações push no app Expo/React Native.",
+        "Projetei o <b>pacote de formulários do Design System</b>, com React Hook Form integrado à validação por schema, <b>adotado como padrão pelo time</b>; participei da migração para monorepo, com testes, code review, Sentry, feature flags e CI/CD."
       ]
     },
     {
@@ -37,7 +38,7 @@
       "start": "2025",
       "end": "2026",
       "about": [
-        "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas, usada por cerca de <b>14 oficinas</b>."
+        "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas, usada por <b>mais de 10 oficinas</b>."
       ],
       "highlights": [
         "Mantive e evoluí interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",

@@ -29,7 +29,8 @@
         "Structured <b>A/B experimentation</b> in the funnel editor, with AI-generated page variants and automated rounds based on statistical criteria.",
         "Investigated and fixed a <b>production incident</b>: <b>Cloudflare Durable Object</b> loops that were driving up infrastructure costs (open PostgreSQL connections and endlessly rescheduled alarms), with an expected <b>92% to 98%</b> reduction in email throttler alarms, and set up the monitoring plan to prevent recurrence.",
         "Implemented paywall events and churn tracking for Customer Success and improved messaging worker reliability and backend observability, with Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP.",
-        "Revamped the corporate website with an interactive demo and SEO and integrated web login and push notifications in the Expo/React Native app; took part in the monorepo migration and the Design System, with tests, code review, Sentry, feature flags and CI/CD."
+        "Revamped the corporate website with an interactive demo and SEO and integrated web login and push notifications in the Expo/React Native app.",
+        "Designed the <b>Design System forms package</b>, with React Hook Form integrated with schema validation, <b>adopted as the team standard</b>; took part in the monorepo migration, with tests, code review, Sentry, feature flags and CI/CD."
       ]
     },
     {
@@ -37,7 +38,7 @@
       "start": "2025",
       "end": "2026",
       "about": [
-        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops, used by about <b>14 shops</b>."
+        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops, used by <b>more than 10 shops</b>."
       ],
       "highlights": [
         "Maintained and evolved responsive interfaces, turning business needs into clear and accessible user experiences.",
