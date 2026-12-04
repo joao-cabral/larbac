@@ -209,16 +209,20 @@
 }
 
 /* O marcador é texto de verdade (não ::marker) para aparecer no texto do PDF:
-   é assim que os sistemas de triagem (ATS) reconhecem a lista de tópicos. */
+   é assim que os sistemas de triagem (ATS) reconhecem a lista de tópicos.
+   Sem position: elementos posicionados são desenhados depois do resto da página
+   e o texto deles vai para o fim do PDF, separado da experiência. O recuo
+   negativo deixa o • na margem e alinha as linhas seguintes com o texto. */
 .cv-highlights li,
 .cv-skills li {
-  position: relative;
   padding-left: 18px;
+  text-indent: -13px;
 }
 
 .cv-bullet {
-  position: absolute;
-  left: 4px;
+  display: inline-block;
+  width: 9px;
+  text-indent: 0;
   color: #a3a3a3;
 }
 
