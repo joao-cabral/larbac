@@ -37,7 +37,7 @@
       "start": "2025",
       "end": "2026",
       "about": [
-        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops."
+        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops, used by about <b>14 shops</b>."
       ],
       "highlights": [
         "Maintained and evolved responsive interfaces, turning business needs into clear and accessible user experiences.",
@@ -57,7 +57,6 @@
         "Led a frontend team of <b>4 developers</b> technically, driving planning, architecture decisions and code reviews.",
         "Worked directly with Cargill and the client farms, gathering specifications, validating scope and delivering the requested features.",
         "Architected and built a new interface with <b>React, Electron, TypeScript and Material UI</b>, replacing the legacy application and making it easier to evolve and maintain.",
-        "Applied lazy loading and strategic bundle splitting to improve load times and user experience.",
         "Drove mobile development with <b>React Native</b>, keeping the experience consistent across web, desktop and mobile.",
         "Shipped fullstack features and APIs with Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI and Kita.",
         "Contributed to CI/CD and build and deploy automation with Jenkins, making releases more predictable and safer."
@@ -72,7 +71,7 @@
       ],
       "highlights": [
         "Made the <b>product and architecture decisions</b> for the mobile apps, from concept to delivery, and owned technical communication with the embedded systems team.",
-        "Defined how the apps communicate with <b>STM32</b> boards over Bluetooth and collect data over <b>MQTT</b> for real-time display, in <b>Flutter</b> with MobX and Provider.",
+        "Defined how the apps communicate with <b>20 to 40 STM32 boards in production</b> over Bluetooth, and collect data over <b>MQTT</b> for real-time display, in <b>Flutter</b> with MobX and Provider.",
         "Built the mobile app to configure IoT boards and the Angular web dashboard for monitoring, reporting and device operation (<b>IoT Sensing</b> project).",
         "Designed the real-time <b>WebSocket</b> architecture to display routes and the communication with the backend, and delivered the tracking app for employees and drivers plus the admin dashboard in React and TypeScript (<b>Routes System</b> project).",
         "Shaped new interfaces with the Design team based on each client's specifications, taking part directly in client conversations.",
@@ -89,7 +88,7 @@
       "highlights": [
         "Planned, ran and automated tests for Samsung smartphones, contributing to the quality of global releases.",
         "Made decisions on the team's quality testing, defining what to test and how to validate each delivery.",
-        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that streamlined how the whole team collected and submitted test results, cutting manual steps and submission time.",
+        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that cut <b>20 to 40 minutes</b> from each test results submission; it started with 10 people and was adopted by the whole team of 20.",
         "Analyzed failures, documented scenarios and tracked requests, bugs and validation cycles in a large-scale corporate environment."
       ]
     }

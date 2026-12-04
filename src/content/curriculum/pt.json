@@ -37,7 +37,7 @@
       "start": "2025",
       "end": "2026",
       "about": [
-        "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas."
+        "Desenvolvimento e evolução de uma <a href=\"https://www.reparecar.com.br/\">plataforma digital</a> voltada à gestão de oficinas automotivas, usada por cerca de <b>14 oficinas</b>."
       ],
       "highlights": [
         "Mantive e evoluí interfaces responsivas, transformando necessidades do negócio em experiências claras e acessíveis para os usuários.",
@@ -57,7 +57,6 @@
         "Liderei tecnicamente um time frontend de <b>4 desenvolvedores</b>, conduzindo planejamento, decisões de arquitetura e code reviews.",
         "Atuei diretamente com a Cargill e as fazendas clientes, levantando especificações, validando escopo e entregando as funcionalidades solicitadas.",
         "Arquitetei e desenvolvi uma nova interface com <b>React, Electron, TypeScript e Material UI</b>, substituindo a aplicação legada e facilitando sua evolução e manutenção.",
-        "Apliquei lazy loading e divisão estratégica de bundles para melhorar o carregamento e a experiência de uso.",
         "Conduzi o desenvolvimento mobile com <b>React Native</b>, mantendo uma experiência consistente entre web, desktop e dispositivos móveis.",
         "Construí funcionalidades fullstack e APIs com Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI e Kita.",
         "Atuei em CI/CD e na automação de build e deploy com Jenkins, tornando as entregas mais previsíveis e seguras."
@@ -72,7 +71,7 @@
       ],
       "highlights": [
         "Tomei as <b>decisões de produto e de arquitetura</b> dos aplicativos mobile, da concepção à entrega, e conduzi a comunicação técnica com o time de sistemas embarcados.",
-        "Defini a comunicação dos apps com placas <b>STM32</b> via Bluetooth e a coleta de dados por <b>MQTT</b> para exibição em tempo real, em <b>Flutter</b> com MobX e Provider.",
+        "Defini a comunicação dos apps com <b>20 a 40 placas STM32 em produção</b>, via Bluetooth, e a coleta de dados por <b>MQTT</b> para exibição em tempo real, em <b>Flutter</b> com MobX e Provider.",
         "Desenvolvi o app mobile de configuração de placas IoT e o painel web em Angular para monitoramento, relatórios e operação dos dispositivos (projeto <b>Sensoriamento IoT</b>).",
         "Projetei a arquitetura de tempo real com <b>WebSocket</b> para exibir as rotas e a comunicação com o back-end, e entreguei o app com rastreamento para colaboradores e motoristas e o painel administrativo em React e TypeScript (projeto <b>Sistema de Rotas</b>).",
         "Desenhei com o time de Design as novas interfaces a partir das especificações de cada cliente, participando diretamente das conversas com os clientes.",
@@ -89,7 +88,7 @@
       "highlights": [
         "Planejei, executei e automatizei testes para smartphones Samsung, contribuindo para a qualidade de releases globais.",
         "Tomei decisões sobre os testes de qualidade realizados pela equipe, definindo o que testar e como validar cada entrega.",
-        "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que otimizou a coleta e a entrega dos resultados de testes de todo o time, reduzindo etapas manuais e o tempo de submissão.",
+        "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que reduziu de <b>20 a 40 minutos</b> o tempo de cada submissão de resultados de testes; começou com 10 pessoas e foi adotada pelo time todo, de 20.",
         "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala."
       ]
     }
