@@ -89,7 +89,7 @@
       "highlights": [
         "Planned, ran and automated tests for Samsung smartphones, contributing to the quality of global releases.",
         "Made decisions on the team's quality testing, defining what to test and how to validate each delivery.",
-        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that cut <b>20 to 40 minutes</b> from each test results submission; it started with 10 people and was adopted by the whole team of 20.",
+        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that cut <b>20 to 40 minutes</b> from each test results submission (4 to 8 a day), saving <b>over an hour a day</b>; it started with 10 people and was adopted by the whole team of 20.",
         "Analyzed failures, documented scenarios and tracked requests, bugs and validation cycles in a large-scale corporate environment."
       ]
     }
