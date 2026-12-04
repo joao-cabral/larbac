@@ -89,7 +89,7 @@
       "highlights": [
         "Planejei, executei e automatizei testes para smartphones Samsung, contribuindo para a qualidade de releases globais.",
         "Tomei decisões sobre os testes de qualidade realizados pela equipe, definindo o que testar e como validar cada entrega.",
-        "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que reduziu de <b>20 a 40 minutos</b> o tempo de cada submissão de resultados de testes; começou com 10 pessoas e foi adotada pelo time todo, de 20.",
+        "Criei, por iniciativa própria, uma ferramenta interna com <b>React, Electron e Python</b> que reduziu de <b>20 a 40 minutos</b> o tempo de cada submissão de resultados de testes (4 a 8 por dia), economizando <b>mais de 1 hora por dia</b>; começou com 10 pessoas e foi adotada pelo time todo, de 20.",
         "Analisei falhas, documentei cenários e acompanhei demandas, bugs e ciclos de validação em um ambiente corporativo de larga escala."
       ]
     }
