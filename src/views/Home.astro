@@ -6,6 +6,7 @@ import ProfessionalProjectCard from "../components/ProfessionalProjectCard.astro
 import { getProfessionalProjects } from "../lib/professional-projects";
 import { CURRICULUM_PATH, getLocale } from "../i18n";
 import { pageCopy } from "../i18n/pages";
+import { PROFILE_LINKS } from "../lib/site";
 import PersonalProjectCards from "../components/PersonalProjectCards.astro";
 import ExperienceTimeline from "../components/ExperienceTimeline.astro";
 import ExternalIcon from "../components/ExternalIcon.astro";
@@ -71,7 +72,7 @@ const contributionCells = Array.from({ length: 371 }, (_, index) => {
           <Icon name="mdi:file-download" />
           {copy.curriculum}
         </a>
-        <a href="https://www.linkedin.com/in/jo%C3%A3o-cabral-6296a8174/" target="_blank" rel="noreferrer">
+        <a href={PROFILE_LINKS.linkedin} target="_blank" rel="noreferrer">
           <Icon name="mdi:linkedin" />
           LinkedIn
         </a>

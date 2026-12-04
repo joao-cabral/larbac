@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION_EN =
 
 export const PROFILE_LINKS = {
   github: 'https://github.com/joao-cabral',
-  linkedin: 'https://www.linkedin.com/in/jo%C3%A3o-cabral-6296a8174/',
+  linkedin: 'https://www.linkedin.com/in/juao-cabral/',
 };
 
 /** Dados estruturados (schema.org) que ligam o site ao mesmo perfil no GitHub e no LinkedIn. */
