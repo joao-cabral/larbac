@@ -25,11 +25,12 @@
         "Main author of the <b>Max runtime</b> and the AI Studio interface (chat, side-by-side preview and builder panels), which connects the agent to the platform's tools.",
         "Built <b>80+ MCP tools</b> for Max, covering pages and domains, external checkouts (Hotmart, Stripe, Pagar.me), CRM, email, funnels, automations and members area, with typed contracts and validation.",
         "Implemented Max's <b>continuous improvement loop</b>: signals from every response (tool failures, usage and user rating with a reason) and an admin dashboard with failure rates and error hotspots to prioritize improvements.",
-        "Built the <b>email editor</b> with GrapesJS and rebuilt it, integrating double opt-in, engagement-based segments and contact temperature into the CRM; built the new <b>page editor</b> and Max's collaborative canvas, with workspace sharing.",
-        "Built <b>A/B experimentation</b> in the funnel editor, with AI-generated page variants and automated rounds based on statistical criteria.",
-        "Found and fixed <b>Cloudflare Durable Object loops</b> that were driving up infrastructure costs (open PostgreSQL connections and endlessly rescheduled alarms), with an expected <b>92% to 98%</b> reduction in email throttler alarms, and defined the monitoring plan to prevent recurrence.",
+        "Created the <b>email editor</b> with GrapesJS and rebuilt it, integrating double opt-in, engagement-based segments and contact temperature into the CRM; launched the new <b>page editor</b> and Max's collaborative canvas, with workspace sharing.",
+        "Structured <b>A/B experimentation</b> in the funnel editor, with AI-generated page variants and automated rounds based on statistical criteria.",
+        "Investigated and fixed a <b>production incident</b>: <b>Cloudflare Durable Object</b> loops that were driving up infrastructure costs (open PostgreSQL connections and endlessly rescheduled alarms), with an expected <b>92% to 98%</b> reduction in email throttler alarms, and set up the monitoring plan to prevent recurrence.",
         "Implemented paywall events and churn tracking for Customer Success and improved messaging worker reliability and backend observability, with Node.js, OpenAPI, Prisma, Kysely, PostgreSQL and AMQP.",
-        "Built the corporate website with an interactive demo and SEO and integrated web login and push notifications in the Expo/React Native app; took part in the monorepo migration and the Design System, with tests, code review, Sentry, feature flags and CI/CD."
+        "Revamped the corporate website with an interactive demo and SEO and integrated web login and push notifications in the Expo/React Native app.",
+        "Designed the <b>Design System forms package</b>, with React Hook Form integrated with schema validation, <b>adopted as the team standard</b>; took part in the monorepo migration, with tests, code review, Sentry, feature flags and CI/CD."
       ]
     },
     {
@@ -37,13 +38,13 @@
       "start": "2025",
       "end": "2026",
       "about": [
-        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops."
+        "Development and evolution of a <a href=\"https://www.reparecar.com.br/\">digital platform</a> for managing auto repair shops, used by <b>more than 10 shops</b>."
       ],
       "highlights": [
-        "Built and maintained responsive interfaces, turning business needs into clear and accessible user experiences.",
+        "Maintained and evolved responsive interfaces, turning business needs into clear and accessible user experiences.",
         "Contributed fullstack improvements, integrations and feature maintenance, keeping the different areas of the product consistent.",
         "Took part in improvement analysis, troubleshooting and production support.",
-        "Worked closely with the team on planning and continuous delivery of product improvements."
+        "Collaborated closely with the team on planning and continuous delivery of product improvements."
       ]
     },
     {
@@ -56,11 +57,10 @@
       "highlights": [
         "Led a frontend team of <b>4 developers</b> technically, driving planning, architecture decisions and code reviews.",
         "Worked directly with Cargill and the client farms, gathering specifications, validating scope and delivering the requested features.",
-        "Designed and built a new interface with <b>React, Electron, TypeScript and Material UI</b>, replacing the legacy application and making it easier to evolve and maintain.",
-        "Applied lazy loading and strategic bundle splitting to improve load times and user experience.",
-        "Led mobile development with <b>React Native</b>, keeping the experience consistent across web, desktop and mobile.",
-        "Built fullstack features and APIs with Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI and Kita.",
-        "Took part in CI/CD and build and deploy automation with Jenkins, supporting more predictable and safer releases."
+        "Architected and built a new interface with <b>React, Electron, TypeScript and Material UI</b>, replacing the legacy application and making it easier to evolve and maintain.",
+        "Drove mobile development with <b>React Native</b>, keeping the experience consistent across web, desktop and mobile.",
+        "Shipped fullstack features and APIs with Node.js, Express, Fastify, TypeScript, PostgreSQL, OpenAPI and Kita.",
+        "Contributed to CI/CD and build and deploy automation with Jenkins, making releases more predictable and safer."
       ]
     },
     {
@@ -71,12 +71,12 @@
         "Development of IoT and logistics solutions for corporate clients, from concept to deployment."
       ],
       "highlights": [
-        "Made the <b>product and architecture decisions</b> for the mobile apps, from concept to delivery, and led technical communication with the embedded systems team.",
-        "Defined how the apps communicate with <b>STM32</b> boards over Bluetooth and collect data over <b>MQTT</b> for real-time display, in <b>Flutter</b> with MobX and Provider.",
+        "Made the <b>product and architecture decisions</b> for the mobile apps, from concept to delivery, and owned technical communication with the embedded systems team.",
+        "Defined how the apps communicate with <b>20 to 40 STM32 boards in production</b> over Bluetooth, and collect data over <b>MQTT</b> for real-time display, in <b>Flutter</b> with MobX and Provider.",
         "Built the mobile app to configure IoT boards and the Angular web dashboard for monitoring, reporting and device operation (<b>IoT Sensing</b> project).",
-        "Defined the real-time <b>WebSocket</b> architecture to display routes and the communication with the backend, and delivered the tracking app for employees and drivers plus the admin dashboard in React and TypeScript (<b>Routes System</b> project).",
-        "Defined new interfaces with Design based on each client's specifications, taking part directly in client conversations.",
-        "Ran sprint planning, feature integration, testing, deployment and direct technical support to clients in production."
+        "Designed the real-time <b>WebSocket</b> architecture to display routes and the communication with the backend, and delivered the tracking app for employees and drivers plus the admin dashboard in React and TypeScript (<b>Routes System</b> project).",
+        "Shaped new interfaces with the Design team based on each client's specifications, taking part directly in client conversations.",
+        "Coordinated sprint planning, feature integration, testing, deployment and direct technical support to clients in production."
       ]
     },
     {
@@ -87,9 +87,9 @@
         "Test automation for Samsung smartphones and internal tooling for QA teams."
       ],
       "highlights": [
-        "Planned, ran and developed automated tests for Samsung smartphones, contributing to the quality of global releases.",
+        "Planned, ran and automated tests for Samsung smartphones, contributing to the quality of global releases.",
         "Made decisions on the team's quality testing, defining what to test and how to validate each delivery.",
-        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that streamlined how the whole team collected and submitted test results, cutting manual steps and submission time.",
+        "Created, on my own initiative, an internal tool with <b>React, Electron and Python</b> that cut <b>20 to 40 minutes</b> from each test results submission (4 to 8 a day), saving <b>over an hour a day</b>; it started with 10 people and was adopted by the whole team of 20.",
         "Analyzed failures, documented scenarios and tracked requests, bugs and validation cycles in a large-scale corporate environment."
       ]
     }
