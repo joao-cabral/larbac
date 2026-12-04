@@ -19,7 +19,7 @@
       "start": "Jun 2024",
       "end": "Present",
       "about": [
-        "Fullstack development of <a href=\"https://clickmax.io/\">Clickmax</a>, a SaaS platform for marketing, sales and AI used by <b>thousands of accounts</b>, focused on Max, the product's AI assistant. 800+ merged PRs since 2025."
+        "<a href=\"https://clickmax.io/\">Clickmax</a> is a SaaS platform for marketing, sales and AI used by thousands of accounts. I work across the stack, focused on <b>Max, the AI assistant that operates the platform</b>: from the agent runtime and MCP tools to the visual builders for pages, emails and funnels it works on."
       ],
       "highlights": [
         "Main author of the <b>Max runtime</b> and the AI Studio interface (chat, side-by-side preview and builder panels), which connects the agent to the platform's tools.",
@@ -51,7 +51,7 @@
       "start": "Sep 2021",
       "end": "Mar 2025",
       "about": [
-        "Modernization of the management platform for large cattle farms in Brazil, in a project for <b>Cargill</b>, with integrated web, desktop and mobile applications, deployed to <b>14 farms</b>."
+        "Development of a <b>feed management system for large cattle farms</b>, in a project for <b>Cargill</b>, deployed to 14 farms. The challenge was balancing a simple experience for producers unfamiliar with technology with integrated web, desktop and mobile applications."
       ],
       "highlights": [
         "Led a frontend team of <b>4 developers</b> technically, driving planning, architecture decisions and code reviews.",
