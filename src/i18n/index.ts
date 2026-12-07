@@ -22,9 +22,15 @@ export function stripLocale(pathname: string): string {
 /** Caminho no idioma pedido: /trabalhos → /en/trabalhos. Links externos e âncoras não mudam. */
 export function localizePath(path: string, locale: Locale): string {
   if (!path.startsWith('/') || path.startsWith('//')) return path;
-  const base = stripLocale(path);
+  const base = withTrailingSlash(stripLocale(path));
   if (locale === 'pt') return base;
   return base === '/' ? '/en/' : `/en${base}`;
+}
+
+/** Páginas terminam em barra, como o Nginx serve: /trabalhos → /trabalhos/. Evita um 301 a cada link interno. */
+function withTrailingSlash(path: string): string {
+  if (path.endsWith('/') || /[?#]/.test(path) || /\.[a-z0-9]+$/i.test(path)) return path;
+  return `${path}/`;
 }
 
 /** Textos curtos da interface, compartilhados entre páginas. */

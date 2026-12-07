@@ -8,8 +8,8 @@ const copy = pageCopy[locale].notFound;
 const links = [
   { href: localizePath("/", locale), label: copy.links.home },
   { href: localizePath("/trabalhos", locale), label: copy.links.work },
-  { href: CURRICULUM_PATH[locale], label: copy.links.curriculum },
-  { href: CURRICULUM_PATH[locale === "pt" ? "en" : "pt"], label: copy.links.other },
+  { href: `${CURRICULUM_PATH[locale]}/`, label: copy.links.curriculum },
+  { href: `${CURRICULUM_PATH[locale === "pt" ? "en" : "pt"]}/`, label: copy.links.other },
 ];
 ---
 
