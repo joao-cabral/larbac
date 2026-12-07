@@ -77,7 +77,6 @@ export const pageCopy = {
           title: 'Workflow',
           description: 'Como organizo tarefas, desenvolvo features, reviso código e acompanho entregas.',
           items: [
-            { name: 'Trabalho', note: 'Trabalho na Bilhon como engenheiro de software.' },
             { name: 'OpenBot', note: 'Um time de agentes de IA, cada um cuidando de uma área: projetos pessoais, trabalho, conteúdo e organização.' },
             { name: 'OpenCode e Claude Code', note: 'Agentes de código no terminal para planejar, implementar e revisar.' },
             { name: 'MCPs', note: 'Conectam os agentes ao Linear, ao Obsidian, ao Blender, ao Chrome DevTools e à impressora Bambu.' },
@@ -192,7 +191,6 @@ export const pageCopy = {
           title: 'Workflow',
           description: 'How I organize tasks, build features, review code and follow deliveries.',
           items: [
-            { name: 'Work', note: 'I work at Bilhon as a software engineer.' },
             { name: 'OpenBot', note: 'A team of AI agents, each one owning an area: personal projects, work, content and organization.' },
             { name: 'OpenCode and Claude Code', note: 'Coding agents in the terminal to plan, implement and review.' },
             { name: 'MCPs', note: 'Connect the agents to Linear, Obsidian, Blender, Chrome DevTools and the Bambu printer.' },
