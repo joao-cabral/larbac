@@ -7,8 +7,8 @@ import icon from "astro-icon";
 import react from "@astrojs/react";
 import sitemap from "@astrojs/sitemap";
 
-// Protótipos e páginas sem conteúdo ficam fora do sitemap.
-const SITEMAP_EXCLUDE = ["/instituto-fc-v1", "/instituto-fc-v2", "/instituto-fc-v3", "/en/404"];
+// Páginas sem conteúdo ficam fora do sitemap.
+const SITEMAP_EXCLUDE = ["/en/404"];
 
 // A lista de posts de um idioma só entra no sitemap quando tem ao menos um post publicado.
 function hasPublishedPost(lang) {

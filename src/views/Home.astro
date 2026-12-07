@@ -68,7 +68,7 @@ const contributionCells = Array.from({ length: 371 }, (_, index) => {
       </div>
 
       <nav class="profile__links" aria-label={copy.profileLinks}>
-        <a href={CURRICULUM_PATH[locale]}>
+        <a href={`${CURRICULUM_PATH[locale]}/`}>
           <Icon name="mdi:file-download" />
           {copy.curriculum}
         </a>
@@ -147,7 +147,7 @@ const contributionCells = Array.from({ length: 371 }, (_, index) => {
           ))}
           <PersonalProjectCards limit={1} wide={true} />
         </div>
-        <a class="projects-section__more" href={locale === "en" ? "/en/trabalhos" : "/trabalhos"}>{copy.seeMore}</a>
+        <a class="projects-section__more" href={locale === "en" ? "/en/trabalhos/" : "/trabalhos/"}>{copy.seeMore}</a>
       </section>
 
       <ExperienceTimeline />

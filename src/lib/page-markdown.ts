@@ -6,7 +6,7 @@ import { getPersonalProjects } from './personal-projects';
 import { getProfessionalProjects } from './professional-projects';
 import { PROFILE_LINKS, SITE_DESCRIPTION, SITE_DESCRIPTION_EN } from './site';
 
-const mdLink = (href: string) => (href.includes('/projects/') ? `${href}.md` : href);
+const mdLink = (href: string) => (href.includes('/projects/') ? `${href.replace(/\/$/, '')}.md` : href);
 
 const labels = {
   pt: {
@@ -86,7 +86,7 @@ ${cv.experiences.map((e) => `- ${e.start} - ${e.end}: ${md(e.title)}`).join('\n'
 
 ## ${l.more}
 
-- [${l.allWork}](${localizePath('/trabalhos', locale)}.md)
+- [${l.allWork}](${localizePath('/trabalhos', locale).replace(/\/$/, '')}.md)
 - [${l.llms}](/llms.txt)
 `;
 }
