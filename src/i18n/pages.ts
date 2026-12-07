@@ -79,6 +79,7 @@ export const pageCopy = {
           items: [
             { name: 'OpenBot', note: 'Um time de agentes de IA, cada um cuidando de uma área: projetos pessoais, trabalho, conteúdo e organização.' },
             { name: 'OpenCode e Claude Code', note: 'Agentes de código no terminal para planejar, implementar e revisar.' },
+            { name: 'OpenCode Super Sessions', note: 'Plugin do OpenCode que lista as sessões com os PRs, issues e checks de cada uma. Uso meu próprio fork, onde criei os grupos de sessões.' },
             { name: 'MCPs', note: 'Conectam os agentes ao Linear, ao Obsidian, ao Blender, ao Chrome DevTools e à impressora Bambu.' },
             { name: 'Obsidian', note: 'Meu segundo cérebro: inbox, projetos, ideias, conhecimento, fontes e diário em pastas numeradas.' },
             { name: 'Git e GitHub CLI', note: 'Branch por tarefa, worktrees para trabalho em paralelo e commits assinados com chave SSH.' },
@@ -193,6 +194,7 @@ export const pageCopy = {
           items: [
             { name: 'OpenBot', note: 'A team of AI agents, each one owning an area: personal projects, work, content and organization.' },
             { name: 'OpenCode and Claude Code', note: 'Coding agents in the terminal to plan, implement and review.' },
+            { name: 'OpenCode Super Sessions', note: 'OpenCode plugin that lists sessions with the pull requests, issues and checks of each one. I run my own fork, where I contribute session groups.' },
             { name: 'MCPs', note: 'Connect the agents to Linear, Obsidian, Blender, Chrome DevTools and the Bambu printer.' },
             { name: 'Obsidian', note: 'My second brain: inbox, projects, ideas, knowledge, sources and journal in numbered folders.' },
             { name: 'Git and GitHub CLI', note: 'One branch per task, worktrees for parallel work and commits signed with an SSH key.' },
