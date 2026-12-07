@@ -16,21 +16,28 @@ const categories = copy.categories.map((category, index) => ({
   title={copy.title}
   eyebrow={copy.eyebrow}
   description={copy.description}
-  markdown={false}
 >
   <div class="uses-grid">
     {categories.map((category) => (
       <article class={`uses-card uses-card--${category.color}`}>
         <span class="uses-card__number">{category.number}</span>
         <div class="uses-card__symbol" aria-hidden="true">+</div>
-        <div>
-          <p>{copy.status}</p>
+        <div class="uses-card__intro">
           <h2>{category.title}</h2>
           <div>{category.description}</div>
         </div>
+        <ul class="uses-list">
+          {category.items.map((item) => (
+            <li>
+              <strong>{item.name}</strong>
+              <span>{item.note}</span>
+            </li>
+          ))}
+        </ul>
       </article>
     ))}
   </div>
+  <p class="uses-updated">{copy.updated}</p>
 </SectionLayout>
 
 <style lang="scss">
@@ -41,12 +48,11 @@ const categories = copy.categories.map((category, index) => ({
   }
 
   .uses-card {
-    min-height: 410px;
     position: relative;
     padding: 28px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    gap: 28px;
     overflow: hidden;
     border-radius: 30px;
   }
@@ -72,18 +78,11 @@ const categories = copy.categories.map((category, index) => ({
     transform: rotate(12deg);
   }
 
-  .uses-card > div:last-child {
+  .uses-card__intro {
     position: relative;
     z-index: 1;
     max-width: 620px;
-  }
-
-  .uses-card p {
-    margin: 0 0 10px;
-    font-size: 0.68rem;
-    font-weight: 760;
-    letter-spacing: 0.09em;
-    text-transform: uppercase;
+    margin-top: 72px;
   }
 
   .uses-card h2 {
@@ -93,7 +92,7 @@ const categories = copy.categories.map((category, index) => ({
     letter-spacing: -0.055em;
   }
 
-  .uses-card > div:last-child > div {
+  .uses-card__intro > div {
     max-width: 520px;
     margin-top: 16px;
     color: rgba(23, 24, 22, 0.66);
@@ -101,9 +100,51 @@ const categories = copy.categories.map((category, index) => ({
     line-height: 1.55;
   }
 
+  .uses-list {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+    list-style: none;
+  }
+
+  .uses-card:first-child .uses-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+
+  .uses-list li {
+    padding: 12px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-top: 1px solid rgba(23, 24, 22, 0.12);
+  }
+
+  .uses-list strong {
+    font-size: 0.98rem;
+    letter-spacing: -0.01em;
+  }
+
+  .uses-list span {
+    color: rgba(23, 24, 22, 0.68);
+    font-size: 0.88rem;
+    line-height: 1.5;
+  }
+
+  .uses-updated {
+    margin: 24px 0 0;
+    color: #6b6f69;
+    font-size: 0.8rem;
+  }
+
   @media (max-width: 700px) {
     .uses-grid { grid-template-columns: 1fr; gap: 16px; }
     .uses-card:first-child { grid-column: 1; }
-    .uses-card { min-height: 350px; border-radius: 24px; }
+    .uses-card:first-child .uses-list { grid-template-columns: 1fr; }
+    .uses-card { border-radius: 24px; }
+    .uses-card__intro { margin-top: 48px; }
   }
 </style>

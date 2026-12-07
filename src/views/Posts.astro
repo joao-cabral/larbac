@@ -2,29 +2,128 @@
 import SectionLayout from "../layouts/sectionLayout.astro";
 import { getLocale, localizePath } from "../i18n";
 import { pageCopy } from "../i18n/pages";
+import { formatPostDate, getPublishedPosts } from "../lib/posts";
 
 const locale = getLocale(Astro.url);
 const copy = pageCopy[locale].posts;
+const posts = await getPublishedPosts(locale);
 ---
 
 <SectionLayout
   title={copy.title}
   eyebrow={copy.eyebrow}
   description={copy.description}
-  markdown={false}
+  markdown={posts.length > 0}
+  noindex={posts.length === 0}
 >
-  <section class="empty-state">
-    <div class="empty-state__mark" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </div>
-    <p>{copy.status}</p>
-    <h2>{copy.heading}</h2>
-    <div>{copy.body}</div>
-    <a href={localizePath("/", locale)}>{copy.back}</a>
-  </section>
+  {posts.length > 0 ? (
+    <ol class="post-list">
+      {posts.map((post) => (
+        <li>
+          <a class="post-card" href={localizePath(`/posts/${post.slug}`, locale)}>
+            <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time>
+            <h2>{post.data.title}</h2>
+            <p>{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <ul class="post-card__tags" aria-label={copy.tags}>
+                {post.data.tags.map((tag) => <li>{tag}</li>)}
+              </ul>
+            )}
+            <span class="post-card__cta" data-md-skip>{copy.read} →</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <section class="empty-state">
+      <div class="empty-state__mark" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+      <p>{copy.status}</p>
+      <h2>{copy.heading}</h2>
+      <div>{copy.body}</div>
+      <a href={localizePath("/", locale)}>{copy.back}</a>
+    </section>
+  )}
 </SectionLayout>
 
 <style lang="scss">
+  .post-list {
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 20px;
+    list-style: none;
+  }
+
+  .post-card {
+    padding: clamp(24px, 4vw, 40px);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border: 1px solid #dde2da;
+    border-radius: 30px;
+    background: #ffffffcc;
+    color: #171816;
+    text-decoration: none;
+    transition: border-color 160ms ease, transform 160ms ease;
+  }
+
+  .post-card:hover {
+    border-color: #9fc7a8;
+    transform: translateY(-2px);
+  }
+
+  .post-card:focus-visible {
+    outline: 3px solid #258753;
+    outline-offset: 3px;
+  }
+
+  .post-card time {
+    color: #258753;
+    font-size: 0.72rem;
+    font-weight: 780;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .post-card h2 {
+    margin: 0;
+    font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+    line-height: 1.05;
+    letter-spacing: -0.05em;
+  }
+
+  .post-card p {
+    max-width: 720px;
+    margin: 0;
+    color: #6b6f69;
+    line-height: 1.6;
+  }
+
+  .post-card__tags {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+  }
+
+  .post-card__tags li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #eceee9;
+    font-size: 0.75rem;
+    font-weight: 650;
+  }
+
+  .post-card__cta {
+    margin-top: 4px;
+    font-size: 0.85rem;
+    font-weight: 720;
+  }
+
   .empty-state {
     min-height: 430px;
     padding: clamp(28px, 6vw, 64px);

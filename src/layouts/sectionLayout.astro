@@ -10,13 +10,15 @@ interface Props {
   /** Gera a versão .md da página no pós-build (scripts/build-markdown.mjs). */
   markdown?: boolean;
   noindex?: boolean;
+  /** A mesma página existe em /caminho e /en/caminho (hreflang). Posts têm um idioma só. */
+  translated?: boolean;
 }
 
-const { title, eyebrow, description, back, markdown = true, noindex = false } = Astro.props;
+const { title, eyebrow, description, back, markdown = true, noindex = false, translated = true } = Astro.props;
 const markdownPath = markdown ? `${Astro.url.pathname.replace(/\/$/, '')}.md` : undefined;
 ---
 
-<Layout title={`${title} — João Cabral`} header={true} description={description} markdown={markdownPath} noindex={noindex}>
+<Layout title={`${title} — João Cabral`} header={true} description={description} markdown={markdownPath} noindex={noindex} translated={translated}>
   <div class="page-background" aria-hidden="true">
     <DotPattern className="dot-pattern" width={24} height={24} cx={1.5} cy={1.5} cr={1.1} />
   </div>
