@@ -79,7 +79,7 @@ export const pageCopy = {
           items: [
             { name: 'OpenBot', note: 'Um time de agentes de IA, cada um cuidando de uma área: projetos pessoais, trabalho, conteúdo e organização.' },
             { name: 'OpenCode e Claude Code', note: 'Agentes de código no terminal para planejar, implementar e revisar.' },
-            { name: 'OpenCode Super Sessions', note: 'Plugin do OpenCode que lista as sessões com os PRs, issues e checks de cada uma. Uso direto do meu fork, onde contribuo com grupos de sessões.' },
+            { name: 'OpenCode Super Sessions', note: 'Plugin do OpenCode que lista as sessões com os PRs, issues e checks de cada uma. Uso meu próprio fork, onde criei os grupos de sessões.' },
             { name: 'MCPs', note: 'Conectam os agentes ao Linear, ao Obsidian, ao Blender, ao Chrome DevTools e à impressora Bambu.' },
             { name: 'Obsidian', note: 'Meu segundo cérebro: inbox, projetos, ideias, conhecimento, fontes e diário em pastas numeradas.' },
             { name: 'Git e GitHub CLI', note: 'Branch por tarefa, worktrees para trabalho em paralelo e commits assinados com chave SSH.' },
